@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SMALL TALK — Mistakes Welcome</title>
+<link rel="icon" type="image/png" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
@@ -18,7 +20,7 @@
     background:linear-gradient(180deg,#fff3d6 20%,#ffb877 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(2px 2px 0 #7a4a21) drop-shadow(-1px -1px 0 #7a4a21) drop-shadow(1px -1px 0 #7a4a21) drop-shadow(-1px 1px 0 #7a4a21)}
   #title .logo .sub{margin-top:10px;font-size:19px;font-weight:700;color:#4d7c4d;letter-spacing:3px}
-  #title .town{margin:18px 0 30px;font-size:13px;color:#5b4632;background:rgba(255,255,255,.75);padding:6px 14px;border-radius:999px}
+  #title .logoimg{width:100%;border-radius:16px;border:3px solid #7a4a21;box-shadow:0 6px 0 rgba(122,74,33,.35);margin-bottom:24px;display:block}
   #title .menu{width:100%;display:flex;flex-direction:column;gap:12px}
   #title .menu button{width:100%;height:54px;font-size:17px;font-weight:700;color:#fff;background:#e07b39;border:3px solid #7a4a21;border-radius:14px;white-space:nowrap;overflow:hidden;text-align:center}
   #title .menu button.sub2{background:#fffaf0;color:#7a4a21}
@@ -81,17 +83,13 @@
 
   <!-- タイトル画面 -->
   <section id="title">
-    <div class="logo">
-      <div class="main">SMALL<br>TALK</div>
-      <div class="sub">Mistakes Welcome</div>
-    </div>
-    <div class="town">英語しか通じない小さな街 Millbrook での暮らし</div>
+    <img class="logoimg" src="assets/logo.jpg" alt="SMALL TALK — Mistakes Welcome">
     <div class="menu">
       <button id="btnStart">はじめから</button>
       <button id="btnContinue" class="sub2">つづきから</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 0.1</div>
+    <div class="ver">SMALL TALK ver. 0.2</div>
   </section>
 
   <!-- ゲーム画面 -->
