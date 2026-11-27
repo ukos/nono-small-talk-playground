@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 0.6</div>
+    <div class="ver">SMALL TALK ver. 0.7</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -600,6 +600,86 @@
       ],
       "summaryDone": "今日の用事「クリニックで診てもらう」― できた！<br>症状を伝えて、いつからか言って、休む日数まで聞けた。具合が悪くても、英語でなんとかなった。",
       "phrases": ["I have a sore throat and a fever.", "It started yesterday morning.", "How long should I rest?"]
+    },
+    {
+      "id": "day6",
+      "dayLabel": "Day 6",
+      "title": "A Haircut",
+      "errand": "床屋で髪を切る",
+      "speechRate": 1.0,
+      "intro": "6日目。熱も下がって、気分もすっきり。伸びた髪を切りに、街の床屋へ行こう。",
+      "scenes": [
+        {
+          "id": "cafe6", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Mia", "en": "Alex! You're looking much better today.", "ja": "Alex！今日はだいぶよさそうだね。",
+                   "options": [
+                     {"en": "Thanks — I feel great. I'm getting a haircut today.", "tag": "good",
+                      "replyEn": "A haircut! Leo's barbershop is two doors down. Tell him Mia sent you.",
+                      "replyJa": "散髪！Leo の床屋は 2 軒先だよ。Mia に言われて来たって言って。", "next": "end"},
+                     {"en": "I'm fine now.", "tag": "flat",
+                      "replyEn": "Good! Haircut day? Leo's, two doors down — tell him I sent you.",
+                      "replyJa": "よかった！今日は散髪？Leo の店、2 軒先 ― 私の紹介だって言って。", "next": "end"},
+                     {"en": "I am recovered from sick.", "tag": "mistake",
+                      "replyEn": "“I've recovered” — or just “I feel great.” Haircut today? Leo's is two doors down.",
+                      "replyJa": "「I've recovered」― もしくは「I feel great.」で十分。今日は散髪？Leo の店は 2 軒先だよ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "barber", "place": "Leo's Barbershop", "npc": "Leo", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Leo", "en": "Hey there! Take a seat. What are we doing today?", "ja": "やあ！座って。今日はどうする？", "next": "s1"},
+            "s1": {"t": "build", "who": "Leo", "en": "A big change, or just a tidy-up?", "ja": "ばっさり変える？それとも整えるだけ？",
+                   "tiles": ["Just", "a", "trim,", "please.", "Cut", "everything", "off!"],
+                   "target": "Just a trim, please.",
+                   "okEn": "A trim — got it. Just tidy it up, then.", "okJa": "整えるだけ ― 了解。きれいに整えるね。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Leo", "en": "And the sides — short, or keep some length?", "ja": "横は ― 短く？それとも少し残す？",
+                   "options": [
+                     {"en": "Short on the sides, please.", "tag": "good",
+                      "replyEn": "Short on the sides, a little longer on top — classic. Coming right up.",
+                      "replyJa": "横は短く、上は少し長め ― 王道だね。すぐやるよ。", "next": "s3"},
+                     {"en": "Short.", "tag": "flat",
+                      "replyEn": "Short and sharp. Coming right up.",
+                      "replyJa": "短く、きりっと。すぐやるよ。", "next": "s3"},
+                     {"en": "Sides make short.", "tag": "mistake",
+                      "replyEn": "“Short on the sides” — like that. Coming right up.",
+                      "replyJa": "「Short on the sides」って言うんだ ― その言い方で。すぐやるよ。", "next": "s3"}
+                   ]},
+            "s3": {"t": "choice", "who": "Leo", "en": "There you go! How does it look?", "ja": "できた！どう、見た目は？",
+                   "options": [
+                     {"en": "It looks great. Thank you!", "tag": "good",
+                      "replyEn": "Anytime! That'll be fifteen dollars.",
+                      "replyJa": "いつでも！15 ドルになるよ。", "next": "end"},
+                     {"en": "Good.", "tag": "flat",
+                      "replyEn": "Good! Fifteen dollars, please.",
+                      "replyJa": "よし！15 ドルお願い。", "next": "end"},
+                     {"en": "Very cool me!", "tag": "mistake",
+                      "replyEn": "Ha! “I look cool” — and yes, you do. Fifteen dollars, please.",
+                      "replyJa": "はは！「I look cool」だね ― うん、似合ってる。15 ドルお願い。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "elena6", "place": "帰り道", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Oh, Alex! Your hair — you look wonderful.", "ja": "あら、Alex！その髪 ― 素敵じゃない。",
+                   "options": [
+                     {"en": "Thank you! Leo did a great job.", "tag": "good",
+                      "replyEn": "He always does. You look like a new person.",
+                      "replyJa": "彼はいつも上手なの。別人のようだわ。", "next": "end"},
+                     {"en": "Thanks, Elena.", "tag": "flat",
+                      "replyEn": "It suits you. The whole street will notice.",
+                      "replyJa": "よく似合ってる。街中が気づくわよ。", "next": "end"},
+                     {"en": "Leo cutted it.", "tag": "mistake",
+                      "replyEn": "“Leo cut it” — cut, cut. And it suits you very well.",
+                      "replyJa": "「Leo cut it」― cut の過去形も cut。その髪、よく似合ってるわ。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「床屋で髪を切る」― できた！<br>「整えるだけ」「横は短く」と希望を伝えられた。鏡の中の自分が、少し街の住人らしくなった気がする。",
+      "phrases": ["Just a trim, please.", "Short on the sides, please.", "It looks great."]
     }
   ]
 }
