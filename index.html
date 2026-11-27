@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.0</div>
+    <div class="ver">SMALL TALK ver. 1.1</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -897,6 +897,75 @@
       ],
       "summaryDone": "今日の用事「お祭りを楽しむ」― できた！<br>屋台で買い物して、ゲームの遊び方を聞いて、景品までもらった。花火を見ながら思った ― ここはもう、自分の街だ。",
       "phrases": ["I've been looking forward to it.", "How do I play this game?", "I loved it."]
+    },
+    {
+      "id": "day10",
+      "dayLabel": "Day 10",
+      "title": "The New Neighbor",
+      "errand": "新しく来た人を街に案内する",
+      "speechRate": 1.0,
+      "intro": "10日目。隣の家に、新しい住人が引っ越してきた。今度は案内する番だ。",
+      "scenes": [
+        {
+          "id": "rin", "place": "隣の家", "npc": "Rin", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Rin", "en": "Oh — hello. I just moved in. I'm Rin. My English is... not very good.", "ja": "あ ― こんにちは。引っ越してきたばかりで。Rin です。英語は…あまり上手じゃなくて。", "next": "s1"},
+            "s1": {"t": "choice", "who": "Rin", "en": "Is it... a good town?", "ja": "この街は…いい街？",
+                   "options": [
+                     {"en": "Welcome to Millbrook! I'm Alex. I moved here ten days ago.", "tag": "good",
+                      "replyEn": "Ten days? But your English sounds... fine. I feel a little better.",
+                      "replyJa": "10 日？でも、あなたの英語は…ちゃんとしてる。少し安心した。", "next": "end"},
+                     {"en": "Hi, Rin. I'm Alex.", "tag": "flat",
+                      "replyEn": "Hi, Alex. I hope I can live here well.",
+                      "replyJa": "こんにちは、Alex。うまく暮らせるといいな。", "next": "end"},
+                     {"en": "No worry! Everyone kind here.", "tag": "mistake",
+                      "replyEn": "Ha — thank you. I think I understand. Everyone is kind?",
+                      "replyJa": "はは ― ありがとう。わかった気がする。みんな優しいの？", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "bakery10", "place": "Tom's Bakery", "npc": "Tom", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Tom", "en": "Alex! And a new face — don't tell me, another neighbor?", "ja": "Alex！新しい顔だ ― まさか、またご近所さん？", "next": "s1"},
+            "s1": {"t": "build", "who": "Tom", "en": "Well? Introduce us, guide.", "ja": "ほら、紹介して。案内役さん。",
+                   "tiles": ["This", "is", "Rin.", "She", "just", "moved", "in.", "I", "am"],
+                   "target": "This is Rin. She just moved in.",
+                   "okEn": "Rin! Welcome! For new neighbors — croissants, on the house. Both of you.", "okJa": "Rin！ようこそ！新住人には ― クロワッサン、店のおごり。2 人ともね。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Tom", "en": "So, Alex — showing her the ropes already?", "ja": "それで Alex ― もう案内役か？",
+                   "options": [
+                     {"en": "Someone did the same for me.", "tag": "good",
+                      "replyEn": "Ha! That's Millbrook for you. It goes around.",
+                      "replyJa": "はは！それが Millbrook だよ。巡り巡るんだ。", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "Look at you. Ten days and you're the guide.",
+                      "replyJa": "見違えたよ。10 日でもう案内役だ。", "next": "end"},
+                     {"en": "Elena teached me before.", "tag": "mistake",
+                      "replyEn": "“Elena taught me.” And now you. It goes around, Alex.",
+                      "replyJa": "「Elena taught me.」だよ。そして今度は君。巡り巡るね、Alex。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "elena10", "place": "隣の家（夕方）", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "I saw you showing Rin around. How does it feel?", "ja": "Rin を案内しているのを見たわ。どんな気分？",
+                   "options": [
+                     {"en": "Strange — and good. Like I've been here for years.", "tag": "good",
+                      "replyEn": "That's because this is your home now, Alex. Welcome home.",
+                      "replyJa": "だって、もうここがあなたの家だもの、Alex。おかえりなさい。", "next": "end"},
+                     {"en": "Good.", "tag": "flat",
+                      "replyEn": "Good. That's home, Alex. Welcome home.",
+                      "replyJa": "よかった。それが家ってものよ、Alex。おかえりなさい。", "next": "end"},
+                     {"en": "I feel like old neighbor.", "tag": "mistake",
+                      "replyEn": "“A longtime neighbor.” And you are one, Alex. Welcome home.",
+                      "replyJa": "「A longtime neighbor.」ね。そのとおりよ、Alex。おかえりなさい。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「新しく来た人を街に案内する」― できた！<br>10 日前は案内される側だったのに、今日は案内する側。間違えても、笑って、伝わる ― それがこの街の言葉だ。",
+      "phrases": ["Welcome to Millbrook!", "This is Rin. She just moved in.", "Someone did the same for me."]
     }
   ]
 }
