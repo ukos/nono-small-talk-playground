@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.1</div>
+    <div class="ver">SMALL TALK ver. 1.2</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -966,6 +966,86 @@
       ],
       "summaryDone": "今日の用事「新しく来た人を街に案内する」― できた！<br>10 日前は案内される側だったのに、今日は案内する側。間違えても、笑って、伝わる ― それがこの街の言葉だ。",
       "phrases": ["Welcome to Millbrook!", "This is Rin. She just moved in.", "Someone did the same for me."]
+    },
+    {
+      "id": "day11",
+      "dayLabel": "Day 11",
+      "title": "A Part-Time Job",
+      "errand": "カフェのアルバイトに応募する",
+      "speechRate": 1.0,
+      "intro": "11日目。そろそろ仕事がしたい。Mia のカフェの窓に『スタッフ募集』の紙が貼ってある。",
+      "scenes": [
+        {
+          "id": "elena11", "place": "隣の家", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "You're quiet this morning, Alex. Something on your mind?", "ja": "今朝は静かね、Alex。何か考えごと？",
+                   "options": [
+                     {"en": "I'm thinking of looking for a job. Mia's café is hiring.", "tag": "good",
+                      "replyEn": "Then go and ask. The worst she can say is no — and Mia never says no.",
+                      "replyJa": "じゃあ、聞きに行って。最悪でも断られるだけ ― それに Mia は断らないわ。", "next": "end"},
+                     {"en": "Nothing.", "tag": "flat",
+                      "replyEn": "Hmm. Well — Mia's café is hiring, if you're ever interested.",
+                      "replyJa": "ふーん。まあ ― Mia のカフェが人を探してるわ、興味があればね。", "next": "end"},
+                     {"en": "I want job. Mia's café need people.", "tag": "mistake",
+                      "replyEn": "“I'm looking for a job.” Go and ask Mia — she'll listen.",
+                      "replyJa": "「I'm looking for a job.」ね。Mia に聞きに行って ― 話は聞いてくれるわ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "cafe11", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "Morning, Alex! The usual?", "ja": "おはよう、Alex！いつもの？", "next": "s1"},
+            "s1": {"t": "build", "who": "Mia", "en": "You look serious. What's up?", "ja": "真剣な顔だね。どうしたの？",
+                   "tiles": ["Actually,", "I'm", "looking", "for", "a", "job.", "want", "coffee."],
+                   "target": "Actually, I'm looking for a job.",
+                   "okEn": "A job! Well — we're hiring. Weekend mornings, helping in the café. Interested?", "okJa": "仕事！ちょうど ― 募集してるの。週末の午前、カフェの手伝い。興味ある？", "next": "s2"},
+            "s2": {"t": "choice", "who": "Mia", "en": "Have you ever worked in a café?", "ja": "カフェで働いたことは？",
+                   "options": [
+                     {"en": "No, but I learn fast, and I live nearby.", "tag": "good",
+                      "replyEn": "Fast learner, nearby, and kind — that's my whole list. When can you start?",
+                      "replyJa": "覚えが早くて、近所で、優しい ― 私の条件はそれだけ。いつから来られる？", "next": "s3"},
+                     {"en": "No.", "tag": "flat",
+                      "replyEn": "Honest! I like it. Training's on me — when can you start?",
+                      "replyJa": "正直だね！気に入った。研修は私がつく ― いつから来られる？", "next": "s3"},
+                     {"en": "No work café before. But I can hard study.", "tag": "mistake",
+                      "replyEn": "“I've never worked in a café, but I'll work hard.” That works for me. When can you start?",
+                      "replyJa": "「I've never worked in a café, but I'll work hard.」ね。それで十分。いつから来られる？", "next": "s3"}
+                   ]},
+            "s3": {"t": "choice", "who": "Mia", "en": "How about a trial — this Saturday morning?", "ja": "じゃあ試しに ― 今週の土曜の朝は？",
+                   "options": [
+                     {"en": "I'd love to. What time should I come?", "tag": "good",
+                      "replyEn": "Eight o'clock. Wear something comfortable. Welcome to the team, Alex.",
+                      "replyJa": "8 時ね。動きやすい服で。ようこそ、チームへ、Alex。", "next": "end"},
+                     {"en": "Okay.", "tag": "flat",
+                      "replyEn": "Saturday, eight o'clock. Welcome to the team, Alex.",
+                      "replyJa": "土曜、8 時。ようこそ、チームへ、Alex。", "next": "end"},
+                     {"en": "Saturday good. I come what time?", "tag": "mistake",
+                      "replyEn": "“What time should I come?” — eight o'clock. Welcome to the team.",
+                      "replyJa": "「What time should I come?」と聞くんだ ― 8 時ね。ようこそ、チームへ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "rin11", "place": "帰り道", "npc": "Rin", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Rin", "en": "Alex! You look happy. Good news?", "ja": "Alex！嬉しそう。いい知らせ？",
+                   "options": [
+                     {"en": "I got a part-time job at Mia's café!", "tag": "good",
+                      "replyEn": "A job! Already? ...Maybe I can find one too, someday.",
+                      "replyJa": "仕事！もう？…私もいつか、見つけられるかな。", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "Tell me! ...A job? At the café? Wow.",
+                      "replyJa": "教えて！…仕事？カフェで？すごい。", "next": "end"},
+                     {"en": "I get job at café Mia!", "tag": "mistake",
+                      "replyEn": "“I got a job at Mia's café!” ...Maybe someday, me too.",
+                      "replyJa": "「I got a job at Mia's café!」ね。…いつか、私も。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「カフェのアルバイトに応募する」― できた！<br>仕事を探していること、未経験なこと、始められる日を伝えられた。土曜から、Mia のカフェで働く。",
+      "phrases": ["I'm looking for a job.", "I learn fast, and I live nearby.", "What time should I come?"]
     }
   ]
 }
