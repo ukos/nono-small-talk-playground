@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 0.7</div>
+    <div class="ver">SMALL TALK ver. 0.8</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -680,6 +680,86 @@
       ],
       "summaryDone": "今日の用事「床屋で髪を切る」― できた！<br>「整えるだけ」「横は短く」と希望を伝えられた。鏡の中の自分が、少し街の住人らしくなった気がする。",
       "phrases": ["Just a trim, please.", "Short on the sides, please.", "It looks great."]
+    },
+    {
+      "id": "day7",
+      "dayLabel": "Day 7",
+      "title": "At the Library",
+      "errand": "図書館でカードを作って本を借りる",
+      "speechRate": 1.0,
+      "intro": "7日目。雨の日曜日。本でも読みたいな ― 街の図書館へ行ってみよう。",
+      "scenes": [
+        {
+          "id": "bakery7", "place": "Tom's Bakery", "npc": "Tom", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Tom", "en": "Rainy Sunday, eh? Perfect day for staying in.", "ja": "雨の日曜日だねぇ。家で過ごすには最高の日だ。",
+                   "options": [
+                     {"en": "I was thinking of going to the library.", "tag": "good",
+                      "replyEn": "Great idea. Grace will sort you out. There's a cookbook there with my name on a cake, ha!",
+                      "replyJa": "いいね。Grace が何とかしてくれる。あそこには、俺の名前のケーキが載った料理本があるんだ、はは！", "next": "end"},
+                     {"en": "Yeah.", "tag": "flat",
+                      "replyEn": "Library weather, this. Grace will sort you out.",
+                      "replyJa": "図書館日和だね、これは。Grace が何とかしてくれる。", "next": "end"},
+                     {"en": "I go library today.", "tag": "mistake",
+                      "replyEn": "“I'm going to the library” — good plan. Grace will sort you out.",
+                      "replyJa": "「I'm going to the library」ね ― いい計画だ。Grace が何とかしてくれるよ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "library", "place": "図書館", "npc": "Grace", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Grace", "en": "Good morning. Can I help you?", "ja": "おはようございます。ご用件は？", "next": "s1"},
+            "s1": {"t": "build", "who": "Grace", "en": "A new face. What can I do for you?", "ja": "初めてのお顔ですね。何をお手伝いしましょう？",
+                   "tiles": ["How", "do", "I", "get", "a", "library", "card?", "where", "is"],
+                   "target": "How do I get a library card?",
+                   "okEn": "Of course. Fill in this form, please. Do you have ID?", "okJa": "もちろんです。この用紙に記入してください。身分証はお持ちですか？", "next": "s2"},
+            "s2": {"t": "choice", "who": "Grace", "en": "Here is your card. You can borrow up to five books.", "ja": "こちらがあなたのカードです。本は 5 冊まで借りられます。",
+                   "options": [
+                     {"en": "Thank you. When are they due back?", "tag": "good",
+                      "replyEn": "In three weeks — the date is stamped inside. Take your time.",
+                      "replyJa": "3 週間後です ― 日付は中にはんこが押してあります。ゆっくりどうぞ。", "next": "s3"},
+                     {"en": "Five books. Okay.", "tag": "flat",
+                      "replyEn": "And they're due in three weeks. Enjoy.",
+                      "replyJa": "返却は 3 週間後です。楽しんで。", "next": "s3"},
+                     {"en": "When I return must?", "tag": "mistake",
+                      "replyEn": "“When do I have to return them?” — in three weeks. The date's inside.",
+                      "replyJa": "「When do I have to return them?」と聞くんです ― 3 週間後です。日付は中です。", "next": "s3"}
+                   ]},
+            "s3": {"t": "choice", "who": "Grace", "en": "Looking for anything in particular?", "ja": "何かお探しの本は？",
+                   "options": [
+                     {"en": "Do you have any cookbooks? Tom recommended one.", "tag": "good",
+                      "replyEn": "Cookbooks are on the second shelf. Tom's cake book is very popular.",
+                      "replyJa": "料理本は 2 番目の棚です。Tom のケーキの本はとても人気ですよ。", "next": "end"},
+                     {"en": "Just looking.", "tag": "flat",
+                      "replyEn": "Take your time. I'm here if you need me.",
+                      "replyJa": "ごゆっくり。必要なときは声をかけてください。", "next": "end"},
+                     {"en": "I want cook book.", "tag": "mistake",
+                      "replyEn": "“I'm looking for a cookbook.” Second shelf, over there.",
+                      "replyJa": "「I'm looking for a cookbook.」と ― 2 番目の棚、あちらです。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "elena7", "place": "家の前", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Books! Someone had a good morning.", "ja": "本！いい朝だったのね。",
+                   "options": [
+                     {"en": "I got my library card today.", "tag": "good",
+                      "replyEn": "Your library card! Alex, you're really settling in now.",
+                      "replyJa": "図書館カード！Alex、すっかりこの街の住人ね。", "next": "end"},
+                     {"en": "Yes, five books.", "tag": "flat",
+                      "replyEn": "Five books and a card. You're really one of us now.",
+                      "replyJa": "本 5 冊にカードまで。もうすっかり私たちの仲間ね。", "next": "end"},
+                     {"en": "I borrowed book five.", "tag": "mistake",
+                      "replyEn": "“I borrowed five books.” Five! You're really settling in, Alex.",
+                      "replyJa": "「I borrowed five books.」ね。5 冊も！すっかり住人ね、Alex。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「図書館でカードを作って本を借りる」― できた！<br>カードの作り方も、返却日も聞けた。Elena に「すっかり住人ね」と言われて、なんだか誇らしい。",
+      "phrases": ["How do I get a library card?", "When are they due back?", "I got my library card today."]
     }
   ]
 }
