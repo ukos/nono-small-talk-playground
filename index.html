@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SMALL TALK — Mistakes Welcome</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:#2b2118;color:#2b2118;display:flex;justify-content:center}
+  #app{width:100%;max-width:480px;min-height:100dvh;background:#fdf6ea;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  button{font-family:inherit;cursor:pointer}
+
+  /* ---------- タイトル画面 ---------- */
+  #title{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px;background:linear-gradient(180deg,#a8d4f0 0%,#cfe8f7 55%,#fdf6ea 100%)}
+  #title .logo{text-align:center;margin-bottom:8px}
+  #title .logo .main{font-size:52px;font-weight:900;letter-spacing:2px;line-height:1.05;
+    background:linear-gradient(180deg,#fff3d6 20%,#ffb877 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(2px 2px 0 #7a4a21) drop-shadow(-1px -1px 0 #7a4a21) drop-shadow(1px -1px 0 #7a4a21) drop-shadow(-1px 1px 0 #7a4a21)}
+  #title .logo .sub{margin-top:10px;font-size:19px;font-weight:700;color:#4d7c4d;letter-spacing:3px}
+  #title .town{margin:18px 0 30px;font-size:13px;color:#5b4632;background:rgba(255,255,255,.75);padding:6px 14px;border-radius:999px}
+  #title .menu{width:100%;display:flex;flex-direction:column;gap:12px}
+  #title .menu button{width:100%;height:54px;font-size:17px;font-weight:700;color:#fff;background:#e07b39;border:3px solid #7a4a21;border-radius:14px;white-space:nowrap;overflow:hidden;text-align:center}
+  #title .menu button.sub2{background:#fffaf0;color:#7a4a21}
+  #title .menu button:disabled{opacity:.45}
+  #title .ver{margin-top:26px;font-size:11px;color:#8a7358}
+  #title .note{margin-top:8px;font-size:11px;color:#8a7358;text-align:center;line-height:1.6}
+
+  /* ---------- ゲーム画面 ---------- */
+  #game{flex:1;display:none;flex-direction:column}
+  #hud{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#7a4a21;color:#fff7e8}
+  #hud .day{font-weight:900;font-size:15px;white-space:nowrap}
+  #hud .place{font-size:13px;background:rgba(255,255,255,.18);padding:3px 10px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #hud .sp{flex:1}
+  #hud .tbtn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;font-size:12px;padding:5px 9px;white-space:nowrap}
+  #hud .tbtn.off{opacity:.45}
+  #errand{padding:8px 14px;background:#ffedc9;border-bottom:2px dashed #d9a75a;font-size:13px;color:#6b4a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #log{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:12px}
+  .narr{align-self:center;max-width:92%;background:#efe3cb;color:#5b4632;font-size:13px;line-height:1.7;padding:9px 14px;border-radius:12px;text-align:center}
+  .row{display:flex;flex-direction:column;max-width:88%}
+  .row.npc{align-self:flex-start}
+  .row.me{align-self:flex-end;align-items:flex-end}
+  .who{font-size:11px;font-weight:700;color:#a07a4a;margin:0 4px 3px}
+  .bubble{padding:11px 14px;border-radius:16px;font-size:16px;line-height:1.55;position:relative;word-break:break-word}
+  .row.npc .bubble{background:#fff;border:2px solid #e5cf9f;border-bottom-left-radius:4px}
+  .row.me .bubble{background:#ffe1ae;border:2px solid #e0a458;border-bottom-right-radius:4px}
+  .bubble .en{font-family:"Segoe UI",Verdana,sans-serif}
+  .bubble .ja{display:block;margin-top:5px;font-size:12px;color:#9a8266;line-height:1.5}
+  .row.me .bubble .ja{color:#8a6a42}
+  .react{align-self:flex-start;font-size:12px;color:#b06a28;margin:-4px 0 0 6px}
+  #panel{padding:10px 14px 16px;border-top:2px solid #efdfba;background:#fdf6ea}
+  #panel .hint{font-size:12px;color:#a07a4a;margin-bottom:8px}
+  .choices{display:flex;flex-direction:column;gap:10px}
+  .choices button{width:100%;min-height:50px;padding:10px 14px;font-size:15px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;border:2px solid #d9a75a;border-radius:12px;color:#4a3520}
+  .choices button:active{background:#ffedc9}
+  #buildArea{display:none}
+  #answerLine{min-height:52px;background:#fff;border:2px dashed #d9a75a;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+  #answerLine .ph{font-size:13px;color:#b39b72}
+  .tile{font-family:"Segoe UI",Verdana,sans-serif;font-size:15px;background:#ffe1ae;border:2px solid #e0a458;border-radius:9px;padding:7px 11px}
+  #tileBox{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  #tileBox .tile{background:#fff;border-color:#cdb489}
+  #tileBox .tile.used{opacity:.25;pointer-events:none}
+  .bigbtn{width:100%;height:52px;font-size:16px;font-weight:700;color:#fff;background:#e07b39;border:3px solid #7a4a21;border-radius:12px;white-space:nowrap}
+  .bigbtn:disabled{opacity:.45}
+  #nextBtn{display:none}
+
+  /* ---------- 1日のまとめ ---------- */
+  #summary{flex:1;display:none;flex-direction:column;padding:28px 24px;background:linear-gradient(180deg,#ffe9c4,#fdf6ea)}
+  #summary h2{font-size:24px;color:#7a4a21;margin-bottom:6px}
+  #summary .done{background:#fff;border:2px solid #e5cf9f;border-radius:14px;padding:14px 16px;margin:14px 0;font-size:15px;line-height:1.7}
+  #summary h3{font-size:14px;color:#a07a4a;margin:12px 0 8px}
+  #summary ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  #summary li{background:#fff;border:2px solid #e5cf9f;border-radius:10px;padding:9px 12px;font-family:"Segoe UI",Verdana,sans-serif;font-size:15px}
+  #summary .menu{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+  #summary .menu button{width:100%;height:52px;font-size:16px;font-weight:700;border-radius:12px;white-space:nowrap;background:#e07b39;color:#fff;border:3px solid #7a4a21}
+  #summary .menu button.sub2{background:#fffaf0;color:#7a4a21}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- タイトル画面 -->
+  <section id="title">
+    <div class="logo">
+      <div class="main">SMALL<br>TALK</div>
+      <div class="sub">Mistakes Welcome</div>
+    </div>
+    <div class="town">英語しか通じない小さな街 Millbrook での暮らし</div>
+    <div class="menu">
+      <button id="btnStart">はじめから</button>
+      <button id="btnContinue" class="sub2">つづきから</button>
+    </div>
+    <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
+    <div class="ver">SMALL TALK ver. 0.1</div>
+  </section>
+
+  <!-- ゲーム画面 -->
+  <section id="game">
+    <div id="hud">
+      <span class="day" id="hudDay">Day 1</span>
+      <span class="place" id="hudPlace">Millbrook</span>
+      <span class="sp"></span>
+      <button class="tbtn" id="btnJa">訳 ON</button>
+      <button class="tbtn" id="btnVoice">音声 ON</button>
+    </div>
+    <div id="errand">今日の用事：</div>
+    <div id="log"></div>
+    <div id="panel">
+      <div class="choices" id="choices"></div>
+      <div id="buildArea">
+        <div class="hint">単語タイルをタップして文を組み立てよう。置いたタイルをタップすると戻せます。</div>
+        <div id="answerLine"><span class="ph">ここに文ができます</span></div>
+        <div id="tileBox"></div>
+        <button class="bigbtn" id="btnSay">言ってみる</button>
+      </div>
+      <button class="bigbtn" id="nextBtn">つぎへ</button>
+    </div>
+  </section>
+
+  <!-- 1日のまとめ -->
+  <section id="summary">
+    <h2 id="sumTitle">Day 1 おつかれさま</h2>
+    <div class="done" id="sumDone"></div>
+    <h3>今日 言えるようになった表現</h3>
+    <ul id="sumPhrases"></ul>
+    <div class="menu">
+      <button id="btnAgain" class="sub2">Day 1 をもう一度</button>
+      <button id="btnToTitle">タイトルへ</button>
+    </div>
+  </section>
+
+</div>
+
+<script type="application/json" id="gamedata">
+{
+  "town": "Millbrook",
+  "hero": "Alex",
+  "days": [
+    {
+      "id": "day1",
+      "dayLabel": "Day 1",
+      "title": "Moving Day",
+      "errand": "パン屋でパンを買う",
+      "speechRate": 0.85,
+      "intro": "Millbrook ― 人口およそ3,000人の小さな街。Alexは今日、この街に引っ越してきた。まずは隣の人に挨拶をしよう。",
+      "scenes": [
+        {
+          "id": "elena", "place": "隣の家", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Elena", "en": "Oh, hello! Are you new here?", "ja": "あら、こんにちは！あなた、この辺りは初めて？", "next": "s1"},
+            "s1": {"t": "build", "who": "Elena", "en": "I'm Elena. What's your name?", "ja": "私は Elena。お名前は？",
+                   "tiles": ["Hi,", "I'm", "Alex.", "I", "just", "moved", "in.", "my", "school."],
+                   "target": "Hi, I'm Alex. I just moved in.",
+                   "okEn": "Welcome to Millbrook, Alex! I'm Elena — I live next door.", "okJa": "Millbrook へようこそ、Alex！私は Elena。お隣に住んでいるの。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Elena", "en": "If you need anything, just knock on my door, okay?", "ja": "何かあったら、いつでもドアを叩いてね、いい？",
+                   "options": [
+                     {"en": "Thank you. That's very kind of you.", "tag": "good",
+                      "replyEn": "Anytime, dear. Now, are you hungry? Tom's bakery is just around the corner.",
+                      "replyJa": "いつでもどうぞ。ところで、お腹は空いてない？Tom のパン屋が、すぐそこの角にあるわよ。", "next": "end"},
+                     {"en": "Okay. Thanks.", "tag": "flat",
+                      "replyEn": "Okay! Oh — if you're hungry, Tom's bakery is just around the corner.",
+                      "replyJa": "うん！あ、もしお腹が空いたら、Tom のパン屋がすぐそこの角にあるわ。", "next": "end"},
+                     {"en": "I need a bread.", "tag": "mistake",
+                      "replyEn": "Bread? Then Tom's bakery is the place — just around the corner. He opens at eight.",
+                      "replyJa": "パン？それなら Tom のパン屋よ。すぐそこの角にあるの。8時に開くわ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "bakery", "place": "Tom's Bakery", "npc": "Tom", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Tom", "en": "Morning! Welcome to Tom's Bakery. What can I get you?", "ja": "おはよう！Tom's Bakery へようこそ。何にしましょう？", "next": "s1"},
+            "s1": {"t": "choice", "who": "Tom", "en": "We have bread, croissants, and muffins today.", "ja": "今日はパンとクロワッサンとマフィンがあるよ。",
+                   "options": [
+                     {"en": "Could I have a loaf of bread, please?", "tag": "good",
+                      "replyEn": "Of course! One loaf, fresh out of the oven.",
+                      "replyJa": "もちろん！焼きたてのパン 1 斤だね。", "next": "s2"},
+                     {"en": "Bread. Give me bread.", "tag": "blunt",
+                      "replyEn": "Ha! One loaf, coming right up. Little tip — “please” makes the bread taste better.",
+                      "replyJa": "はは！パン 1 斤、すぐ出すよ。こっそり教えるとね、「please」を付けるとパンがおいしくなるんだ。", "next": "s2"},
+                     {"en": "I want a bread, please.", "tag": "mistake",
+                      "replyEn": "One loaf of bread — got it! Here you go.",
+                      "replyJa": "パン 1 斤だね ― はい、どうぞ。", "next": "s2"}
+                   ]},
+            "s2": {"t": "build", "who": "Tom", "en": "Anything else?", "ja": "他には？",
+                   "tiles": ["Could", "I", "have", "a", "croissant,", "too?", "two", "yesterday."],
+                   "target": "Could I have a croissant, too?",
+                   "okEn": "One croissant, too. Here you are!", "okJa": "クロワッサンも 1 つ。はい、どうぞ！", "next": "s3"},
+            "s3": {"t": "choice", "who": "Tom", "en": "That'll be four dollars.", "ja": "4 ドルになります。",
+                   "options": [
+                     {"en": "Here you are.", "tag": "good",
+                      "replyEn": "Thanks a lot! Come again!",
+                      "replyJa": "ありがとう！また来てね！", "next": "end"},
+                     {"en": "Okay.", "tag": "flat",
+                      "replyEn": "Thanks! Quiet type, huh? Come again!",
+                      "replyJa": "ありがとう！静かなタイプだね？また来てね！", "next": "end"},
+                     {"en": "Yes.", "tag": "mistake",
+                      "replyEn": "Ha! I like you. I mean — the four dollars, please.",
+                      "replyJa": "はは！気に入ったよ。あのね ― 4 ドル、くださいな。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "cafe", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "Hi there! Sit anywhere you like.", "ja": "いらっしゃい！好きな席にどうぞ。", "next": "s1"},
+            "s1": {"t": "choice", "who": "Mia", "en": "Would you like some coffee?", "ja": "コーヒーはどう？",
+                   "options": [
+                     {"en": "Yes, please. A coffee.", "tag": "good",
+                      "replyEn": "One coffee, coming up!",
+                      "replyJa": "コーヒー 1 つ、すぐ持ってくるね！", "next": "s2"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "One coffee! Short and sweet.",
+                      "replyJa": "コーヒー 1 つ！短くてよし。", "next": "s2"},
+                     {"en": "Coffee me.", "tag": "mistake",
+                      "replyEn": "One coffee — got it! Around here we say, “A coffee, please.”",
+                      "replyJa": "コーヒー 1 つ、わかった！この辺りでは「A coffee, please」って言うんだよ。", "next": "s2"}
+                   ]},
+            "s2": {"t": "choice", "who": "Mia", "en": "For here, or to go?", "ja": "店内で？それとも持ち帰り？",
+                   "options": [
+                     {"en": "For here, please.", "tag": "good",
+                      "replyEn": "For here. Take your time.",
+                      "replyJa": "店内で。ゆっくりしてね。", "next": "s3"},
+                     {"en": "Yes.", "tag": "mistake",
+                      "replyEn": "Ha! That question needs a place, not a yes. For here? …Great, for here.",
+                      "replyJa": "はは！その質問は「はい」じゃなくて場所で答えるんだ。店内でいい？……うん、店内だね。", "next": "s3"}
+                   ]},
+            "s3": {"t": "choice", "who": "Mia", "en": "You're new in town, right? I'm Mia. What's your name?", "ja": "街に来たばかりでしょ？私は Mia。あなたの名前は？",
+                   "options": [
+                     {"en": "I'm Alex. I just moved here.", "tag": "good",
+                      "replyEn": "Alex! Welcome to Millbrook.",
+                      "replyJa": "Alex！Millbrook へようこそ。", "next": "s4"},
+                     {"en": "Alex.", "tag": "flat",
+                      "replyEn": "Alex. Short and clear! Nice to meet you.",
+                      "replyJa": "Alex。短くてはっきり！よろしくね。", "next": "s4"},
+                     {"en": "Me Alex. I live here now.", "tag": "mistake",
+                      "replyEn": "Alex! Try it like this — “I'm Alex. I just moved here.” You'll get it fast, I can tell.",
+                      "replyJa": "Alex だね！こう言ってみて ―「I'm Alex. I just moved here.」すぐに言えるようになるよ。", "next": "s4"}
+                   ]},
+            "s4": {"t": "line", "who": "Mia", "en": "If you want to practice English, this café is the place. Come anytime.", "ja": "英語の練習がしたくなったら、このカフェに来てね。いつでも歓迎だよ。", "next": "end"}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「パン屋でパンを買う」― できた！<br>隣の Elena、パン屋の Tom、カフェの Mia と話せた。間違えたところもあったけど、ちゃんと通じて、話は前に進んだ。",
+      "phrases": ["I'm Alex. I just moved in.", "Could I have a loaf of bread, please?", "For here, please."]
+    }
+  ]
+}
+</script>
+
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("gamedata").textContent);
+const SAVE_KEY = "smalltalk-save-v1";
+const $ = id => document.getElementById(id);
+const logEl = $("log"), choicesEl = $("choices"), buildArea = $("buildArea"),
+      nextBtn = $("nextBtn"), answerLine = $("answerLine"), tileBox = $("tileBox");
+
+let save = loadSave();
+let settings = save.settings || { voice: true, ja: true };
+let day = null, scene = null, nodeId = null, pendingNext = null;
+let built = []; // indices into current build tiles
+
+function loadSave() {
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch (e) { return {}; }
+}
+function storeSave() {
+  save.settings = settings;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+}
+function show(id) {
+  for (const s of ["title", "game", "summary"]) $(s).style.display = (s === id) ? "flex" : "none";
+}
+function speak(text) {
+  if (!settings.voice || !("speechSynthesis" in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = day ? (day.speechRate || 0.9) : 0.9;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function scrollLog() { logEl.scrollTop = logEl.scrollHeight; }
+function addNarr(text) {
+  const d = document.createElement("div");
+  d.className = "narr"; d.innerHTML = text;
+  logEl.appendChild(d); scrollLog();
+}
+function addBubble(who, en, ja) {
+  const row = document.createElement("div");
+  row.className = "row " + (who === DATA.hero ? "me" : "npc");
+  if (who !== DATA.hero) {
+    const w = document.createElement("div");
+    w.className = "who"; w.textContent = who;
+    row.appendChild(w);
+  }
+  const b = document.createElement("div");
+  b.className = "bubble";
+  const e = document.createElement("span");
+  e.className = "en"; e.textContent = en;
+  b.appendChild(e);
+  if (ja && settings.ja) {
+    const j = document.createElement("span");
+    j.className = "ja"; j.textContent = ja;
+    b.appendChild(j);
+  }
+  row.appendChild(b);
+  logEl.appendChild(row); scrollLog();
+  return row;
+}
+function clearPanel() {
+  choicesEl.innerHTML = "";
+  buildArea.style.display = "none";
+  nextBtn.style.display = "none";
+  pendingNext = null;
+}
+function armNext(next) {
+  pendingNext = next;
+  nextBtn.style.display = "block";
+}
+nextBtn.addEventListener("click", () => { if (pendingNext) goNode(pendingNext); });
+
+function goNode(id) {
+  clearPanel();
+  if (id === "end") { nextScene(); return; }
+  nodeId = id;
+  const n = scene.nodes[id];
+  if (!n) return;
+  if (n.t === "line") {
+    addBubble(n.who, n.en, n.ja);
+    speak(n.en);
+    armNext(n.next);
+  } else if (n.t === "choice") {
+    addBubble(n.who, n.en, n.ja);
+    speak(n.en);
+    for (const opt of n.options) {
+      const b = document.createElement("button");
+      b.textContent = opt.en;
+      b.addEventListener("click", () => {
+        choicesEl.innerHTML = "";
+        addBubble(DATA.hero, opt.en, null);
+        addBubble(n.who, opt.replyEn, opt.replyJa);
+        speak(opt.replyEn);
+        armNext(opt.next);
+      });
+      choicesEl.appendChild(b);
+    }
+  } else if (n.t === "build") {
+    addBubble(n.who, n.en, n.ja);
+    speak(n.en);
+    startBuild(n);
+  }
+}
+function startBuild(n) {
+  built = [];
+  buildArea.style.display = "block";
+  renderBuild(n);
+  $("btnSay").onclick = () => {
+    const said = built.map(i => n.tiles[i]).join(" ");
+    if (said === n.target) {
+      buildArea.style.display = "none";
+      addBubble(DATA.hero, said, null);
+      addBubble(n.who, n.okEn, n.okJa);
+      speak(n.okEn);
+      armNext(n.next);
+    } else {
+      const first = n.target.split(" ")[0];
+      let r = logEl.querySelector(".react");
+      if (!r) {
+        r = document.createElement("div");
+        r.className = "react";
+        logEl.appendChild(r);
+      }
+      r.textContent = scene.npc + "： Hmm? もう一度どうぞ（ヒント： 最初は “" + first + "” から）";
+      scrollLog();
+    }
+  };
+}
+function renderBuild(n) {
+  answerLine.innerHTML = "";
+  if (!built.length) {
+    const ph = document.createElement("span");
+    ph.className = "ph"; ph.textContent = "ここに文ができます";
+    answerLine.appendChild(ph);
+  }
+  for (const i of built) {
+    const t = document.createElement("button");
+    t.className = "tile"; t.textContent = n.tiles[i];
+    t.addEventListener("click", () => {
+      built = built.filter(x => x !== i);
+      renderBuild(n);
+    });
+    answerLine.appendChild(t);
+  }
+  tileBox.innerHTML = "";
+  n.tiles.forEach((word, i) => {
+    const t = document.createElement("button");
+    t.className = "tile" + (built.includes(i) ? " used" : "");
+    t.textContent = word;
+    t.addEventListener("click", () => {
+      if (!built.includes(i)) { built.push(i); renderBuild(n); }
+    });
+    tileBox.appendChild(t);
+  });
+}
+function nextScene() {
+  const idx = day.scenes.indexOf(scene);
+  if (idx + 1 < day.scenes.length) startScene(day.scenes[idx + 1]);
+  else finishDay();
+}
+function startScene(s) {
+  scene = s;
+  $("hudPlace").textContent = s.place;
+  addNarr("― " + s.place + " ―");
+  goNode(s.start);
+}
+function startDay(d) {
+  day = d;
+  show("game");
+  logEl.innerHTML = "";
+  $("hudDay").textContent = d.dayLabel + " — " + d.title;
+  $("errand").textContent = "今日の用事： " + d.errand;
+  addNarr(d.intro);
+  startScene(d.scenes[0]);
+}
+function finishDay() {
+  save.done = save.done || [];
+  if (!save.done.includes(day.id)) save.done.push(day.id);
+  save.phrases = Array.from(new Set([...(save.phrases || []), ...day.phrases]));
+  storeSave();
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  $("sumTitle").textContent = day.dayLabel + " おつかれさま";
+  $("sumDone").innerHTML = day.summaryDone;
+  const ul = $("sumPhrases");
+  ul.innerHTML = "";
+  for (const p of day.phrases) {
+    const li = document.createElement("li");
+    li.textContent = p;
+    ul.appendChild(li);
+  }
+  show("summary");
+  refreshTitle();
+}
+function refreshTitle() {
+  const has = save.done && save.done.length;
+  $("btnContinue").disabled = !has;
+  $("btnContinue").textContent = has ? "つづきから（Day 1 のまとめ）" : "つづきから";
+}
+$("btnStart").addEventListener("click", () => startDay(DATA.days[0]));
+$("btnContinue").addEventListener("click", () => { day = DATA.days[0]; finishDayViewOnly(); });
+function finishDayViewOnly() {
+  $("sumTitle").textContent = day.dayLabel + " おつかれさま";
+  $("sumDone").innerHTML = day.summaryDone;
+  const ul = $("sumPhrases");
+  ul.innerHTML = "";
+  for (const p of day.phrases) {
+    const li = document.createElement("li");
+    li.textContent = p;
+    ul.appendChild(li);
+  }
+  show("summary");
+}
+$("btnAgain").addEventListener("click", () => startDay(DATA.days[0]));
+$("btnToTitle").addEventListener("click", () => { refreshTitle(); show("title"); });
+$("btnJa").addEventListener("click", () => {
+  settings.ja = !settings.ja; storeSave(); syncToggles();
+});
+$("btnVoice").addEventListener("click", () => {
+  settings.voice = !settings.voice; storeSave(); syncToggles();
+  if (!settings.voice && "speechSynthesis" in window) speechSynthesis.cancel();
+});
+function syncToggles() {
+  $("btnJa").textContent = settings.ja ? "訳 ON" : "訳 OFF";
+  $("btnJa").classList.toggle("off", !settings.ja);
+  $("btnVoice").textContent = settings.voice ? "音声 ON" : "音声 OFF";
+  $("btnVoice").classList.toggle("off", !settings.voice);
+}
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+syncToggles();
+refreshTitle();
+show("title");
+</script>
+</body>
+</html>
