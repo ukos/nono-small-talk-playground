@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 0.4</div>
+    <div class="ver">SMALL TALK ver. 0.5</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -440,6 +440,86 @@
       ],
       "summaryDone": "今日の用事「スーパーで夕食の買い物をする」― できた！<br>場所を聞いて、数を言って、支払いまで一人で済ませた。Mia の話し方はもうすっかり自然で、それでも会話が続いた。",
       "phrases": ["Where are the eggs?", "A dozen, please.", "I bought eggs and milk."]
+    },
+    {
+      "id": "day4",
+      "dayLabel": "Day 4",
+      "title": "A Trip to Riverside",
+      "errand": "駅で隣町への切符を買う",
+      "speechRate": 1.0,
+      "intro": "4日目。今日は隣町の Riverside まで、小さな旅に出る。まずは Tom のパン屋に寄って、それから駅で切符を買おう。",
+      "scenes": [
+        {
+          "id": "bakery4", "place": "Tom's Bakery", "npc": "Tom", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Tom", "en": "Morning, Alex! You're up early today.", "ja": "おはよう、Alex！今日は早いね。",
+                   "options": [
+                     {"en": "I'm taking a trip to Riverside today.", "tag": "good",
+                      "replyEn": "Riverside! Nice. Grab a croissant for the train — on the house.",
+                      "replyJa": "Riverside！いいね。電車用にクロワッサンを持っていきな ― サービスだよ。", "next": "end"},
+                     {"en": "Trip today.", "tag": "flat",
+                      "replyEn": "A trip! Riverside? Grab a croissant for the train.",
+                      "replyJa": "旅行！Riverside？電車用にクロワッサンを持っていきな。", "next": "end"},
+                     {"en": "I go to trip today.", "tag": "mistake",
+                      "replyEn": "“I'm taking a trip” — say it like that. Riverside, right? Have a croissant for the train.",
+                      "replyJa": "「I'm taking a trip」って言うんだ。その言い方で。Riverside だよね？電車用にクロワッサンを持っていきな。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "station", "place": "Millbrook 駅", "npc": "Ken", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Ken", "en": "Good morning. Where are you traveling to today?", "ja": "おはようございます。今日はどちらまで？", "next": "s1"},
+            "s1": {"t": "build", "who": "Ken", "en": "Riverside? Let me check the board.", "ja": "Riverside？掲示板を見てみるね。",
+                   "tiles": ["A", "ticket", "to", "Riverside,", "please.", "for", "tomorrow."],
+                   "target": "A ticket to Riverside, please.",
+                   "okEn": "To Riverside. One-way or round-trip?", "okJa": "Riverside だね。片道？往復？", "next": "s2"},
+            "s2": {"t": "choice", "who": "Ken", "en": "The train ride is about forty minutes.", "ja": "電車でだいたい 40 分だよ。",
+                   "options": [
+                     {"en": "Round-trip, please.", "tag": "good",
+                      "replyEn": "Round-trip — twenty dollars. The next train is at ten fifteen, platform two.",
+                      "replyJa": "往復 ― 20 ドル。次の電車は 10 時 15 分、2 番ホームだよ。", "next": "s3"},
+                     {"en": "One-way.", "tag": "flat",
+                      "replyEn": "One-way — twelve dollars. Next train's at ten fifteen, platform two.",
+                      "replyJa": "片道 ― 12 ドル。次の電車は 10 時 15 分、2 番ホーム。", "next": "s3"},
+                     {"en": "I want go and back ticket.", "tag": "mistake",
+                      "replyEn": "A round-trip ticket — got it. Twenty dollars, train at ten fifteen, platform two.",
+                      "replyJa": "往復の切符だね ― わかった。20 ドル、10 時 15 分の電車、2 番ホームだよ。", "next": "s3"}
+                   ]},
+            "s3": {"t": "choice", "who": "Ken", "en": "Anything else I can do for you?", "ja": "他に何かある？",
+                   "options": [
+                     {"en": "What time is the last train back?", "tag": "good",
+                      "replyEn": "The last one back is at eight forty-five. Don't miss it!",
+                      "replyJa": "戻りの最終は 8 時 45 分。乗り遅れないでね！", "next": "end"},
+                     {"en": "No, thanks.", "tag": "flat",
+                      "replyEn": "Okay — have a great trip!",
+                      "replyJa": "了解 ― いい旅を！", "next": "end"},
+                     {"en": "When is train of return last?", "tag": "mistake",
+                      "replyEn": "The last train back? Eight forty-five. Plenty of time.",
+                      "replyJa": "戻りの最終電車？8 時 45 分だよ。時間はたっぷりある。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "platform", "place": "駅のホーム", "npc": "Nora", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Nora", "en": "Alex? Fancy meeting you here! Where are you off to?", "ja": "Alex？こんなところで会うなんて！どこへ行くの？",
+                   "options": [
+                     {"en": "To Riverside, to see the market.", "tag": "good",
+                      "replyEn": "The market! Get the jam from the old lady by the bridge — trust me.",
+                      "replyJa": "市場！橋のそばのおばあさんのジャムを買ってみて ― 私を信じて。", "next": "end"},
+                     {"en": "Riverside.", "tag": "flat",
+                      "replyEn": "Riverside! Same as me, then. Let's sit together on the train.",
+                      "replyJa": "Riverside！じゃあ私と同じだ。一緒に座ろう、電車で。", "next": "end"},
+                     {"en": "I go see market.", "tag": "mistake",
+                      "replyEn": "“I'm going to see the market.” The jam by the bridge is famous, you know.",
+                      "replyJa": "「I'm going to see the market.」ね。橋のそばのジャムが有名なんだよ。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「駅で隣町への切符を買う」― できた！<br>往復と片道、ホームの番号、最終電車の時刻まで聞けた。住人たちはもう完全に自然な速さで話しているのに、会話が続いている。",
+      "phrases": ["A ticket to Riverside, please.", "Round-trip, please.", "What time is the last train back?"]
     }
   ]
 }
