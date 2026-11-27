@@ -66,6 +66,17 @@
   .bigbtn:disabled{opacity:.45}
   #nextBtn{display:none}
 
+  /* ---------- 日選択 ---------- */
+  #days{flex:1;display:none;flex-direction:column;padding:28px 24px;background:linear-gradient(180deg,#a8d4f0,#fdf6ea)}
+  #days h2{font-size:22px;color:#7a4a21;margin-bottom:18px}
+  #dayList{display:flex;flex-direction:column;gap:12px}
+  #dayList button{width:100%;min-height:58px;padding:10px 14px;text-align:left;background:#fff;border:2px solid #d9a75a;border-radius:12px;color:#4a3520}
+  #dayList button .dl{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #dayList button .de{display:block;font-size:12px;color:#a07a4a;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #dayList button:disabled{opacity:.5}
+  #days .menu{margin-top:auto}
+  #days .menu button{width:100%;height:52px;font-size:16px;font-weight:700;border-radius:12px;white-space:nowrap;background:#fffaf0;color:#7a4a21;border:3px solid #7a4a21}
+
   /* ---------- 1日のまとめ ---------- */
   #summary{flex:1;display:none;flex-direction:column;padding:28px 24px;background:linear-gradient(180deg,#ffe9c4,#fdf6ea)}
   #summary h2{font-size:24px;color:#7a4a21;margin-bottom:6px}
@@ -85,11 +96,19 @@
   <section id="title">
     <img class="logoimg" src="assets/logo.jpg" alt="SMALL TALK — Mistakes Welcome">
     <div class="menu">
-      <button id="btnStart">はじめから</button>
-      <button id="btnContinue" class="sub2">つづきから</button>
+      <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 0.2</div>
+    <div class="ver">SMALL TALK ver. 0.3</div>
+  </section>
+
+  <!-- 日選択画面 -->
+  <section id="days">
+    <h2>どの日から？</h2>
+    <div id="dayList"></div>
+    <div class="menu">
+      <button id="btnDaysBack">タイトルへ</button>
+    </div>
   </section>
 
   <!-- ゲーム画面 -->
@@ -122,8 +141,9 @@
     <h3>今日 言えるようになった表現</h3>
     <ul id="sumPhrases"></ul>
     <div class="menu">
-      <button id="btnAgain" class="sub2">Day 1 をもう一度</button>
-      <button id="btnToTitle">タイトルへ</button>
+      <button id="btnAgain" class="sub2">もう一度</button>
+      <button id="btnDays">日を選ぶ</button>
+      <button id="btnToTitle" class="sub2">タイトルへ</button>
     </div>
   </section>
 
@@ -241,6 +261,105 @@
       ],
       "summaryDone": "今日の用事「パン屋でパンを買う」― できた！<br>隣の Elena、パン屋の Tom、カフェの Mia と話せた。間違えたところもあったけど、ちゃんと通じて、話は前に進んだ。",
       "phrases": ["I'm Alex. I just moved in.", "Could I have a loaf of bread, please?", "For here, please."]
+    },
+    {
+      "id": "day2",
+      "dayLabel": "Day 2",
+      "title": "A Package Home",
+      "errand": "郵便局で実家へ荷物を出す",
+      "speechRate": 0.9,
+      "intro": "2日目の朝。今日は実家へ荷物を送る日。まずは Mia のカフェに寄ってから、郵便局へ行こう。",
+      "scenes": [
+        {
+          "id": "cafe2", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "Morning, Alex! You're back.", "ja": "おはよう、Alex！また来てくれたんだね。", "next": "s1"},
+            "s1": {"t": "choice", "who": "Mia", "en": "Coffee again?", "ja": "今日もコーヒー？",
+                   "options": [
+                     {"en": "Yes, please — to go today.", "tag": "good",
+                      "replyEn": "To go! You remembered. One coffee to go.",
+                      "replyJa": "持ち帰り！覚えてたね。コーヒー 1 つ、持ち帰りで。", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "One coffee! Here you go — have a good day.",
+                      "replyJa": "コーヒー 1 つ！はい、どうぞ ― いい一日を。", "next": "end"},
+                     {"en": "I go coffee.", "tag": "mistake",
+                      "replyEn": "A coffee to go? Got it — “a coffee to go,” like that.",
+                      "replyJa": "持ち帰りのコーヒーだね？わかった ―「a coffee to go」って言うんだよ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "post", "place": "郵便局", "npc": "Sam", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Sam", "en": "Hi! Welcome to Millbrook Post Office. How can I help you?", "ja": "こんにちは！Millbrook 郵便局へようこそ。ご用件は？", "next": "s1"},
+            "s1": {"t": "build", "who": "Sam", "en": "Sure, what would you like to do?", "ja": "はい、どうなさいますか？",
+                   "tiles": ["I'd", "like", "to", "send", "this", "package", "to", "Japan.", "me", "yesterday."],
+                   "target": "I'd like to send this package to Japan.",
+                   "okEn": "To Japan? Sure. Let me weigh it first.", "okJa": "日本へ？いいよ。まず重さをはかるね。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Sam", "en": "What's inside the package?", "ja": "中身は何？",
+                   "options": [
+                     {"en": "Some books and a sweater.", "tag": "good",
+                      "replyEn": "Books and a sweater — no problem.",
+                      "replyJa": "本とセーター ― 問題なし。", "next": "s3"},
+                     {"en": "Books.", "tag": "flat",
+                      "replyEn": "Books. Simple and clear!",
+                      "replyJa": "本。シンプルでよし！", "next": "s3"},
+                     {"en": "It is book and clothes.", "tag": "mistake",
+                      "replyEn": "Books and clothes — okay, no problem.",
+                      "replyJa": "本と服だね ― うん、問題なし。", "next": "s3"}
+                   ]},
+            "s3": {"t": "choice", "who": "Sam", "en": "By air or by sea? Air is faster, sea is cheaper.", "ja": "航空便と船便、どっちにする？航空便は速くて、船便は安いよ。",
+                   "options": [
+                     {"en": "By air, please. How long does it take?", "tag": "good",
+                      "replyEn": "By air — about a week. That'll be twenty dollars.",
+                      "replyJa": "航空便 ― だいたい 1 週間だね。20 ドルになります。", "next": "s4"},
+                     {"en": "By air.", "tag": "flat",
+                      "replyEn": "By air, okay. About a week — twenty dollars, please.",
+                      "replyJa": "航空便、了解。1 週間くらい ― 20 ドルです。", "next": "s4"},
+                     {"en": "I want fast one.", "tag": "mistake",
+                      "replyEn": "The fast one is by air — about a week, twenty dollars.",
+                      "replyJa": "速いのは航空便 ― 1 週間くらいで、20 ドルだよ。", "next": "s4"}
+                   ]},
+            "s4": {"t": "choice", "who": "Sam", "en": "Anything else?", "ja": "他には？",
+                   "options": [
+                     {"en": "That's all. Thank you!", "tag": "good",
+                      "replyEn": "You're welcome! It'll arrive in about a week.",
+                      "replyJa": "どういたしまして！1 週間くらいで届くよ。", "next": "end"},
+                     {"en": "No.", "tag": "flat",
+                      "replyEn": "Okay! It'll arrive in about a week. Bye!",
+                      "replyJa": "了解！1 週間くらいで届くよ。じゃあね！", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "street2", "place": "帰り道", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Oh, Alex! It's a nice day, isn't it?", "ja": "あら、Alex！いい天気ねえ？",
+                   "options": [
+                     {"en": "Yes, it is. Very sunny today.", "tag": "good",
+                      "replyEn": "It is! A perfect day for a walk.",
+                      "replyJa": "ほんと！お散歩にぴったりの日だわ。", "next": "s2"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "Short answer, big smile — that works too.",
+                      "replyJa": "短い返事に大きな笑顔 ― それもありね。", "next": "s2"},
+                     {"en": "Yes, nice day is.", "tag": "mistake",
+                      "replyEn": "Ha, close! “Yes, it is.” But I understood you perfectly.",
+                      "replyJa": "はは、惜しい！「Yes, it is.」って言うの。でも、ちゃんと伝わったわよ。", "next": "s2"}
+                   ]},
+            "s2": {"t": "choice", "who": "Elena", "en": "Did you mail your package to Japan?", "ja": "日本への荷物、送れた？",
+                   "options": [
+                     {"en": "Yes, I did. It'll arrive in a week.", "tag": "good",
+                      "replyEn": "Wonderful. Your family will be happy.",
+                      "replyJa": "よかった。ご家族、喜ぶわね。", "next": "end"},
+                     {"en": "Yes, I send it.", "tag": "mistake",
+                      "replyEn": "“I sent it” — past tense. But yes, I got you!",
+                      "replyJa": "「I sent it」― 過去形ね。でも、伝わったわ！", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「郵便局で実家へ荷物を出す」― できた！<br>Mia とは昨日の続きの会話ができたし、郵便局の Sam とも初対面で用事を済ませた。Elena の話し方が、昨日より少し自然になっていた気がする。",
+      "phrases": ["I'd like to send this package to Japan.", "By air, please.", "Yes, it is."]
     }
   ]
 }
@@ -267,7 +386,7 @@ function storeSave() {
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
 }
 function show(id) {
-  for (const s of ["title", "game", "summary"]) $(s).style.display = (s === id) ? "flex" : "none";
+  for (const s of ["title", "days", "game", "summary"]) $(s).style.display = (s === id) ? "flex" : "none";
 }
 function speak(text) {
   if (!settings.voice || !("speechSynthesis" in window)) return;
@@ -439,30 +558,33 @@ function finishDay() {
     li.textContent = p;
     ul.appendChild(li);
   }
-  show("summary");
-  refreshTitle();
-}
-function refreshTitle() {
-  const has = save.done && save.done.length;
-  $("btnContinue").disabled = !has;
-  $("btnContinue").textContent = has ? "つづきから（Day 1 のまとめ）" : "つづきから";
-}
-$("btnStart").addEventListener("click", () => startDay(DATA.days[0]));
-$("btnContinue").addEventListener("click", () => { day = DATA.days[0]; finishDayViewOnly(); });
-function finishDayViewOnly() {
-  $("sumTitle").textContent = day.dayLabel + " おつかれさま";
-  $("sumDone").innerHTML = day.summaryDone;
-  const ul = $("sumPhrases");
-  ul.innerHTML = "";
-  for (const p of day.phrases) {
-    const li = document.createElement("li");
-    li.textContent = p;
-    ul.appendChild(li);
-  }
+  $("btnAgain").textContent = day.dayLabel + " をもう一度";
   show("summary");
 }
-$("btnAgain").addEventListener("click", () => startDay(DATA.days[0]));
-$("btnToTitle").addEventListener("click", () => { refreshTitle(); show("title"); });
+function renderDays() {
+  const list = $("dayList");
+  list.innerHTML = "";
+  const done = save.done || [];
+  DATA.days.forEach((d, i) => {
+    const locked = i > 0 && !done.includes(DATA.days[i - 1].id);
+    const b = document.createElement("button");
+    const dl = document.createElement("span");
+    dl.className = "dl";
+    dl.textContent = d.dayLabel + " — " + d.title + (done.includes(d.id) ? " ✓" : "");
+    const de = document.createElement("span");
+    de.className = "de";
+    de.textContent = locked ? (DATA.days[i - 1].dayLabel + " をクリアすると開きます") : ("用事： " + d.errand);
+    b.appendChild(dl); b.appendChild(de);
+    b.disabled = locked;
+    b.addEventListener("click", () => startDay(d));
+    list.appendChild(b);
+  });
+}
+$("btnStart").addEventListener("click", () => { renderDays(); show("days"); });
+$("btnDaysBack").addEventListener("click", () => show("title"));
+$("btnDays").addEventListener("click", () => { renderDays(); show("days"); });
+$("btnAgain").addEventListener("click", () => startDay(day));
+$("btnToTitle").addEventListener("click", () => show("title"));
 $("btnJa").addEventListener("click", () => {
   settings.ja = !settings.ja; storeSave(); syncToggles();
 });
@@ -478,7 +600,6 @@ function syncToggles() {
 }
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
 syncToggles();
-refreshTitle();
 show("title");
 </script>
 </body>
