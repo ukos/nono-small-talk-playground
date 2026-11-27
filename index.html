@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 0.9</div>
+    <div class="ver">SMALL TALK ver. 1.0</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -828,6 +828,75 @@
       ],
       "summaryDone": "今日の用事「お祭りの準備を手伝う」― できた！<br>「手伝いたい」「どこに置けばいい？」が言えた。してもらう側から、手伝う側へ ― 街の一員になれた気がする。",
       "phrases": ["I'd love to help. What can I do?", "Where should I put these boxes?", "This is delicious!"]
+    },
+    {
+      "id": "day9",
+      "dayLabel": "Day 9",
+      "title": "Festival Day",
+      "errand": "お祭りを楽しむ",
+      "speechRate": 1.0,
+      "intro": "9日目。お祭り当日。昨日手伝った広場が、今日は屋台と人でいっぱいだ。",
+      "scenes": [
+        {
+          "id": "stall", "place": "Mia の屋台", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "Alex! You came! One apple pie, hot and fresh?", "ja": "Alex！来てくれた！アップルパイ 1 つ、焼きたて熱々？", "next": "s1"},
+            "s1": {"t": "choice", "who": "Mia", "en": "Well? The pie everyone's talking about.", "ja": "さあどうする？みんなが噂するパイだよ。",
+                   "options": [
+                     {"en": "Yes, please! I've been looking forward to it.", "tag": "good",
+                      "replyEn": "Ha! Here you go — extra big slice for my helper.",
+                      "replyJa": "はは！はいどうぞ ― 手伝ってくれた人には特大スライス。", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "One pie, coming up. Extra big for my helper!",
+                      "replyJa": "パイ 1 つ、すぐね。手伝ってくれた人には特大！", "next": "end"},
+                     {"en": "I waiting this!", "tag": "mistake",
+                      "replyEn": "“I've been waiting for this!” — and here it is. Extra big, for my helper.",
+                      "replyJa": "「I've been waiting for this!」ね ― はいどうぞ。手伝ってくれた人に特大。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "ringtoss", "place": "輪投げの屋台", "npc": "Sam", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Sam", "en": "Step right up! Ring toss — three rings, one dollar. Win a prize!", "ja": "いらっしゃい！輪投げ ― 輪 3 つで 1 ドル。景品が当たるよ！", "next": "s1"},
+            "s1": {"t": "build", "who": "Sam", "en": "Never played? Ask me anything.", "ja": "初めて？何でも聞いて。",
+                   "tiles": ["How", "do", "I", "play", "this", "game?", "much", "is"],
+                   "target": "How do I play this game?",
+                   "okEn": "Easy — stand behind the line, throw the rings onto the bottles. Land one, win a prize.", "okJa": "簡単 ― 線の後ろに立って、輪を瓶に投げるんだ。1 つ入れば景品だよ。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Sam", "en": "One ring on! You win — the big bear, or the little duck?", "ja": "1 つ入った！景品だよ ― 大きいクマ？小さいアヒル？",
+                   "options": [
+                     {"en": "The little duck, please.", "tag": "good",
+                      "replyEn": "Good choice. Here — happy festival, Alex.",
+                      "replyJa": "いい選択。はい ― 楽しいお祭りを、Alex。", "next": "end"},
+                     {"en": "The duck.", "tag": "flat",
+                      "replyEn": "The duck it is. Happy festival, Alex!",
+                      "replyJa": "アヒルだね。楽しいお祭りを、Alex！", "next": "end"},
+                     {"en": "Duck small give me.", "tag": "mistake",
+                      "replyEn": "“The small duck, please.” Here you go — happy festival!",
+                      "replyJa": "「The small duck, please.」だね。はいどうぞ ― 楽しいお祭りを！", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "fireworks", "place": "広場（夜）", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "There you are. The fireworks are about to start. Did you enjoy your first festival?", "ja": "いたいた。もうすぐ花火が始まるわ。初めてのお祭り、楽しかった？",
+                   "options": [
+                     {"en": "I loved it. Thank you for telling me about it.", "tag": "good",
+                      "replyEn": "Next year, you'll be the one showing a newcomer around. Watch — here they go.",
+                      "replyJa": "来年は、あなたが新しく来た人を案内する番ね。見て ― 始まるわ。", "next": "end"},
+                     {"en": "Yes, a lot.", "tag": "flat",
+                      "replyEn": "Good. Oh — look, here they go!",
+                      "replyJa": "よかった。あ ― 見て、始まるわ！", "next": "end"},
+                     {"en": "I enjoyed very!", "tag": "mistake",
+                      "replyEn": "“I enjoyed it very much.” Me too, Alex. Oh — here they go!",
+                      "replyJa": "「I enjoyed it very much.」ね。私もよ、Alex。あ ― 始まる！", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「お祭りを楽しむ」― できた！<br>屋台で買い物して、ゲームの遊び方を聞いて、景品までもらった。花火を見ながら思った ― ここはもう、自分の街だ。",
+      "phrases": ["I've been looking forward to it.", "How do I play this game?", "I loved it."]
     }
   ]
 }
