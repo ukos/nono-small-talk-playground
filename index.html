@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 0.3</div>
+    <div class="ver">SMALL TALK ver. 0.4</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -360,6 +360,86 @@
       ],
       "summaryDone": "今日の用事「郵便局で実家へ荷物を出す」― できた！<br>Mia とは昨日の続きの会話ができたし、郵便局の Sam とも初対面で用事を済ませた。Elena の話し方が、昨日より少し自然になっていた気がする。",
       "phrases": ["I'd like to send this package to Japan.", "By air, please.", "Yes, it is."]
+    },
+    {
+      "id": "day3",
+      "dayLabel": "Day 3",
+      "title": "Groceries for Dinner",
+      "errand": "スーパーで夕食の買い物をする",
+      "speechRate": 0.95,
+      "intro": "3日目。冷蔵庫が空っぽだ。今夜は自分で料理をしよう。Elena に挨拶してから、スーパーへ。",
+      "scenes": [
+        {
+          "id": "elena3", "place": "隣の家", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Morning, Alex! Off somewhere?", "ja": "おはよう、Alex！お出かけ？",
+                   "options": [
+                     {"en": "I'm going to the supermarket, to buy groceries.", "tag": "good",
+                      "replyEn": "Groceries! The supermarket's on Pine Street. Nora works there — she's lovely.",
+                      "replyJa": "買い物！スーパーは Pine Street にあるわ。Nora が働いているの ― いい子よ。", "next": "end"},
+                     {"en": "Shopping.", "tag": "flat",
+                      "replyEn": "Shopping! The supermarket's on Pine Street, you know.",
+                      "replyJa": "買い物！スーパーは Pine Street よ、知ってる？", "next": "end"},
+                     {"en": "I go to buy foods.", "tag": "mistake",
+                      "replyEn": "“Groceries” is the word — “I'm buying groceries.” The supermarket's on Pine Street.",
+                      "replyJa": "「groceries」って言うの ―「I'm buying groceries.」ね。スーパーは Pine Street よ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "market", "place": "スーパー", "npc": "Nora", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Nora", "en": "Hi there! Can I help you find something?", "ja": "こんにちは！何かお探し？", "next": "s1"},
+            "s1": {"t": "build", "who": "Nora", "en": "Sure — what are you looking for?", "ja": "うん、何を探してるの？",
+                   "tiles": ["Where", "are", "the", "eggs?", "is", "milk?"],
+                   "target": "Where are the eggs?",
+                   "okEn": "Eggs are in aisle three, next to the milk.", "okJa": "卵は 3 番通路、牛乳の隣だよ。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Nora", "en": "How many eggs do you need?", "ja": "卵はいくついる？",
+                   "options": [
+                     {"en": "A dozen, please.", "tag": "good",
+                      "replyEn": "A dozen — twelve eggs. This pack, then.",
+                      "replyJa": "1 ダース ― 12 個だね。じゃあ、このパック。", "next": "s3"},
+                     {"en": "Twelve.", "tag": "flat",
+                      "replyEn": "Twelve — that's a dozen. This pack.",
+                      "replyJa": "12 個 ― それが 1 ダースだよ。このパックだね。", "next": "s3"},
+                     {"en": "I need egg ten two.", "tag": "mistake",
+                      "replyEn": "Twelve eggs? That's a dozen — this pack right here.",
+                      "replyJa": "卵 12 個？それは 1 ダース ― このパックだよ。", "next": "s3"}
+                   ]},
+            "s3": {"t": "choice", "who": "Nora", "en": "Your total is eighteen dollars. Cash or card?", "ja": "合計 18 ドル。現金？カード？",
+                   "options": [
+                     {"en": "Card, please.", "tag": "good",
+                      "replyEn": "Card — tap right here. …Done! Thank you.",
+                      "replyJa": "カード ― ここにタッチして。……できた！ありがとう。", "next": "end"},
+                     {"en": "Cash.", "tag": "flat",
+                      "replyEn": "Cash — out of twenty? Here's your change: two dollars.",
+                      "replyJa": "現金 ― 20 ドルからだね。お釣りは 2 ドル。", "next": "end"},
+                     {"en": "I pay by yen.", "tag": "mistake",
+                      "replyEn": "Ha! I wish yen worked here. Card, then? …Great — tap right here, please.",
+                      "replyJa": "はは！円が使えたらいいけどね。じゃあカードで？……うん、ここにタッチして。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "cafe3", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Mia", "en": "Hey, Alex! How'd the shopping go?", "ja": "やあ、Alex！買い物はどうだった？",
+                   "options": [
+                     {"en": "Good! I found everything by myself.", "tag": "good",
+                      "replyEn": "By yourself — in English! Look at you, three days in.",
+                      "replyJa": "一人で ― 英語で！ねえ、まだ 3 日目なのに。", "next": "end"},
+                     {"en": "Fine.", "tag": "flat",
+                      "replyEn": "Fine is fine. Sit — the first tea's on me today.",
+                      "replyJa": "「まあまあ」も上出来。座って ― 今日のお茶は私のおごり。", "next": "end"},
+                     {"en": "I buyed eggs and milk.", "tag": "mistake",
+                      "replyEn": "“I bought” — buy, bought. But hey, I understood every word.",
+                      "replyJa": "「I bought」― buy の過去形は bought。でもね、一言一句伝わったよ。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「スーパーで夕食の買い物をする」― できた！<br>場所を聞いて、数を言って、支払いまで一人で済ませた。Mia の話し方はもうすっかり自然で、それでも会話が続いた。",
+      "phrases": ["Where are the eggs?", "A dozen, please.", "I bought eggs and milk."]
     }
   ]
 }
