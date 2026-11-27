@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 0.8</div>
+    <div class="ver">SMALL TALK ver. 0.9</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -760,6 +760,74 @@
       ],
       "summaryDone": "今日の用事「図書館でカードを作って本を借りる」― できた！<br>カードの作り方も、返却日も聞けた。Elena に「すっかり住人ね」と言われて、なんだか誇らしい。",
       "phrases": ["How do I get a library card?", "When are they due back?", "I got my library card today."]
+    },
+    {
+      "id": "day8",
+      "dayLabel": "Day 8",
+      "title": "Helping Hands",
+      "errand": "お祭りの準備を手伝う",
+      "speechRate": 1.0,
+      "intro": "8日目。明日は街のお祭り。今日はその準備の日 ― 手伝いに行きたいな。",
+      "scenes": [
+        {
+          "id": "elena8", "place": "隣の家", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Morning, Alex! Big day tomorrow — the town festival.", "ja": "おはよう、Alex！明日は大事な日よ ― 街のお祭り。",
+                   "options": [
+                     {"en": "I'd love to help. What can I do?", "tag": "good",
+                      "replyEn": "Wonderful! Go to the square — Sam's setting up stalls. Tell him Elena sent you.",
+                      "replyJa": "素敵！広場へ行って ― Sam が屋台を組み立ててるわ。Elena に言われて来たって言って。", "next": "end"},
+                     {"en": "A festival?", "tag": "flat",
+                      "replyEn": "Yes! Help at the square if you like — Sam's setting up stalls.",
+                      "replyJa": "そうよ！よかったら広場で手伝って ― Sam が屋台を組み立ててるわ。", "next": "end"},
+                     {"en": "I want help to festival.", "tag": "mistake",
+                      "replyEn": "“I'd like to help with the festival.” Go to the square — Sam needs hands.",
+                      "replyJa": "「I'd like to help with the festival.」ね。広場へ行って ― Sam が人手を欲しがってるわ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "square", "place": "広場", "npc": "Sam", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Sam", "en": "Alex! Here to help? Grab that box, please — careful, it's heavy.", "ja": "Alex！手伝いに来てくれた？その箱を持って ― 気をつけて、重いよ。", "next": "s1"},
+            "s1": {"t": "build", "who": "Sam", "en": "Strong arms! What do you want to know?", "ja": "力持ちだね！何が聞きたい？",
+                   "tiles": ["Where", "should", "I", "put", "these", "boxes?", "there", "go"],
+                   "target": "Where should I put these boxes?",
+                   "okEn": "Over there, next to Mia's stall. Thanks — you're a lifesaver.", "okJa": "あっち、Mia の屋台の横に。ありがとう ― 助かるよ。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Sam", "en": "Right — banners next. Can you hold this end?", "ja": "よし ― 次は横断幕だ。この端を持ってくれる？",
+                   "options": [
+                     {"en": "Of course. Like this?", "tag": "good",
+                      "replyEn": "Perfect. Up a little... a little more... there! Looks great.",
+                      "replyJa": "完璧。もう少し上…もう少し…そこ！いい感じだ。", "next": "end"},
+                     {"en": "Okay.", "tag": "flat",
+                      "replyEn": "Thanks. Up a little... there! Looks great.",
+                      "replyJa": "ありがとう。少し上…そこ！いい感じだね。", "next": "end"},
+                     {"en": "I hold good?", "tag": "mistake",
+                      "replyEn": "“Am I holding it right?” — yes, perfect. Up a bit... there!",
+                      "replyJa": "「Am I holding it right?」って聞くんだ ― うん、完璧。少し上…そこ！", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "cafe8", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Mia", "en": "Alex! Heard you saved the square. Taste this — festival special.", "ja": "Alex！広場を救ったって聞いたよ。これ味見して ― お祭り限定。",
+                   "options": [
+                     {"en": "This is delicious! What is it?", "tag": "good",
+                      "replyEn": "Apple pie — Tom's recipe, my twist. Tomorrow, my stall. Come hungry!",
+                      "replyJa": "アップルパイ ― Tom のレシピに私のアレンジ。明日、私の屋台に。お腹を空かせて来て！", "next": "end"},
+                     {"en": "Thanks, Mia.", "tag": "flat",
+                      "replyEn": "Apple pie, tomorrow at my stall. Come hungry!",
+                      "replyJa": "アップルパイ、明日私の屋台で。お腹を空かせて来てね！", "next": "end"},
+                     {"en": "Very delicious taste!", "tag": "mistake",
+                      "replyEn": "“It's delicious!” will do. Apple pie — tomorrow at my stall.",
+                      "replyJa": "「It's delicious!」で十分だよ。アップルパイ ― 明日、私の屋台でね。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「お祭りの準備を手伝う」― できた！<br>「手伝いたい」「どこに置けばいい？」が言えた。してもらう側から、手伝う側へ ― 街の一員になれた気がする。",
+      "phrases": ["I'd love to help. What can I do?", "Where should I put these boxes?", "This is delicious!"]
     }
   ]
 }
