@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 0.5</div>
+    <div class="ver">SMALL TALK ver. 0.6</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -520,6 +520,86 @@
       ],
       "summaryDone": "今日の用事「駅で隣町への切符を買う」― できた！<br>往復と片道、ホームの番号、最終電車の時刻まで聞けた。住人たちはもう完全に自然な速さで話しているのに、会話が続いている。",
       "phrases": ["A ticket to Riverside, please.", "Round-trip, please.", "What time is the last train back?"]
+    },
+    {
+      "id": "day5",
+      "dayLabel": "Day 5",
+      "title": "Under the Weather",
+      "errand": "クリニックで診てもらう",
+      "speechRate": 1.0,
+      "intro": "5日目。朝から喉が痛くて、熱っぽい。Elena に勧められて、街のクリニックへ行く。",
+      "scenes": [
+        {
+          "id": "elena5", "place": "隣の家", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Alex? You don't look so good. Are you okay?", "ja": "Alex？顔色がよくないわ。大丈夫？",
+                   "options": [
+                     {"en": "I have a sore throat. And a headache.", "tag": "good",
+                      "replyEn": "Oh no. Go to the clinic on Oak Street — Dr. Chen is kind. Go on, now.",
+                      "replyJa": "あらまあ。Oak Street のクリニックへ行って ― Dr. Chen は優しいわよ。さ、早く。", "next": "end"},
+                     {"en": "I'm sick.", "tag": "flat",
+                      "replyEn": "Then the clinic, right away. Dr. Chen, on Oak Street — she's kind.",
+                      "replyJa": "じゃあ、すぐクリニックへ。Oak Street の Dr. Chen ― 優しい先生よ。", "next": "end"},
+                     {"en": "My throat is pain. Head too pain.", "tag": "mistake",
+                      "replyEn": "“I have a sore throat.” Say it like that at the clinic. Dr. Chen's on Oak Street — go on.",
+                      "replyJa": "「I have a sore throat.」って言うの。クリニックでそう言って。Dr. Chen は Oak Street よ ― さ、行って。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "clinic", "place": "クリニック", "npc": "Dr. Chen", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Dr. Chen", "en": "Hello. I'm Dr. Chen. What seems to be the problem?", "ja": "こんにちは。Dr. Chen です。どうしましたか？", "next": "s1"},
+            "s1": {"t": "build", "who": "Dr. Chen", "en": "Tell me your symptoms, slowly.", "ja": "症状を、ゆっくり教えて。",
+                   "tiles": ["I", "have", "a", "sore", "throat", "and", "a", "fever.", "my", "stomach."],
+                   "target": "I have a sore throat and a fever.",
+                   "okEn": "A sore throat and a fever. Let me take a look — open wide, please.", "okJa": "喉の痛みと熱だね。診てみよう ― 大きく口を開けて。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Dr. Chen", "en": "When did it start?", "ja": "いつから？",
+                   "options": [
+                     {"en": "It started yesterday morning.", "tag": "good",
+                      "replyEn": "Yesterday morning. And it's getting worse, I see.",
+                      "replyJa": "昨日の朝から。悪くなってきているみたいだね。", "next": "s3"},
+                     {"en": "Yesterday.", "tag": "flat",
+                      "replyEn": "Since yesterday. Okay — let me listen to your chest.",
+                      "replyJa": "昨日からだね。じゃあ、胸の音を聞かせて。", "next": "s3"},
+                     {"en": "From yesterday. More bad today.", "tag": "mistake",
+                      "replyEn": "“It started yesterday, and it's worse today.” Yes — I can see that.",
+                      "replyJa": "「It started yesterday, and it's worse today.」だね。うん、見ればわかるよ。", "next": "s3"}
+                   ]},
+            "s3": {"t": "choice", "who": "Dr. Chen", "en": "It's a cold — nothing serious. You need rest, and this medicine twice a day.", "ja": "風邪だよ ― 心配いらない。休養と、この薬を 1 日 2 回。",
+                   "options": [
+                     {"en": "Thank you, Doctor. How long should I rest?", "tag": "good",
+                      "replyEn": "Two or three days. Drink lots of water, and sleep well.",
+                      "replyJa": "2、3 日だね。水をたくさん飲んで、よく寝ること。", "next": "end"},
+                     {"en": "Okay. Thanks.", "tag": "flat",
+                      "replyEn": "Rest well. You'll feel better in a few days.",
+                      "replyJa": "よく休んで。数日でよくなるよ。", "next": "end"},
+                     {"en": "I rest how many days?", "tag": "mistake",
+                      "replyEn": "“How many days should I rest?” — two or three days. And lots of water.",
+                      "replyJa": "「How many days should I rest?」って聞くんだ ― 2、3 日だね。それと水をたくさん。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "cafe5", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Mia", "en": "Alex! Elena told me you're sick. Sit down — ginger tea, on me.", "ja": "Alex！Elena から聞いたよ、具合が悪いんだって。座って ― 生姜茶、私のおごり。",
+                   "options": [
+                     {"en": "Thank you, Mia. You're very kind.", "tag": "good",
+                      "replyEn": "That's what neighbors are for. Now go home and rest.",
+                      "replyJa": "ご近所って、そういうものだよ。さ、家に帰って休んで。", "next": "end"},
+                     {"en": "Thanks.", "tag": "flat",
+                      "replyEn": "Anytime. Home and rest — doctor's orders, and mine.",
+                      "replyJa": "いつでも。家で休養 ― 先生の指示、そして私の指示。", "next": "end"},
+                     {"en": "You are kind very much.", "tag": "mistake",
+                      "replyEn": "“You're very kind.” Close enough — and thank you. Home and rest, okay?",
+                      "replyJa": "「You're very kind.」ね。惜しいけど伝わった ― ありがとう。家で休むんだよ？", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「クリニックで診てもらう」― できた！<br>症状を伝えて、いつからか言って、休む日数まで聞けた。具合が悪くても、英語でなんとかなった。",
+      "phrases": ["I have a sore throat and a fever.", "It started yesterday morning.", "How long should I rest?"]
     }
   ]
 }
