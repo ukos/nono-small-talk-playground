@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.2</div>
+    <div class="ver">SMALL TALK ver. 1.3</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1046,6 +1046,64 @@
       ],
       "summaryDone": "今日の用事「カフェのアルバイトに応募する」― できた！<br>仕事を探していること、未経験なこと、始められる日を伝えられた。土曜から、Mia のカフェで働く。",
       "phrases": ["I'm looking for a job.", "I learn fast, and I live nearby.", "What time should I come?"]
+    },
+    {
+      "id": "day12",
+      "dayLabel": "Day 12",
+      "title": "First Day at Work",
+      "errand": "カフェで初めて働く",
+      "speechRate": 1.0,
+      "intro": "12日目。土曜の朝。今日はカフェの初勤務 ― エプロンを着けて、カウンターの内側に立つ。",
+      "scenes": [
+        {
+          "id": "cafe12a", "place": "Mia's Café（開店前）", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "There's my new staff! The apron suits you. Rule one: smile. Rule two: ask me anything.", "ja": "うちの新人さん！エプロン似合ってる。ルール 1： 笑顔。ルール 2： 何でも私に聞くこと。", "next": "s1"},
+            "s1": {"t": "choice", "who": "Mia", "en": "First, a drill — I walk in as a customer. What do you say?", "ja": "まず練習 ― 私が客として入ってくるよ。何て言う？",
+                   "options": [
+                     {"en": "Good morning! What can I get you?", "tag": "good",
+                      "replyEn": "Perfect. That one line is ninety percent of the job.",
+                      "replyJa": "完璧。その一言が仕事の 9 割だよ。", "next": "end"},
+                     {"en": "Hello.", "tag": "flat",
+                      "replyEn": "Add a smile and “What can I get you?” and you're set.",
+                      "replyJa": "笑顔と「What can I get you?」を足せば完璧。", "next": "end"},
+                     {"en": "You want what drink?", "tag": "mistake",
+                      "replyEn": "“What can I get you?” — friendlier. Try it on the real ones.",
+                      "replyJa": "「What can I get you?」― こっちが優しい。本番で使って。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "cafe12b", "place": "Mia's Café", "npc": "Sam", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Sam", "en": "Well, well — staff now! One coffee, please. Black, no sugar.", "ja": "おや ― 店員さんだ！コーヒーを 1 つ。ブラック、砂糖なしで。", "next": "s1"},
+            "s1": {"t": "build", "who": "Sam", "en": "That's right. Now say it back to me, staff-style.", "ja": "そのとおり。さあ、店員らしく復唱して。",
+                   "tiles": ["One", "black", "coffee,", "coming", "right", "up.", "two", "sugars."],
+                   "target": "One black coffee, coming right up.",
+                   "okEn": "That's the one. Look at you — a natural.", "okJa": "それそれ。見てくれ ― 様になってる。", "next": "end"}
+          }
+        },
+        {
+          "id": "cafe12c", "place": "Mia's Café", "npc": "Tom", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Tom", "en": "Alex! Big order — three croissants, two loaves, a cake, and coffee for the road, quick as you can!", "ja": "Alex！大きな注文 ― クロワッサン 3 つ、パン 2 斤、ケーキ 1 つ、それと持ち帰りコーヒー、急ぎで！", "next": "s1"},
+            "s1": {"t": "choice", "who": "Tom", "en": "Well? Did you get all that?", "ja": "さあ？全部わかった？",
+                   "options": [
+                     {"en": "Sorry — could you say that again, slowly?", "tag": "good",
+                      "replyEn": "Ha! Course I can. Three croissants... two loaves... take your time.",
+                      "replyJa": "はは！もちろん。クロワッサン 3 つ…パン 2 斤…ゆっくりでいいよ。", "next": "end"},
+                     {"en": "One more time.", "tag": "flat",
+                      "replyEn": "Sure — slower, then. Three croissants... two loaves...",
+                      "replyJa": "いいよ ― ゆっくりね。クロワッサン 3 つ…パン 2 斤…", "next": "end"},
+                     {"en": "Eh... again please, slow.", "tag": "mistake",
+                      "replyEn": "“Could you say that again, slowly?” — course. Three croissants... two loaves...",
+                      "replyJa": "「Could you say that again, slowly?」だね ― もちろん。クロワッサン 3 つ…パン 2 斤…", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「カフェで初めて働く」― できた！<br>注文を受けて、聞き取れなければ聞き返せた。カウンターの内側から見る街は、少し違って見える。",
+      "phrases": ["What can I get you?", "One black coffee, coming right up.", "Could you say that again, slowly?"]
     }
   ]
 }
