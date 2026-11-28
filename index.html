@@ -101,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.13</div>
+    <div class="ver">SMALL TALK ver. 1.14</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1793,6 +1793,74 @@
       ],
       "summaryDone": "今日の用事「買ったやかんを返品する」― できた！<br>不具合を説明して、交換してもらって、最初の一杯まで。言いにくい用事ほど、言えると大きい。",
       "phrases": ["I'd like to return this kettle, please.", "It leaks when I pour water.", "The shop exchanged it for a new one."]
+    },
+    {
+      "id": "day23",
+      "dayLabel": "Day 23",
+      "title": "Lost and Found",
+      "errand": "駅に忘れ物を届ける",
+      "speechRate": 1.0,
+      "intro": "23日目。駅のベンチで、小さなクマのぬいぐるみを見つけた。Ken に届けに行く。",
+      "scenes": [
+        {
+          "id": "station23", "place": "駅", "npc": "Ken", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Ken", "en": "Alex! Morning. ...What's that under your arm?", "ja": "Alex！おはよう。…その脇のものは？", "next": "s1"},
+            "s1": {"t": "build", "who": "Ken", "en": "Show me what you've got.", "ja": "見せてみて。",
+                   "tiles": ["I", "found", "this", "teddy", "bear", "on", "the", "bench.", "lost", "train"],
+                   "target": "I found this teddy bear on the bench.",
+                   "okEn": "Lost and found, then. Some small passenger will be crying for it.", "okJa": "じゃあ遺失物だね。小さな乗客が泣いて探してるだろう。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Ken", "en": "Where exactly was it?", "ja": "正確にはどこにあった？",
+                   "options": [
+                     {"en": "On the bench by the ticket gate, about ten minutes ago.", "tag": "good",
+                      "replyEn": "Noted. I'll announce it on the next train.",
+                      "replyJa": "記録したよ。次の電車で案内するね。", "next": "end"},
+                     {"en": "Over there.", "tag": "flat",
+                      "replyEn": "Over there. ...Noted, more or less.",
+                      "replyJa": "あっち。…だいたい記録したよ。", "next": "end"},
+                     {"en": "Bench near gate, ten minutes before.", "tag": "mistake",
+                      "replyEn": "“On the bench by the ticket gate, ten minutes ago.” Noted.",
+                      "replyJa": "「On the bench by the ticket gate, ten minutes ago.」だね。記録したよ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "cafe23", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Mia", "en": "Wait — that notice on Ken's board... You found June's bear?", "ja": "待って ― Ken の掲示板のあの知らせ…June のクマを見つけたの？",
+                   "options": [
+                     {"en": "Yes. It's at the station, safe and sound.", "tag": "good",
+                      "replyEn": "June will be so happy. She takes that bear everywhere.",
+                      "replyJa": "June、すごく喜ぶよ。あの子、あのクマをどこへでも連れて行くから。", "next": "end"},
+                     {"en": "Probably.", "tag": "flat",
+                      "replyEn": "Probably? June takes that bear everywhere. Call Ken and tell him.",
+                      "replyJa": "多分？June はあのクマをどこへでも連れて行くの。Ken に電話して伝えて。", "next": "end"},
+                     {"en": "Yes. Bear is station, safe.", "tag": "mistake",
+                      "replyEn": "“It's at the station, safe and sound.” June will be so happy.",
+                      "replyJa": "「It's at the station, safe and sound.」ね。June、すごく喜ぶよ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "platform23", "place": "駅のホーム", "npc": "Ken", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Ken", "en": "Alex — perfect timing. This is June, and her grandmother.", "ja": "Alex ― いいタイミング。こちら June とおばあちゃん。",
+                   "options": [
+                     {"en": "Hello, June. Your bear missed you.", "tag": "good",
+                      "replyEn": "Look at that smile. ...Thank you, Alex — from all of us at the station.",
+                      "replyJa": "その笑顔を見て。…ありがとう、Alex ― 駅のみんなからも。", "next": "end"},
+                     {"en": "Hello.", "tag": "flat",
+                      "replyEn": "Short and sweet. June's smile says the rest.",
+                      "replyJa": "短くて素敵。June の笑顔が残りを語ってる。", "next": "end"},
+                     {"en": "Hello June. Bear miss you.", "tag": "mistake",
+                      "replyEn": "“Your bear missed you.” Look at that smile, Alex.",
+                      "replyJa": "「Your bear missed you.」だね。その笑顔を見て、Alex。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「駅に忘れ物を届ける」― できた！<br>見つけたものを言葉で届けて、持ち主の笑顔まで。落とし物は、言葉で持ち主を探す。",
+      "phrases": ["I found this teddy bear on the bench.", "It's at the station, safe and sound.", "Your bear missed you."]
     }
   ]
 }
