@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.4</div>
+    <div class="ver">SMALL TALK ver. 1.5</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1184,6 +1184,87 @@
       ],
       "summaryDone": "今日の用事「電話でレストランを予約する」― できた！<br>顔が見えない電話でも、人数・日時・名前の綴りまで伝えられた。土曜の夜は、Elena へのありがとうの夕食。",
       "phrases": ["I'd like to book a table for two.", "Alex. A-L-E-X.", "Dinner — my treat."]
+    },
+    {
+      "id": "day14",
+      "dayLabel": "Day 14",
+      "title": "Dinner with Elena",
+      "errand": "Elena と夕食を楽しむ",
+      "speechRate": 1.0,
+      "intro": "14日目。土曜の夕方。約束の日 ― Elena と Riverside へ、夕食に出かける。",
+      "scenes": [
+        {
+          "id": "station14", "place": "駅", "npc": "Ken", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Ken", "en": "Evening! Two for Riverside? You're both looking smart tonight.", "ja": "こんばんは！Riverside まで 2 人？今夜は 2 人ともお洒落だね。", "next": "s1"},
+            "s1": {"t": "choice", "who": "Ken", "en": "What's the occasion?", "ja": "何かお祝い？",
+                   "options": [
+                     {"en": "We have a dinner reservation at seven.", "tag": "good",
+                      "replyEn": "Then the 6:10 gets you there with time to spare. Platform 2.",
+                      "replyJa": "じゃあ 6 時 10 分で余裕を持って着けるよ。2 番ホーム。", "next": "end"},
+                     {"en": "Yes, two.", "tag": "flat",
+                      "replyEn": "The 6:10, platform 2. Have a lovely evening, both of you.",
+                      "replyJa": "6 時 10 分、2 番ホーム。素敵な夜を、2 人とも。", "next": "end"},
+                     {"en": "We dinner at seven clock.", "tag": "mistake",
+                      "replyEn": "“We have a dinner reservation at seven.” The 6:10 train, platform 2 — plenty of time.",
+                      "replyJa": "「We have a dinner reservation at seven.」ね。6 時 10 分の電車、2 番ホーム ― 時間はたっぷり。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "bella", "place": "レストラン Bella", "npc": "Marco", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Marco", "en": "Good evening — welcome to Bella. Do you have a reservation?", "ja": "こんばんは ― Bella へようこそ。ご予約はありますか？", "next": "s1"},
+            "s1": {"t": "build", "who": "Marco", "en": "Of course. Under what name?", "ja": "もちろんです。何というお名前で？",
+                   "tiles": ["Yes", "—", "a", "table", "for", "two,", "under", "Alex.", "name", "is"],
+                   "target": "Yes — a table for two, under Alex.",
+                   "okEn": "Ah, Alex — we spoke on the phone! Right this way, please.", "okJa": "ああ、Alex さん ― 電話の方ですね！こちらへどうぞ。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Marco", "en": "Are you ready to order? The grilled fish is today's special.", "ja": "ご注文はお決まりですか？本日のおすすめは魚のグリルです。",
+                   "options": [
+                     {"en": "Two specials, please — and some sparkling water.", "tag": "good",
+                      "replyEn": "Two specials and sparkling water. Excellent choice.",
+                      "replyJa": "おすすめ 2 つと炭酸水。素晴らしい選択です。", "next": "s3"},
+                     {"en": "The fish.", "tag": "flat",
+                      "replyEn": "Two grilled fish. And to drink? ...Sparkling water, very good.",
+                      "replyJa": "魚のグリル 2 つ。お飲み物は？…炭酸水、かしこまりました。", "next": "s3"},
+                     {"en": "Special fish to me. Water gas please.", "tag": "mistake",
+                      "replyEn": "“The special for me, and sparkling water, please.” Two specials — coming up.",
+                      "replyJa": "「The special for me, and sparkling water, please.」ですね。おすすめ 2 つ ― 承りました。", "next": "s3"}
+                   ]},
+            "s3": {"t": "choice", "who": "Marco", "en": "Was everything all right? Shall I bring the bill?", "ja": "お味はいかがでしたか？お会計をお持ちしましょうか？",
+                   "options": [
+                     {"en": "Everything was wonderful. Yes, the bill, please.", "tag": "good",
+                      "replyEn": "I'm so glad. Here you are — take your time.",
+                      "replyJa": "よかったです。こちらです ― ごゆっくりどうぞ。", "next": "end"},
+                     {"en": "Yes, please.", "tag": "flat",
+                      "replyEn": "Here you are. Take your time.",
+                      "replyJa": "こちらです。ごゆっくりどうぞ。", "next": "end"},
+                     {"en": "All delicious. Bill please bring.", "tag": "mistake",
+                      "replyEn": "“Everything was delicious. The bill, please.” Here you are.",
+                      "replyJa": "「Everything was delicious. The bill, please.」ですね。こちらです。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "elena14", "place": "帰り道", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "What a lovely evening. But Alex — why all this?", "ja": "素敵な夜だったわ。でも Alex ― どうしてこんなことを？",
+                   "options": [
+                     {"en": "You welcomed me when I knew nothing. I never said thank you properly.", "tag": "good",
+                      "replyEn": "...Then let me say it now: you are very welcome, Alex. Very welcome.",
+                      "replyJa": "…じゃあ、私からも今言わせて： どういたしまして、Alex。本当に、どういたしまして。", "next": "end"},
+                     {"en": "To say thank you.", "tag": "flat",
+                      "replyEn": "Then hear this: you are very welcome. Now — walk me home, neighbor.",
+                      "replyJa": "じゃあ聞いて： どういたしまして。さあ ― 家まで送って、ご近所さん。", "next": "end"},
+                     {"en": "You helped me first day. I want say thank you.", "tag": "mistake",
+                      "replyEn": "“You helped me on my first day. I wanted to say thank you.” ...You just did, Alex.",
+                      "replyJa": "「You helped me on my first day. I wanted to say thank you.」ね。…今、ちゃんと言えたわ、Alex。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「Elena と夕食を楽しむ」― できた！<br>予約の名前を言って、注文して、お会計まで。最後に、ずっと言えなかった「ありがとう」が言えた。",
+      "phrases": ["A table for two, under Alex.", "Everything was wonderful.", "I never said thank you properly."]
     }
   ]
 }
