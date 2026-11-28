@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.3</div>
+    <div class="ver">SMALL TALK ver. 1.4</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1104,6 +1104,86 @@
       ],
       "summaryDone": "今日の用事「カフェで初めて働く」― できた！<br>注文を受けて、聞き取れなければ聞き返せた。カウンターの内側から見る街は、少し違って見える。",
       "phrases": ["What can I get you?", "One black coffee, coming right up.", "Could you say that again, slowly?"]
+    },
+    {
+      "id": "day13",
+      "dayLabel": "Day 13",
+      "title": "Booking by Phone",
+      "errand": "電話でレストランを予約する",
+      "speechRate": 1.0,
+      "intro": "13日目。Elena へのお礼に、夕食に誘いたい。Riverside のレストランを、電話で予約してみよう ― 顔が見えない分、少し緊張する。",
+      "scenes": [
+        {
+          "id": "cafe13", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Mia", "en": "You look pleased with yourself. What's the plan?", "ja": "ご機嫌だね。何を企んでるの？",
+                   "options": [
+                     {"en": "I want to take Elena to dinner — to say thank you.", "tag": "good",
+                      "replyEn": "Oh, that's lovely. Book Bella in Riverside — and book by phone, like a local.",
+                      "replyJa": "あら素敵。Riverside の Bella を予約して ― 電話でね、地元の人みたいに。", "next": "end"},
+                     {"en": "A surprise.", "tag": "flat",
+                      "replyEn": "Ooh. For Elena, isn't it? Book Bella in Riverside — by phone, like a local.",
+                      "replyJa": "おお。Elena でしょ？Riverside の Bella を予約して ― 電話で、地元の人みたいに。", "next": "end"},
+                     {"en": "I invite Elena dinner for thank.", "tag": "mistake",
+                      "replyEn": "“I want to take Elena to dinner, to say thank you.” Book Bella in Riverside — by phone.",
+                      "replyJa": "「I want to take Elena to dinner, to say thank you.」ね。Riverside の Bella を予約して ― 電話で。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "phone", "place": "電話", "npc": "Marco", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Marco", "en": "Bella Restaurant, good evening. How may I help you?", "ja": "レストラン Bella です、こんばんは。ご用件をどうぞ。", "next": "s1"},
+            "s1": {"t": "build", "who": "Marco", "en": "Of course. Go ahead.", "ja": "もちろんです。どうぞ。",
+                   "tiles": ["I'd", "like", "to", "book", "a", "table", "for", "two.", "three.", "eat"],
+                   "target": "I'd like to book a table for two.",
+                   "okEn": "Certainly. For which day, and what time?", "okJa": "かしこまりました。何日の、何時でしょうか？", "next": "s2"},
+            "s2": {"t": "choice", "who": "Marco", "en": "Saturday at seven is free. May I have your name?", "ja": "土曜の 7 時が空いています。お名前をいただけますか？",
+                   "options": [
+                     {"en": "Alex. A-L-E-X.", "tag": "good",
+                      "replyEn": "Alex — A-L-E-X. Perfect, thank you.",
+                      "replyJa": "Alex ― A-L-E-X ですね。完璧です、ありがとうございます。", "next": "s3"},
+                     {"en": "Alex.", "tag": "flat",
+                      "replyEn": "Alex. Could you spell it for me? ...A-L-E-X. Thank you.",
+                      "replyJa": "Alex さん。綴りを教えていただけますか？…A-L-E-X。ありがとうございます。", "next": "s3"},
+                     {"en": "My name Alex is.", "tag": "mistake",
+                      "replyEn": "“My name is Alex.” And the spelling? ...A-L-E-X. Got it.",
+                      "replyJa": "「My name is Alex.」ですね。綴りは？…A-L-E-X。承りました。", "next": "s3"}
+                   ]},
+            "s3": {"t": "choice", "who": "Marco", "en": "So — a table for two, Saturday, seven o'clock. Is that right?", "ja": "では ― 2 名、土曜、7 時。以上でよろしいですか？",
+                   "options": [
+                     {"en": "That's right. Thank you very much.", "tag": "good",
+                      "replyEn": "We look forward to seeing you, Alex. Goodbye.",
+                      "replyJa": "お待ちしております、Alex。失礼いたします。", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "Very good. We look forward to seeing you.",
+                      "replyJa": "承知しました。お待ちしております。", "next": "end"},
+                     {"en": "Yes, is right.", "tag": "mistake",
+                      "replyEn": "“That's right.” We look forward to seeing you. Goodbye.",
+                      "replyJa": "「That's right.」ですね。お待ちしております。失礼いたします。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "elena13", "place": "隣の家", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Alex, dear. You're grinning. What is it?", "ja": "Alex。にこにこして。どうしたの？",
+                   "options": [
+                     {"en": "Elena, are you free on Saturday evening? Dinner — my treat.", "tag": "good",
+                      "replyEn": "My treat? Oh, Alex. ...I'd be delighted.",
+                      "replyJa": "私の奢り？あら、Alex。…喜んで行くわ。", "next": "end"},
+                     {"en": "I have a surprise.", "tag": "flat",
+                      "replyEn": "A surprise! Well — I'll wear my good shoes, just in case.",
+                      "replyJa": "サプライズ！じゃあ ― いい靴を履いていくわ、念のため。", "next": "end"},
+                     {"en": "Saturday evening, you free? I pay dinner.", "tag": "mistake",
+                      "replyEn": "“Are you free on Saturday evening? Dinner is my treat.” ...I'd be delighted, Alex.",
+                      "replyJa": "「Are you free on Saturday evening? Dinner is my treat.」ね。…喜んで行くわ、Alex。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「電話でレストランを予約する」― できた！<br>顔が見えない電話でも、人数・日時・名前の綴りまで伝えられた。土曜の夜は、Elena へのありがとうの夕食。",
+      "phrases": ["I'd like to book a table for two.", "Alex. A-L-E-X.", "Dinner — my treat."]
     }
   ]
 }
