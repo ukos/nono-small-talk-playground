@@ -101,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.14</div>
+    <div class="ver">SMALL TALK ver. 1.15</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1861,6 +1861,63 @@
       ],
       "summaryDone": "今日の用事「駅に忘れ物を届ける」― できた！<br>見つけたものを言葉で届けて、持ち主の笑顔まで。落とし物は、言葉で持ち主を探す。",
       "phrases": ["I found this teddy bear on the bench.", "It's at the station, safe and sound.", "Your bear missed you."]
+    },
+    {
+      "id": "day24",
+      "dayLabel": "Day 24",
+      "title": "Rin Shows the Way",
+      "errand": "新しい住人の案内を Rin と一緒にする",
+      "speechRate": 1.0,
+      "intro": "24日目。また一人、新しい住人が来た。今度は Rin が案内役 ― Alex は付き添いだ。",
+      "scenes": [
+        {
+          "id": "street24", "place": "帰り道", "npc": "Rin", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Rin", "en": "Alex! This is Ana. She just moved in — today!", "ja": "Alex！こちら Ana。今日、引っ越してきたの！", "next": "s1"},
+            "s1": {"t": "choice", "who": "Rin", "en": "I told her — ask me anything. Like someone told me.", "ja": "「何でも聞いて」って言ったの。誰かが私に言ってくれたみたいに。",
+                   "options": [
+                     {"en": "Then she's in good hands. Welcome to Millbrook, Ana.", "tag": "good",
+                      "replyEn": "Alex... thank you. Ana — first, the bakery. Tom will like you.",
+                      "replyJa": "Alex…ありがとう。Ana ― まずパン屋ね。Tom が気に入るよ。", "next": "end"},
+                     {"en": "Welcome.", "tag": "flat",
+                      "replyEn": "Short and warm. Ana — first, the bakery. Tom will like you.",
+                      "replyJa": "短くて温かい。Ana ― まずパン屋ね。Tom が気に入るよ。", "next": "end"},
+                     {"en": "She is good hands. Welcome Millbrook, Ana.", "tag": "mistake",
+                      "replyEn": "“She's in good hands.” Thank you, Alex. Ana — the bakery first!",
+                      "replyJa": "「She's in good hands.」だね。ありがとう、Alex。Ana ― まずパン屋ね！", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "bakery24", "place": "Tom's Bakery", "npc": "Tom", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Tom", "en": "Well, well — Rin the guide! And who's this?", "ja": "おやおや ― 案内役の Rin！それで、こちらは？", "next": "s1"},
+            "s1": {"t": "build", "who": "Tom", "en": "Introduce her properly, Alex.", "ja": "ちゃんと紹介して、Alex。",
+                   "tiles": ["This", "is", "Ana's", "first", "day", "in", "Millbrook.", "my", "yesterday"],
+                   "target": "This is Ana's first day in Millbrook.",
+                   "okEn": "First day! Then the first loaf is on the house. Welcome, Ana.", "okJa": "初日！じゃあ最初の一斤は店のおごり。ようこそ、Ana。", "next": "end"}
+          }
+        },
+        {
+          "id": "cafe24", "place": "Mia's Café", "npc": "Rin", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Rin", "en": "How did I do, Alex? Honestly.", "ja": "どうだった、Alex？正直に。",
+                   "options": [
+                     {"en": "You did what Elena did for me — and what I tried to do for you.", "tag": "good",
+                      "replyEn": "...Then Millbrook has three guides now. Ana, you're lucky.",
+                      "replyJa": "…じゃあ Millbrook の案内役は3人だね。Ana、ついてるよ。", "next": "end"},
+                     {"en": "Great.", "tag": "flat",
+                      "replyEn": "Great is great. ...Three guides in Millbrook now.",
+                      "replyJa": "「良い」は良い。…Millbrook の案内役は3人だね。", "next": "end"},
+                     {"en": "You do same Elena for me.", "tag": "mistake",
+                      "replyEn": "“You did what Elena did.” ...Three guides in Millbrook now.",
+                      "replyJa": "「You did what Elena did.」だね。…Millbrook の案内役は3人だ。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「新しい住人の案内を Rin と一緒にする」― できた！<br>紹介の言葉が、そのまま返ってきた。案内される側だった Rin が、もう案内する側だ。",
+      "phrases": ["She's in good hands.", "This is Ana's first day in Millbrook.", "You did what Elena did for me."]
     }
   ]
 }
