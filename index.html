@@ -103,9 +103,10 @@
       <button id="btnStart">はじめる</button>
       <button id="btnStartEs" class="langbtn">¡Empecemos!<span class="langtag">スペイン語</span></button>
       <button id="btnStartFr" class="langbtn">Commençons !<span class="langtag">フランス語</span></button>
+      <button id="btnStartDe" class="langbtn">Fangen wir an!<span class="langtag">ドイツ語</span></button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 2.1</div>
+    <div class="ver">SMALL TALK ver. 2.2</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -12132,12 +12133,4935 @@
  ]
 }
 </script>
+<script type="application/json" id="gamedata-de">
+{
+ "town": "Mühlbach",
+ "hero": "Alex",
+ "days": [
+  {
+   "id": "day1",
+   "dayLabel": "Day 1",
+   "title": "Der Umzugstag",
+   "errand": "パン屋でパンを買う",
+   "speechRate": 0.85,
+   "intro": "Mühlbach ― 人口およそ3,000人の小さな村。Alexは今日、この村に引っ越してきた。まずは隣の人に挨拶をしよう。",
+   "scenes": [
+    {
+     "id": "elena",
+     "place": "Bei Grete",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Grete",
+       "en": "Oh, hallo! Bist du neu hier?",
+       "ja": "あら、こんにちは！あなた、この辺りは初めて？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Grete",
+       "en": "Ich bin Grete. Wie heißt du?",
+       "ja": "私は Grete。お名前は？",
+       "tiles": [
+        "Hallo,",
+        "ich",
+        "heiße",
+        "Alex.",
+        "Ich",
+        "bin",
+        "neu",
+        "hier.",
+        "meine",
+        "Schule."
+       ],
+       "target": "Hallo, ich heiße Alex. Ich bin neu hier.",
+       "okEn": "Willkommen in Mühlbach, Alex! Ich bin Grete — ich wohne direkt nebenan.",
+       "okJa": "Mühlbach へようこそ、Alex！私は Grete。お隣に住んでいるの。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Wenn du irgendetwas brauchst, klopf einfach an meine Tür, ja?",
+       "ja": "何かあったら、いつでもドアを叩いてね、いい？",
+       "options": [
+        {
+         "en": "Vielen Dank. Das ist sehr nett von dir.",
+         "tag": "good",
+         "replyEn": "Jederzeit gern. Sag, hast du Hunger? Thomas' Bäckerei ist gleich um die Ecke.",
+         "replyJa": "いつでもどうぞ。ところで、お腹は空いてない？Thomas のパン屋が、すぐそこの角にあるわよ。",
+         "next": "end"
+        },
+        {
+         "en": "Okay. Danke.",
+         "tag": "flat",
+         "replyEn": "Okay! Oh — wenn du Hunger hast: Thomas' Bäckerei ist gleich um die Ecke.",
+         "replyJa": "うん！あ、もしお腹が空いたら、Thomas のパン屋がすぐそこの角にあるわ。",
+         "next": "end"
+        },
+        {
+         "en": "Ich brauchen ein Brot.",
+         "tag": "mistake",
+         "replyEn": "Brot? Dann ist Thomas' Bäckerei der richtige Ort — gleich um die Ecke. Er öffnet um acht.",
+         "replyJa": "パン？それなら Thomas のパン屋よ。すぐそこの角にあるの。8時に開くわ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "bakery",
+     "place": "Thomas' Bäckerei",
+     "npc": "Thomas",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Thomas",
+       "en": "Morgen! Willkommen in Thomas' Bäckerei. Was darf es sein?",
+       "ja": "おはよう！Thomas のパン屋へようこそ。何にしましょう？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Thomas",
+       "en": "Wir haben heute Brot, Croissants und Muffins.",
+       "ja": "今日はパンとクロワッサンとマフィンがあるよ。",
+       "options": [
+        {
+         "en": "Könnte ich ein Brot haben, bitte?",
+         "tag": "good",
+         "replyEn": "Natürlich! Ein Brot, frisch aus dem Ofen.",
+         "replyJa": "もちろん！焼きたてのパン 1 斤だね。",
+         "next": "s2"
+        },
+        {
+         "en": "Brot. Gib mir Brot.",
+         "tag": "blunt",
+         "replyEn": "Ha! Ein Brot, kommt sofort. Kleiner Tipp — mit „bitte“ schmeckt das Brot besser.",
+         "replyJa": "はは！パン 1 斤、すぐ出すよ。こっそり教えるとね、「bitte」を付けるとパンがおいしくなるんだ。",
+         "next": "s2"
+        },
+        {
+         "en": "Ich will Brot, bitte.",
+         "tag": "mistake",
+         "replyEn": "Ein Brot — verstanden! Hier hast du es.",
+         "replyJa": "パン 1 斤だね ― はい、どうぞ。",
+         "next": "s2"
+        }
+       ]
+      },
+      "s2": {
+       "t": "build",
+       "who": "Thomas",
+       "en": "Noch etwas?",
+       "ja": "他には？",
+       "tiles": [
+        "Kann",
+        "ich",
+        "auch",
+        "ein",
+        "Croissant",
+        "haben?",
+        "zwei",
+        "gestern."
+       ],
+       "target": "Kann ich auch ein Croissant haben?",
+       "okEn": "Ein Croissant dazu. Hier, bitte!",
+       "okJa": "クロワッサンも 1 つ。はい、どうぞ！",
+       "next": "s3"
+      },
+      "s3": {
+       "t": "choice",
+       "who": "Thomas",
+       "en": "Das macht vier Euro.",
+       "ja": "4 ユーロになります。",
+       "options": [
+        {
+         "en": "Hier, bitte.",
+         "tag": "good",
+         "replyEn": "Vielen Dank! Komm gern wieder!",
+         "replyJa": "ありがとう！また来てね！",
+         "next": "end"
+        },
+        {
+         "en": "Okay.",
+         "tag": "flat",
+         "replyEn": "Danke! Ruhiger Typ, was? Komm gern wieder!",
+         "replyJa": "ありがとう！静かなタイプだね？また来てね！",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "mistake",
+         "replyEn": "Ha! Du gefällst mir. Ich meine — die vier Euro, bitte.",
+         "replyJa": "はは！気に入ったよ。あのね ― 4 ユーロ、くださいな。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "cafe",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Hallo! Setz dich, wohin du magst.",
+       "ja": "いらっしゃい！好きな席にどうぞ。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Möchtest du einen Kaffee?",
+       "ja": "コーヒーはどう？",
+       "options": [
+        {
+         "en": "Ja, bitte. Einen Kaffee.",
+         "tag": "good",
+         "replyEn": "Ein Kaffee, kommt sofort!",
+         "replyJa": "コーヒー 1 つ、すぐ持ってくるね！",
+         "next": "s2"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Ein Kaffee! Kurz und gut.",
+         "replyJa": "コーヒー 1 つ！短くてよし。",
+         "next": "s2"
+        },
+        {
+         "en": "Kaffee mich.",
+         "tag": "mistake",
+         "replyEn": "Ein Kaffee — verstanden! Hier sagt man: „Einen Kaffee, bitte.“",
+         "replyJa": "コーヒー 1 つ、わかった！この辺りでは「Einen Kaffee, bitte.」って言うんだよ。",
+         "next": "s2"
+        }
+       ]
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Hier trinken oder mitnehmen?",
+       "ja": "店内で？それとも持ち帰り？",
+       "options": [
+        {
+         "en": "Hier, bitte.",
+         "tag": "good",
+         "replyEn": "Hier. Lass dir Zeit.",
+         "replyJa": "店内で。ゆっくりしてね。",
+         "next": "s3"
+        },
+        {
+         "en": "Ja.",
+         "tag": "mistake",
+         "replyEn": "Ha! Diese Frage braucht einen Ort, kein Ja. Hier? …Gut, hier.",
+         "replyJa": "はは！その質問は「はい」じゃなくて場所で答えるんだ。店内でいい？……うん、店内だね。",
+         "next": "s3"
+        }
+       ]
+      },
+      "s3": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Du bist neu im Dorf, oder? Ich bin Mia. Wie heißt du?",
+       "ja": "村に来たばかりでしょ？私は Mia。あなたの名前は？",
+       "options": [
+        {
+         "en": "Ich heiße Alex. Ich bin gerade hergezogen.",
+         "tag": "good",
+         "replyEn": "Alex! Willkommen in Mühlbach.",
+         "replyJa": "Alex！Mühlbach へようこそ。",
+         "next": "s4"
+        },
+        {
+         "en": "Alex.",
+         "tag": "flat",
+         "replyEn": "Alex. Kurz und klar! Freut mich.",
+         "replyJa": "Alex。短くてはっきり！よろしくね。",
+         "next": "s4"
+        },
+        {
+         "en": "Mich Alex. Ich wohne jetzt hier.",
+         "tag": "mistake",
+         "replyEn": "Alex! Versuch es so — „Ich heiße Alex. Ich bin gerade hergezogen.“ Das kannst du bald, das sehe ich.",
+         "replyJa": "Alex だね！こう言ってみて ―「Ich heiße Alex. Ich bin gerade hergezogen.」すぐに言えるようになるよ。",
+         "next": "s4"
+        }
+       ]
+      },
+      "s4": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Wenn du Deutsch üben willst, ist dieses Café der richtige Ort. Komm jederzeit.",
+       "ja": "ドイツ語の練習がしたくなったら、このカフェに来てね。いつでも歓迎だよ。",
+       "next": "end"
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「パン屋でパンを買う」― できた！<br>隣の Grete、パン屋の Thomas、カフェの Mia と話せた。間違えたところもあったけど、ちゃんと通じて、話は前に進んだ。",
+   "phrases": [
+    "Ich heiße Alex. Ich bin neu hier.",
+    "Könnte ich ein Brot haben, bitte?",
+    "Hier, bitte."
+   ]
+  },
+  {
+   "id": "day2",
+   "dayLabel": "Day 2",
+   "title": "Ein Paket nach Hause",
+   "errand": "郵便局で実家へ荷物を出す",
+   "speechRate": 0.9,
+   "intro": "2日目の朝。今日は実家へ荷物を送る日。まずは Mia のカフェに寄ってから、郵便局へ行こう。",
+   "scenes": [
+    {
+     "id": "cafe2",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Morgen, Alex! Du bist wieder da.",
+       "ja": "おはよう、Alex！また来てくれたんだね。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Wieder einen Kaffee?",
+       "ja": "今日もコーヒー？",
+       "options": [
+        {
+         "en": "Ja, bitte — heute zum Mitnehmen.",
+         "tag": "good",
+         "replyEn": "Zum Mitnehmen! Du hast es dir gemerkt. Ein Kaffee zum Mitnehmen.",
+         "replyJa": "持ち帰り！覚えてたね。コーヒー 1 つ、持ち帰りで。",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Ein Kaffee! Hier — einen schönen Tag.",
+         "replyJa": "コーヒー 1 つ！はい、どうぞ ― いい一日を。",
+         "next": "end"
+        },
+        {
+         "en": "Ich gehen Kaffee.",
+         "tag": "mistake",
+         "replyEn": "Einen Kaffee zum Mitnehmen? Verstanden — „ein Kaffee zum Mitnehmen“, so sagt man das.",
+         "replyJa": "持ち帰りのコーヒーだね？わかった ―「ein Kaffee zum Mitnehmen」って言うんだよ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "post",
+     "place": "Die Post",
+     "npc": "Samuel",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Samuel",
+       "en": "Hallo! Willkommen bei der Post in Mühlbach. Wie kann ich helfen?",
+       "ja": "こんにちは！Mühlbach の郵便局へようこそ。ご用件は？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Samuel",
+       "en": "Gern, was möchtest du tun?",
+       "ja": "もちろん、どうしたい？",
+       "tiles": [
+        "Ich",
+        "möchte",
+        "dieses",
+        "Paket",
+        "nach",
+        "Japan",
+        "schicken.",
+        "mich",
+        "gestern."
+       ],
+       "target": "Ich möchte dieses Paket nach Japan schicken.",
+       "okEn": "Nach Japan? Gern. Ich wiege es zuerst.",
+       "okJa": "日本へ？いいよ。まず重さをはかるね。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Samuel",
+       "en": "Was ist in dem Paket?",
+       "ja": "中身は何？",
+       "options": [
+        {
+         "en": "Ein paar Bücher und ein Pullover.",
+         "tag": "good",
+         "replyEn": "Bücher und ein Pullover — kein Problem.",
+         "replyJa": "本とセーター ― 問題なし。",
+         "next": "s3"
+        },
+        {
+         "en": "Bücher.",
+         "tag": "flat",
+         "replyEn": "Bücher. Einfach und klar!",
+         "replyJa": "本。シンプルでよし！",
+         "next": "s3"
+        },
+        {
+         "en": "Es ist Buch und Kleidung.",
+         "tag": "mistake",
+         "replyEn": "Bücher und Kleidung — okay, kein Problem.",
+         "replyJa": "本と服だね ― うん、問題なし。",
+         "next": "s3"
+        }
+       ]
+      },
+      "s3": {
+       "t": "choice",
+       "who": "Samuel",
+       "en": "Mit dem Flugzeug oder mit dem Schiff? Flugzeug ist schneller, Schiff ist billiger.",
+       "ja": "航空便と船便、どっちにする？航空便は速くて、船便は安いよ。",
+       "options": [
+        {
+         "en": "Mit dem Flugzeug, bitte. Wie lange dauert es?",
+         "tag": "good",
+         "replyEn": "Mit dem Flugzeug — ungefähr eine Woche. Das macht zwanzig Euro.",
+         "replyJa": "航空便 ― だいたい 1 週間だね。20 ユーロになります。",
+         "next": "s4"
+        },
+        {
+         "en": "Mit dem Flugzeug.",
+         "tag": "flat",
+         "replyEn": "Mit dem Flugzeug, okay. Ungefähr eine Woche — zwanzig Euro, bitte.",
+         "replyJa": "航空便、了解。1 週間くらい ― 20 ユーロです。",
+         "next": "s4"
+        },
+        {
+         "en": "Ich will das schnelle.",
+         "tag": "mistake",
+         "replyEn": "Das Schnelle ist das Flugzeug — ungefähr eine Woche, zwanzig Euro.",
+         "replyJa": "速いのは航空便 ― 1 週間くらいで、20 ユーロだよ。",
+         "next": "s4"
+        }
+       ]
+      },
+      "s4": {
+       "t": "choice",
+       "who": "Samuel",
+       "en": "Noch etwas?",
+       "ja": "他には？",
+       "options": [
+        {
+         "en": "Das ist alles. Vielen Dank!",
+         "tag": "good",
+         "replyEn": "Gern geschehen! Es kommt in ungefähr einer Woche an.",
+         "replyJa": "どういたしまして！1 週間くらいで届くよ。",
+         "next": "end"
+        },
+        {
+         "en": "Nein.",
+         "tag": "flat",
+         "replyEn": "Okay! Es kommt in ungefähr einer Woche an. Tschüss!",
+         "replyJa": "了解！1 週間くらいで届くよ。じゃあね！",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "street2",
+     "place": "Der Heimweg",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Oh, Alex! Schönes Wetter heute, oder?",
+       "ja": "あら、Alex！いい天気ねえ？",
+       "options": [
+        {
+         "en": "Ja, stimmt. Heute ist es sehr sonnig.",
+         "tag": "good",
+         "replyEn": "Stimmt! Ein perfekter Tag für einen Spaziergang.",
+         "replyJa": "ほんと！お散歩にぴったりの日だわ。",
+         "next": "s2"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Kurze Antwort, großes Lächeln — das geht auch.",
+         "replyJa": "短い返事に大きな笑顔 ― それもありね。",
+         "next": "s2"
+        },
+        {
+         "en": "Ja, schöner Tag ist.",
+         "tag": "mistake",
+         "replyEn": "Ha, fast! „Ja, stimmt.“ Aber ich habe dich genau verstanden.",
+         "replyJa": "はは、惜しい！「Ja, stimmt.」って言うの。でも、ちゃんと伝わったわよ。",
+         "next": "s2"
+        }
+       ]
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Hast du dein Paket nach Japan geschickt?",
+       "ja": "日本への荷物、送れた？",
+       "options": [
+        {
+         "en": "Ja, habe ich. Es kommt in einer Woche an.",
+         "tag": "good",
+         "replyEn": "Wunderbar. Deine Familie wird sich freuen.",
+         "replyJa": "よかった。ご家族、喜ぶわね。",
+         "next": "end"
+        },
+        {
+         "en": "Ja, ich schicke es.",
+         "tag": "mistake",
+         "replyEn": "„Ich habe es geschickt“ — Vergangenheit. Aber ja, ich habe dich verstanden!",
+         "replyJa": "「Ich habe es geschickt」― 過去形ね。でも、伝わったわ！",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「郵便局で実家へ荷物を出す」― できた！<br>Mia とは昨日の続きの会話ができたし、郵便局の Samuel とも初対面で用事を済ませた。Grete の話し方が、昨日より少し自然になっていた気がする。",
+   "phrases": [
+    "Ich möchte dieses Paket nach Japan schicken.",
+    "Mit dem Flugzeug, bitte.",
+    "Ja, stimmt."
+   ]
+  },
+  {
+   "id": "day3",
+   "dayLabel": "Day 3",
+   "title": "Einkaufen fürs Abendessen",
+   "errand": "スーパーで夕食の買い物をする",
+   "speechRate": 0.95,
+   "intro": "3日目。冷蔵庫が空っぽだ。今夜は自分で料理をしよう。Grete に挨拶してから、スーパーへ。",
+   "scenes": [
+    {
+     "id": "elena3",
+     "place": "Bei Grete",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Morgen, Alex! Gehst du weg?",
+       "ja": "おはよう、Alex！お出かけ？",
+       "options": [
+        {
+         "en": "Ich gehe zum Supermarkt, um Lebensmittel zu kaufen.",
+         "tag": "good",
+         "replyEn": "Lebensmittel! Der Supermarkt ist in der Lindenstraße. Nora arbeitet dort — sie ist sehr nett.",
+         "replyJa": "買い物！スーパーは Lindenstraße にあるわ。Nora が働いているの ― いい子よ。",
+         "next": "end"
+        },
+        {
+         "en": "Einkaufen.",
+         "tag": "flat",
+         "replyEn": "Einkaufen! Der Supermarkt ist in der Lindenstraße, weißt du.",
+         "replyJa": "買い物！スーパーは Lindenstraße よ、知ってる？",
+         "next": "end"
+        },
+        {
+         "en": "Ich gehe kaufen Essens.",
+         "tag": "mistake",
+         "replyEn": "„Lebensmittel“ heißt das — „Ich kaufe Lebensmittel.“ Der Supermarkt ist in der Lindenstraße.",
+         "replyJa": "「Lebensmittel」って言うの ―「Ich kaufe Lebensmittel.」ね。スーパーは Lindenstraße よ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "market",
+     "place": "Der Supermarkt",
+     "npc": "Nora",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Nora",
+       "en": "Hallo! Kann ich dir helfen, etwas zu finden?",
+       "ja": "こんにちは！何かお探し？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Nora",
+       "en": "Gern — was suchst du?",
+       "ja": "もちろん ― 何を探してる？",
+       "tiles": [
+        "Wo",
+        "sind",
+        "die",
+        "Eier?",
+        "ist",
+        "Milch?"
+       ],
+       "target": "Wo sind die Eier?",
+       "okEn": "Die Eier sind in Gang drei, neben der Milch.",
+       "okJa": "卵は 3 番通路、牛乳の隣だよ。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Nora",
+       "en": "Wie viele Eier brauchst du?",
+       "ja": "卵はいくついる？",
+       "options": [
+        {
+         "en": "Ein Dutzend, bitte.",
+         "tag": "good",
+         "replyEn": "Ein Dutzend — zwölf Eier. Diese Packung, dann.",
+         "replyJa": "1 ダース ― 12 個だね。じゃあ、このパック。",
+         "next": "s3"
+        },
+        {
+         "en": "Zwölf.",
+         "tag": "flat",
+         "replyEn": "Zwölf — das ist ein Dutzend. Diese Packung.",
+         "replyJa": "12 個 ― それが 1 ダースだよ。このパックだね。",
+         "next": "s3"
+        },
+        {
+         "en": "Ich brauche Ei zehn zwei.",
+         "tag": "mistake",
+         "replyEn": "Zwölf Eier? Das ist ein Dutzend — diese Packung hier.",
+         "replyJa": "卵 12 個？それは 1 ダース ― このパックだよ。",
+         "next": "s3"
+        }
+       ]
+      },
+      "s3": {
+       "t": "choice",
+       "who": "Nora",
+       "en": "Das macht achtzehn Euro. Bar oder mit Karte?",
+       "ja": "合計 18 ユーロ。現金？カード？",
+       "options": [
+        {
+         "en": "Mit Karte, bitte.",
+         "tag": "good",
+         "replyEn": "Karte — hier antippen. …Fertig! Danke.",
+         "replyJa": "カード ― ここにタッチして。……できた！ありがとう。",
+         "next": "end"
+        },
+        {
+         "en": "Bar.",
+         "tag": "flat",
+         "replyEn": "Bar — von zwanzig? Hier ist dein Wechselgeld: zwei Euro.",
+         "replyJa": "現金 ― 20 ユーロからだね。お釣りは 2 ユーロ。",
+         "next": "end"
+        },
+        {
+         "en": "Ich zahle mit Yen.",
+         "tag": "mistake",
+         "replyEn": "Ha! Schön wär's, wenn Yen hier gingen. Dann mit Karte? …Gut — hier antippen, bitte.",
+         "replyJa": "はは！円が使えたらいいけどね。じゃあカードで？……うん、ここにタッチして。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "cafe3",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Hey, Alex! Wie war der Einkauf?",
+       "ja": "やあ、Alex！買い物はどうだった？",
+       "options": [
+        {
+         "en": "Gut! Ich habe alles allein gefunden.",
+         "tag": "good",
+         "replyEn": "Allein — auf Deutsch! Schau dich an, erst drei Tage hier.",
+         "replyJa": "一人で ― ドイツ語で！ねえ、まだ 3 日目なのに。",
+         "next": "end"
+        },
+        {
+         "en": "Gut.",
+         "tag": "flat",
+         "replyEn": "„Gut“ ist gut. Setz dich — der erste Tee geht heute auf mich.",
+         "replyJa": "「まあまあ」も上出来。座って ― 今日のお茶は私のおごり。",
+         "next": "end"
+        },
+        {
+         "en": "Ich habe gekauft Eier und Milch.",
+         "tag": "mistake",
+         "replyEn": "„Ich habe Eier und Milch gekauft.“ Aber hey, ich habe jedes Wort verstanden.",
+         "replyJa": "「Ich habe Eier und Milch gekauft.」だね。でもね、一言一句伝わったよ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「スーパーで夕食の買い物をする」― できた！<br>場所を聞いて、数を言って、支払いまで一人で済ませた。Mia の話し方はもうすっかり自然で、それでも会話が続いた。",
+   "phrases": [
+    "Wo sind die Eier?",
+    "Ein Dutzend, bitte.",
+    "Ich habe Eier und Milch gekauft."
+   ]
+  },
+  {
+   "id": "day4",
+   "dayLabel": "Day 4",
+   "title": "Ein Ausflug nach Flussau",
+   "errand": "駅で隣町への切符を買う",
+   "speechRate": 1.0,
+   "intro": "4日目。今日は隣町の Flussau まで、小さな旅に出る。まずは Thomas のパン屋に寄ってから、駅で切符を買おう。",
+   "scenes": [
+    {
+     "id": "bakery4",
+     "place": "Thomas' Bäckerei",
+     "npc": "Thomas",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Thomas",
+       "en": "Morgen, Alex! Du bist heute früh auf.",
+       "ja": "おはよう、Alex！今日は早いね。",
+       "options": [
+        {
+         "en": "Ich mache heute einen Ausflug nach Flussau.",
+         "tag": "good",
+         "replyEn": "Flussau! Schön. Nimm ein Croissant für den Zug mit — geht aufs Haus.",
+         "replyJa": "Flussau！いいね。電車用にクロワッサンを持っていきな ― サービスだよ。",
+         "next": "end"
+        },
+        {
+         "en": "Ausflug heute.",
+         "tag": "flat",
+         "replyEn": "Ein Ausflug! Nach Flussau? Nimm ein Croissant für den Zug mit.",
+         "replyJa": "旅行！Flussau？電車用にクロワッサンを持っていきな。",
+         "next": "end"
+        },
+        {
+         "en": "Ich gehe zu Ausflug heute.",
+         "tag": "mistake",
+         "replyEn": "„Ich mache einen Ausflug“ — so sagt man das. Nach Flussau, oder? Nimm ein Croissant für den Zug mit.",
+         "replyJa": "「Ich mache einen Ausflug」って言うんだ。その言い方で。Flussau だよね？電車用にクロワッサンを持っていきな。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "station",
+     "place": "Der Bahnhof",
+     "npc": "Karl",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Karl",
+       "en": "Guten Morgen. Wohin fährst du heute?",
+       "ja": "おはようございます。今日はどちらまで？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Karl",
+       "en": "Flussau? Ich schaue auf den Plan.",
+       "ja": "Flussau？時刻表を見るね。",
+       "tiles": [
+        "Eine",
+        "Fahrkarte",
+        "nach",
+        "Flussau,",
+        "bitte.",
+        "für",
+        "morgen."
+       ],
+       "target": "Eine Fahrkarte nach Flussau, bitte.",
+       "okEn": "Nach Flussau. Einfach oder hin und zurück?",
+       "okJa": "Flussau だね。片道？往復？",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Karl",
+       "en": "Die Fahrt dauert ungefähr vierzig Minuten.",
+       "ja": "電車でだいたい 40 分だよ。",
+       "options": [
+        {
+         "en": "Hin und zurück, bitte.",
+         "tag": "good",
+         "replyEn": "Hin und zurück — zwanzig Euro. Der nächste Zug fährt um zehn Uhr fünfzehn, Gleis zwei.",
+         "replyJa": "往復 ― 20 ユーロ。次の電車は 10 時 15 分、2 番ホームだよ。",
+         "next": "s3"
+        },
+        {
+         "en": "Einfach.",
+         "tag": "flat",
+         "replyEn": "Einfach — zwölf Euro. Der nächste Zug fährt um zehn Uhr fünfzehn, Gleis zwei.",
+         "replyJa": "片道 ― 12 ユーロ。次の電車は 10 時 15 分、2 番ホーム。",
+         "next": "s3"
+        },
+        {
+         "en": "Ich will hin und zurück Ticket.",
+         "tag": "mistake",
+         "replyEn": "Eine Rückfahrkarte — verstanden. Zwanzig Euro, Zug um zehn Uhr fünfzehn, Gleis zwei.",
+         "replyJa": "往復の切符だね ― わかった。20 ユーロ、10 時 15 分の電車、2 番ホームだよ。",
+         "next": "s3"
+        }
+       ]
+      },
+      "s3": {
+       "t": "choice",
+       "who": "Karl",
+       "en": "Kann ich sonst noch etwas für dich tun?",
+       "ja": "他に何かある？",
+       "options": [
+        {
+         "en": "Wann fährt der letzte Zug zurück?",
+         "tag": "good",
+         "replyEn": "Der letzte zurück fährt um acht Uhr fünfundvierzig. Verpass ihn nicht!",
+         "replyJa": "戻りの最終は 8 時 45 分。乗り遅れないでね！",
+         "next": "end"
+        },
+        {
+         "en": "Nein, danke.",
+         "tag": "flat",
+         "replyEn": "Okay — gute Reise!",
+         "replyJa": "了解 ― いい旅を！",
+         "next": "end"
+        },
+        {
+         "en": "Wann ist Zug von Rückfahrt letzte?",
+         "tag": "mistake",
+         "replyEn": "Der letzte Zug zurück? Acht Uhr fünfundvierzig. Viel Zeit.",
+         "replyJa": "戻りの最終電車？8 時 45 分だよ。時間はたっぷりある。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "platform",
+     "place": "Der Bahnsteig",
+     "npc": "Nora",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Nora",
+       "en": "Alex? Dich hier zu treffen! Wohin fährst du?",
+       "ja": "Alex？こんなところで会うなんて！どこへ行くの？",
+       "options": [
+        {
+         "en": "Nach Flussau, um den Markt zu sehen.",
+         "tag": "good",
+         "replyEn": "Der Markt! Hol die Marmelade von der alten Frau an der Brücke — glaub mir.",
+         "replyJa": "市場！橋のそばのおばあさんのジャムを買ってみて ― 私を信じて。",
+         "next": "end"
+        },
+        {
+         "en": "Flussau.",
+         "tag": "flat",
+         "replyEn": "Flussau! Dann wie ich. Setzen wir uns im Zug zusammen.",
+         "replyJa": "Flussau！じゃあ私と同じだ。一緒に座ろう、電車で。",
+         "next": "end"
+        },
+        {
+         "en": "Ich gehe sehen Markt.",
+         "tag": "mistake",
+         "replyEn": "„Ich fahre, um den Markt zu sehen.“ Die Marmelade an der Brücke ist berühmt, weißt du.",
+         "replyJa": "「Ich fahre, um den Markt zu sehen.」ね。橋のそばのジャムが有名なんだよ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「駅で隣町への切符を買う」― できた！<br>往復と片道、ホームの番号、最終電車の時刻まで聞けた。住人たちはもう完全に自然な速さで話しているのに、会話が続いている。",
+   "phrases": [
+    "Eine Fahrkarte nach Flussau, bitte.",
+    "Hin und zurück, bitte.",
+    "Wann fährt der letzte Zug zurück?"
+   ]
+  },
+  {
+   "id": "day5",
+   "dayLabel": "Day 5",
+   "title": "Nicht ganz fit",
+   "errand": "クリニックで診てもらう",
+   "speechRate": 1.0,
+   "intro": "5日目。朝から喉が痛くて、熱っぽい。Grete に勧められて、村のクリニックへ行く。",
+   "scenes": [
+    {
+     "id": "elena5",
+     "place": "Bei Grete",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Alex? Du siehst nicht gut aus. Geht es dir gut?",
+       "ja": "Alex？顔色がよくないわ。大丈夫？",
+       "options": [
+        {
+         "en": "Ich habe Halsschmerzen. Und Kopfschmerzen.",
+         "tag": "good",
+         "replyEn": "Oh nein. Geh in die Klinik in der Eichenstraße — Dr. Chen ist nett. Los, geh jetzt.",
+         "replyJa": "あらまあ。Eichenstraße のクリニックへ行って ― Dr. Chen は優しいわよ。さ、早く。",
+         "next": "end"
+        },
+        {
+         "en": "Ich bin krank.",
+         "tag": "flat",
+         "replyEn": "Dann sofort in die Klinik. Dr. Chen, in der Eichenstraße — sie ist nett.",
+         "replyJa": "じゃあ、すぐクリニックへ。Eichenstraße の Dr. Chen ― 優しい先生よ。",
+         "next": "end"
+        },
+        {
+         "en": "Mein Hals ist Schmerz. Kopf auch Schmerz.",
+         "tag": "mistake",
+         "replyEn": "„Ich habe Halsschmerzen.“ Sag das in der Klinik so. Dr. Chen ist in der Eichenstraße — los.",
+         "replyJa": "「Ich habe Halsschmerzen.」って言うの。クリニックでそう言って。Dr. Chen は Eichenstraße よ ― さ、行って。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "clinic",
+     "place": "Die Klinik",
+     "npc": "Dr. Chen",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Dr. Chen",
+       "en": "Guten Tag. Ich bin Dr. Chen. Was fehlt Ihnen denn?",
+       "ja": "こんにちは。Dr. Chen です。どうしましたか？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Dr. Chen",
+       "en": "Beschreiben Sie Ihre Symptome, langsam.",
+       "ja": "症状を、ゆっくり教えてください。",
+       "tiles": [
+        "Ich",
+        "habe",
+        "Halsschmerzen",
+        "und",
+        "Fieber.",
+        "meinen",
+        "Magen."
+       ],
+       "target": "Ich habe Halsschmerzen und Fieber.",
+       "okEn": "Halsschmerzen und Fieber. Ich schaue mir das an — öffnen Sie bitte weit den Mund.",
+       "okJa": "喉の痛みと熱だね。診てみよう ― 大きく口を開けて。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Dr. Chen",
+       "en": "Seit wann ist das so?",
+       "ja": "いつから？",
+       "options": [
+        {
+         "en": "Es hat gestern Morgen angefangen.",
+         "tag": "good",
+         "replyEn": "Gestern Morgen. Und es wird schlimmer, wie ich sehe.",
+         "replyJa": "昨日の朝から。悪くなってきているみたいだね。",
+         "next": "s3"
+        },
+        {
+         "en": "Gestern.",
+         "tag": "flat",
+         "replyEn": "Seit gestern. Okay — ich höre Ihre Brust ab.",
+         "replyJa": "昨日からだね。じゃあ、胸の音を聞かせて。",
+         "next": "s3"
+        },
+        {
+         "en": "Von gestern. Mehr schlecht heute.",
+         "tag": "mistake",
+         "replyEn": "„Es hat gestern angefangen und ist heute schlimmer.“ Ja — das sehe ich.",
+         "replyJa": "「Es hat gestern angefangen und ist heute schlimmer.」だね。うん、見ればわかるよ。",
+         "next": "s3"
+        }
+       ]
+      },
+      "s3": {
+       "t": "choice",
+       "who": "Dr. Chen",
+       "en": "Es ist eine Erkältung — nichts Ernstes. Sie brauchen Ruhe und diese Medizin zweimal am Tag.",
+       "ja": "風邪だよ ― 心配いらない。休養と、この薬を 1 日 2 回。",
+       "options": [
+        {
+         "en": "Vielen Dank, Frau Doktor. Wie lange soll ich mich ausruhen?",
+         "tag": "good",
+         "replyEn": "Zwei oder drei Tage. Trinken Sie viel Wasser und schlafen Sie gut.",
+         "replyJa": "2、3 日だね。水をたくさん飲んで、よく寝ること。",
+         "next": "end"
+        },
+        {
+         "en": "Okay. Danke.",
+         "tag": "flat",
+         "replyEn": "Ruhen Sie sich gut aus. In ein paar Tagen geht es Ihnen besser.",
+         "replyJa": "よく休んで。数日でよくなるよ。",
+         "next": "end"
+        },
+        {
+         "en": "Ich ausruhen wie viele Tage?",
+         "tag": "mistake",
+         "replyEn": "„Wie viele Tage soll ich mich ausruhen?“ — zwei oder drei Tage. Und viel Wasser.",
+         "replyJa": "「Wie viele Tage soll ich mich ausruhen?」って聞くんだ ― 2、3 日だね。それと水をたくさん。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "cafe5",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Alex! Grete hat mir gesagt, dass du krank bist. Setz dich — Ingwertee, geht auf mich.",
+       "ja": "Alex！Grete から聞いたよ、具合が悪いんだって。座って ― 生姜茶、私のおごり。",
+       "options": [
+        {
+         "en": "Danke, Mia. Du bist sehr nett.",
+         "tag": "good",
+         "replyEn": "Dafür sind Nachbarn da. Jetzt geh nach Hause und ruh dich aus.",
+         "replyJa": "ご近所って、そういうものだよ。さ、家に帰って休んで。",
+         "next": "end"
+        },
+        {
+         "en": "Danke.",
+         "tag": "flat",
+         "replyEn": "Jederzeit. Nach Hause und ausruhen — Anweisung der Ärztin und meine.",
+         "replyJa": "いつでも。家で休養 ― 先生の指示、そして私の指示。",
+         "next": "end"
+        },
+        {
+         "en": "Du bist nett sehr viel.",
+         "tag": "mistake",
+         "replyEn": "„Du bist sehr nett.“ Fast — und danke. Nach Hause und ausruhen, okay?",
+         "replyJa": "「Du bist sehr nett.」ね。惜しいけど伝わった ― ありがとう。家で休むんだよ？",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「クリニックで診てもらう」― できた！<br>症状を伝えて、いつからか言って、休む日数まで聞けた。具合が悪くても、ドイツ語でなんとかなった。",
+   "phrases": [
+    "Ich habe Halsschmerzen und Fieber.",
+    "Es hat gestern Morgen angefangen.",
+    "Wie lange soll ich mich ausruhen?"
+   ]
+  },
+  {
+   "id": "day6",
+   "dayLabel": "Day 6",
+   "title": "Ein Haarschnitt",
+   "errand": "床屋で髪を切る",
+   "speechRate": 1.0,
+   "intro": "6日目。熱も下がって、気分もすっきり。伸びた髪を切りに、村の床屋へ行こう。",
+   "scenes": [
+    {
+     "id": "cafe6",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Alex! Du siehst heute viel besser aus.",
+       "ja": "Alex！今日はだいぶよさそうだね。",
+       "options": [
+        {
+         "en": "Danke — mir geht es super. Ich lasse mir heute die Haare schneiden.",
+         "tag": "good",
+         "replyEn": "Ein Haarschnitt! Leos Friseursalon ist zwei Türen weiter. Sag ihm, Mia hat dich geschickt.",
+         "replyJa": "散髪！Leo の床屋は 2 軒先だよ。Mia に言われて来たって言って。",
+         "next": "end"
+        },
+        {
+         "en": "Mir geht es wieder gut.",
+         "tag": "flat",
+         "replyEn": "Gut! Haarschnitt heute? Leos Salon, zwei Türen weiter — sag ihm, ich habe dich geschickt.",
+         "replyJa": "よかった！今日は散髪？Leo の店、2 軒先 ― 私の紹介だって言って。",
+         "next": "end"
+        },
+        {
+         "en": "Ich bin genesen von krank.",
+         "tag": "mistake",
+         "replyEn": "„Ich bin wieder gesund“ — oder einfach „Mir geht es super.“ Haarschnitt heute? Leos Salon ist zwei Türen weiter.",
+         "replyJa": "「Ich bin wieder gesund」― もしくは「Mir geht es super.」で十分。今日は散髪？Leo の店は 2 軒先だよ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "barber",
+     "place": "Leos Friseursalon",
+     "npc": "Leo",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Leo",
+       "en": "Hey! Setz dich. Was machen wir heute?",
+       "ja": "やあ！座って。今日はどうする？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Leo",
+       "en": "Große Veränderung oder nur ein bisschen ordentlich?",
+       "ja": "大きく変える？それとも整えるだけ？",
+       "tiles": [
+        "Nur",
+        "die",
+        "Spitzen,",
+        "bitte.",
+        "Alles",
+        "ab!"
+       ],
+       "target": "Nur die Spitzen, bitte.",
+       "okEn": "Nur die Spitzen — verstanden. Ich mache es ordentlich.",
+       "okJa": "整えるだけ ― 了解。きれいに整えるね。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Leo",
+       "en": "Und die Seiten — kurz oder etwas Länge lassen?",
+       "ja": "横は ― 短く？それとも少し残す？",
+       "options": [
+        {
+         "en": "Kurz an den Seiten, bitte.",
+         "tag": "good",
+         "replyEn": "Kurz an den Seiten, oben etwas länger — klassisch. Kommt sofort.",
+         "replyJa": "横は短く、上は少し長め ― 王道だね。すぐやるよ。",
+         "next": "s3"
+        },
+        {
+         "en": "Kurz.",
+         "tag": "flat",
+         "replyEn": "Kurz und scharf. Kommt sofort.",
+         "replyJa": "短く、きりっと。すぐやるよ。",
+         "next": "s3"
+        },
+        {
+         "en": "Seiten machen kurz.",
+         "tag": "mistake",
+         "replyEn": "„Kurz an den Seiten“ — so sagt man das. Kommt sofort.",
+         "replyJa": "「Kurz an den Seiten」って言うんだ ― その言い方で。すぐやるよ。",
+         "next": "s3"
+        }
+       ]
+      },
+      "s3": {
+       "t": "choice",
+       "who": "Leo",
+       "en": "Fertig! Wie sieht es aus?",
+       "ja": "できた！どう、見た目は？",
+       "options": [
+        {
+         "en": "Es sieht toll aus. Danke!",
+         "tag": "good",
+         "replyEn": "Jederzeit! Das macht fünfzehn Euro.",
+         "replyJa": "いつでも！15 ユーロになるよ。",
+         "next": "end"
+        },
+        {
+         "en": "Gut.",
+         "tag": "flat",
+         "replyEn": "Gut! Fünfzehn Euro, bitte.",
+         "replyJa": "よし！15 ユーロお願い。",
+         "next": "end"
+        },
+        {
+         "en": "Sehr cool ich!",
+         "tag": "mistake",
+         "replyEn": "Ha! „Ich sehe cool aus“ — und ja, das tust du. Fünfzehn Euro, bitte.",
+         "replyJa": "はは！「Ich sehe cool aus」だね ― うん、似合ってる。15 ユーロお願い。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "elena6",
+     "place": "Der Heimweg",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Oh, Alex! Deine Haare — du siehst wunderbar aus.",
+       "ja": "あら、Alex！その髪 ― 素敵じゃない。",
+       "options": [
+        {
+         "en": "Danke! Leo hat das toll gemacht.",
+         "tag": "good",
+         "replyEn": "Das macht er immer. Du siehst aus wie ein neuer Mensch.",
+         "replyJa": "彼はいつも上手なの。別人のようだわ。",
+         "next": "end"
+        },
+        {
+         "en": "Danke, Grete.",
+         "tag": "flat",
+         "replyEn": "Es steht dir. Die ganze Straße wird es bemerken.",
+         "replyJa": "よく似合ってる。街中が気づくわよ。",
+         "next": "end"
+        },
+        {
+         "en": "Leo schneidete es.",
+         "tag": "mistake",
+         "replyEn": "„Leo hat es geschnitten.“ Und es steht dir sehr gut.",
+         "replyJa": "「Leo hat es geschnitten.」ね。その髪、よく似合ってるわ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「床屋で髪を切る」― できた！<br>「整えるだけ」「横は短く」と希望を伝えられた。鏡の中の自分が、少し村の住人らしくなった気がする。",
+   "phrases": [
+    "Nur die Spitzen, bitte.",
+    "Kurz an den Seiten, bitte.",
+    "Es sieht toll aus."
+   ]
+  },
+  {
+   "id": "day7",
+   "dayLabel": "Day 7",
+   "title": "In der Bibliothek",
+   "errand": "図書館でカードを作って本を借りる",
+   "speechRate": 1.0,
+   "intro": "7日目。雨の日曜日。本でも読みたいな ― 村の図書館へ行ってみよう。",
+   "scenes": [
+    {
+     "id": "bakery7",
+     "place": "Thomas' Bäckerei",
+     "npc": "Thomas",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Thomas",
+       "en": "Regnerischer Sonntag, was? Perfekter Tag zum Drinnenbleiben.",
+       "ja": "雨の日曜日だねぇ。家で過ごすには最高の日だ。",
+       "options": [
+        {
+         "en": "Ich habe überlegt, in die Bibliothek zu gehen.",
+         "tag": "good",
+         "replyEn": "Gute Idee. Clara regelt das für dich. Es gibt dort ein Kochbuch mit einem Kuchen mit meinem Namen, ha!",
+         "replyJa": "いいね。Clara が何とかしてくれる。あそこには、私の名前のケーキが載った料理本があるんだ、はは！",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Bibliothekswetter, das hier. Clara regelt das für dich.",
+         "replyJa": "図書館日和だね、これは。Clara が何とかしてくれる。",
+         "next": "end"
+        },
+        {
+         "en": "Ich gehe Bibliothek heute.",
+         "tag": "mistake",
+         "replyEn": "„Ich gehe in die Bibliothek“ — guter Plan. Clara regelt das für dich.",
+         "replyJa": "「Ich gehe in die Bibliothek」ね ― いい計画だ。Clara が何とかしてくれるよ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "library",
+     "place": "Die Bibliothek",
+     "npc": "Clara",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Clara",
+       "en": "Guten Morgen. Kann ich Ihnen helfen?",
+       "ja": "おはようございます。ご用件は？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Clara",
+       "en": "Ein neues Gesicht. Was kann ich für Sie tun?",
+       "ja": "新しい方ですね。何をいたしましょう？",
+       "tiles": [
+        "Wie",
+        "bekomme",
+        "ich",
+        "einen",
+        "Bibliotheksausweis?",
+        "wo",
+        "ist"
+       ],
+       "target": "Wie bekomme ich einen Bibliotheksausweis?",
+       "okEn": "Natürlich. Füllen Sie bitte dieses Formular aus. Haben Sie einen Ausweis?",
+       "okJa": "もちろんです。この用紙に記入してください。身分証はお持ちですか？",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Clara",
+       "en": "Hier ist Ihr Ausweis. Sie können bis zu fünf Bücher ausleihen.",
+       "ja": "こちらがあなたのカードです。本は 5 冊まで借りられます。",
+       "options": [
+        {
+         "en": "Danke. Wann müssen sie zurück sein?",
+         "tag": "good",
+         "replyEn": "In drei Wochen — das Datum ist innen gestempelt. Lassen Sie sich Zeit.",
+         "replyJa": "3 週間後です ― 日付は中にはんこが押してあります。ゆっくりどうぞ。",
+         "next": "s3"
+        },
+        {
+         "en": "Fünf Bücher. Okay.",
+         "tag": "flat",
+         "replyEn": "Und sie sind in drei Wochen fällig. Viel Spaß.",
+         "replyJa": "返却は 3 週間後です。楽しんで。",
+         "next": "s3"
+        },
+        {
+         "en": "Wann ich zurückgeben muss?",
+         "tag": "mistake",
+         "replyEn": "„Wann muss ich sie zurückgeben?“ — in drei Wochen. Das Datum ist innen.",
+         "replyJa": "「Wann muss ich sie zurückgeben?」と聞くんです ― 3 週間後です。日付は中です。",
+         "next": "s3"
+        }
+       ]
+      },
+      "s3": {
+       "t": "choice",
+       "who": "Clara",
+       "en": "Suchen Sie etwas Bestimmtes?",
+       "ja": "何かお探しの本は？",
+       "options": [
+        {
+         "en": "Haben Sie Kochbücher? Thomas hat eines empfohlen.",
+         "tag": "good",
+         "replyEn": "Kochbücher sind im zweiten Regal. Thomas' Kuchenbuch ist sehr beliebt.",
+         "replyJa": "料理本は 2 番目の棚です。Thomas のケーキの本はとても人気ですよ。",
+         "next": "end"
+        },
+        {
+         "en": "Ich schaue mich nur um.",
+         "tag": "flat",
+         "replyEn": "Lassen Sie sich Zeit. Ich bin hier, wenn Sie mich brauchen.",
+         "replyJa": "ごゆっくり。必要なときは声をかけてください。",
+         "next": "end"
+        },
+        {
+         "en": "Ich will Kochbuch.",
+         "tag": "mistake",
+         "replyEn": "„Ich suche ein Kochbuch.“ Zweites Regal, dort drüben.",
+         "replyJa": "「Ich suche ein Kochbuch.」と ― 2 番目の棚、あちらです。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "elena7",
+     "place": "Vor dem Haus",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Bücher! Jemand hatte einen guten Morgen.",
+       "ja": "本！いい朝だったのね。",
+       "options": [
+        {
+         "en": "Ich habe heute meinen Bibliotheksausweis bekommen.",
+         "tag": "good",
+         "replyEn": "Deinen Bibliotheksausweis! Alex, du lebst dich jetzt wirklich ein.",
+         "replyJa": "図書館カード！Alex、すっかりこの村の住人ね。",
+         "next": "end"
+        },
+        {
+         "en": "Ja, fünf Bücher.",
+         "tag": "flat",
+         "replyEn": "Fünf Bücher und ein Ausweis. Du bist jetzt wirklich einer von uns.",
+         "replyJa": "本 5 冊にカードまで。もうすっかり私たちの仲間ね。",
+         "next": "end"
+        },
+        {
+         "en": "Ich lieh Buch fünf.",
+         "tag": "mistake",
+         "replyEn": "„Ich habe fünf Bücher ausgeliehen.“ Fünf! Du lebst dich wirklich ein, Alex.",
+         "replyJa": "「Ich habe fünf Bücher ausgeliehen.」ね。5 冊も！すっかり住人ね、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「図書館でカードを作って本を借りる」― できた！<br>カードの作り方も、返却日も聞けた。Grete に「すっかり住人ね」と言われて、なんだか誇らしい。",
+   "phrases": [
+    "Wie bekomme ich einen Bibliotheksausweis?",
+    "Wann müssen sie zurück sein?",
+    "Ich habe heute meinen Bibliotheksausweis bekommen."
+   ]
+  },
+  {
+   "id": "day8",
+   "dayLabel": "Day 8",
+   "title": "Helfende Hände",
+   "errand": "お祭りの準備を手伝う",
+   "speechRate": 1.0,
+   "intro": "8日目。明日は村のお祭り。今日はその準備の日 ― 手伝いに行きたいな。",
+   "scenes": [
+    {
+     "id": "elena8",
+     "place": "Bei Grete",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Morgen, Alex! Morgen ist der große Tag — das Dorffest.",
+       "ja": "おはよう、Alex！明日は大事な日よ ― 村のお祭り。",
+       "options": [
+        {
+         "en": "Ich würde gern helfen. Was kann ich tun?",
+         "tag": "good",
+         "replyEn": "Wunderbar! Geh zum Platz — Samuel baut die Stände auf. Sag ihm, Grete hat dich geschickt.",
+         "replyJa": "素敵！広場へ行って ― Samuel が屋台を組み立ててるわ。Grete に言われて来たって言って。",
+         "next": "end"
+        },
+        {
+         "en": "Ein Fest?",
+         "tag": "flat",
+         "replyEn": "Ja! Hilf am Platz, wenn du magst — Samuel baut die Stände auf.",
+         "replyJa": "そうよ！よかったら広場で手伝って ― Samuel が屋台を組み立ててるわ。",
+         "next": "end"
+        },
+        {
+         "en": "Ich will helfen zu Fest.",
+         "tag": "mistake",
+         "replyEn": "„Ich würde gern beim Fest helfen.“ Geh zum Platz — Samuel braucht Hände.",
+         "replyJa": "「Ich würde gern beim Fest helfen.」ね。広場へ行って ― Samuel が人手を欲しがってるわ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "square",
+     "place": "Der Platz",
+     "npc": "Samuel",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Samuel",
+       "en": "Alex! Hier, um zu helfen? Nimm die Kiste, bitte — Vorsicht, sie ist schwer.",
+       "ja": "Alex！手伝いに来てくれた？その箱を持って ― 気をつけて、重いよ。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Samuel",
+       "en": "Starke Arme! Was willst du wissen?",
+       "ja": "力持ちだね！何が知りたい？",
+       "tiles": [
+        "Wohin",
+        "soll",
+        "ich",
+        "diese",
+        "Kisten",
+        "stellen?",
+        "dort",
+        "gehen"
+       ],
+       "target": "Wohin soll ich diese Kisten stellen?",
+       "okEn": "Dort drüben, neben Mias Stand. Danke — du bist ein Lebensretter.",
+       "okJa": "あっち、Mia の屋台の横に。ありがとう ― 助かるよ。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Samuel",
+       "en": "Gut — als Nächstes die Banner. Kannst du dieses Ende halten?",
+       "ja": "よし ― 次は横断幕だ。この端を持ってくれる？",
+       "options": [
+        {
+         "en": "Natürlich. So?",
+         "tag": "good",
+         "replyEn": "Perfekt. Etwas höher … noch etwas … da! Sieht toll aus.",
+         "replyJa": "完璧。もう少し上…もう少し…そこ！いい感じだ。",
+         "next": "end"
+        },
+        {
+         "en": "Okay.",
+         "tag": "flat",
+         "replyEn": "Danke. Etwas höher … da! Sieht toll aus.",
+         "replyJa": "ありがとう。少し上…そこ！いい感じだね。",
+         "next": "end"
+        },
+        {
+         "en": "Ich halte gut?",
+         "tag": "mistake",
+         "replyEn": "„Halte ich es richtig?“ — ja, perfekt. Etwas höher … da!",
+         "replyJa": "「Halte ich es richtig?」って聞くんだ ― うん、完璧。少し上…そこ！",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "cafe8",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Alex! Ich habe gehört, du hast den Platz gerettet. Probier das — Fest-Spezialität.",
+       "ja": "Alex！広場を救ったって聞いたよ。これ味見して ― お祭り限定。",
+       "options": [
+        {
+         "en": "Das ist köstlich! Was ist das?",
+         "tag": "good",
+         "replyEn": "Apfelkuchen — Thomas' Rezept, meine Variante. Morgen, an meinem Stand. Komm hungrig!",
+         "replyJa": "アップルパイ ― Thomas のレシピに私のアレンジ。明日、私の屋台に。お腹を空かせて来て！",
+         "next": "end"
+        },
+        {
+         "en": "Danke, Mia.",
+         "tag": "flat",
+         "replyEn": "Apfelkuchen, morgen an meinem Stand. Komm hungrig!",
+         "replyJa": "アップルパイ、明日私の屋台で。お腹を空かせて来てね！",
+         "next": "end"
+        },
+        {
+         "en": "Sehr köstlich Geschmack!",
+         "tag": "mistake",
+         "replyEn": "„Es ist köstlich!“ reicht. Apfelkuchen — morgen an meinem Stand.",
+         "replyJa": "「Es ist köstlich!」で十分だよ。アップルパイ ― 明日、私の屋台でね。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「お祭りの準備を手伝う」― できた！<br>「手伝いたい」「どこに置けばいい？」が言えた。してもらう側から、手伝う側へ ― 村の一員になれた気がする。",
+   "phrases": [
+    "Ich würde gern helfen. Was kann ich tun?",
+    "Wohin soll ich diese Kisten stellen?",
+    "Das ist köstlich!"
+   ]
+  },
+  {
+   "id": "day9",
+   "dayLabel": "Day 9",
+   "title": "Der Festtag",
+   "errand": "お祭りを楽しむ",
+   "speechRate": 1.0,
+   "intro": "9日目。お祭り当日。昨日手伝った広場が、今日は屋台と人でいっぱいだ。",
+   "scenes": [
+    {
+     "id": "stall",
+     "place": "Mias Stand",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Alex! Du bist gekommen! Ein Apfelkuchen, heiß und frisch?",
+       "ja": "Alex！来てくれた！アップルパイ 1 つ、焼きたて熱々？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Na? Der Kuchen, von dem alle reden.",
+       "ja": "さあどうする？みんなが噂するパイだよ。",
+       "options": [
+        {
+         "en": "Ja, bitte! Ich habe mich darauf gefreut.",
+         "tag": "good",
+         "replyEn": "Ha! Hier — ein extra großes Stück für meinen Helfer.",
+         "replyJa": "はは！はいどうぞ ― 手伝ってくれた人には特大スライス。",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Ein Kuchen, kommt sofort. Extra groß für meinen Helfer!",
+         "replyJa": "パイ 1 つ、すぐね。手伝ってくれた人には特大！",
+         "next": "end"
+        },
+        {
+         "en": "Ich wartete das!",
+         "tag": "mistake",
+         "replyEn": "„Ich habe mich darauf gefreut!“ — und hier ist er. Extra groß, für meinen Helfer.",
+         "replyJa": "「Ich habe mich darauf gefreut!」ね ― はいどうぞ。手伝ってくれた人に特大。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "ringtoss",
+     "place": "Der Ringwurf-Stand",
+     "npc": "Samuel",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Samuel",
+       "en": "Komm näher! Ringwurf — drei Ringe, ein Euro. Gewinn einen Preis!",
+       "ja": "いらっしゃい！輪投げ ― 輪 3 つで 1 ユーロ。景品が当たるよ！",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Samuel",
+       "en": "Noch nie gespielt? Frag mich alles.",
+       "ja": "遊んだことない？何でも聞いて。",
+       "tiles": [
+        "Wie",
+        "spielt",
+        "man",
+        "dieses",
+        "Spiel?",
+        "viel",
+        "ist"
+       ],
+       "target": "Wie spielt man dieses Spiel?",
+       "okEn": "Einfach — stell dich hinter die Linie und wirf die Ringe auf die Flaschen. Triffst du eine, gewinnst du einen Preis.",
+       "okJa": "簡単 ― 線の後ろに立って、輪を瓶に投げるんだ。1 つ入れば景品だよ。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Samuel",
+       "en": "Ein Ring ist drauf! Du gewinnst — den großen Bären oder die kleine Ente?",
+       "ja": "1 つ入った！景品だよ ― 大きいクマ？小さいアヒル？",
+       "options": [
+        {
+         "en": "Die kleine Ente, bitte.",
+         "tag": "good",
+         "replyEn": "Gute Wahl. Hier — ein schönes Fest, Alex.",
+         "replyJa": "いい選択。はい ― 楽しいお祭りを、Alex。",
+         "next": "end"
+        },
+        {
+         "en": "Die Ente.",
+         "tag": "flat",
+         "replyEn": "Die Ente also. Schönes Fest, Alex!",
+         "replyJa": "アヒルだね。楽しいお祭りを、Alex！",
+         "next": "end"
+        },
+        {
+         "en": "Ente klein gib mich.",
+         "tag": "mistake",
+         "replyEn": "„Die kleine Ente, bitte.“ Hier — schönes Fest!",
+         "replyJa": "「Die kleine Ente, bitte.」だね。はいどうぞ ― 楽しいお祭りを！",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "fireworks",
+     "place": "Der Platz (nachts)",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Da bist du. Das Feuerwerk fängt gleich an. Hat dir dein erstes Fest gefallen?",
+       "ja": "いたいた。もうすぐ花火が始まるわ。初めてのお祭り、楽しかった？",
+       "options": [
+        {
+         "en": "Ich habe es geliebt. Danke, dass du mir davon erzählt hast.",
+         "tag": "good",
+         "replyEn": "Nächstes Jahr bist du der, der einem Neuankömmling alles zeigt. Schau — es geht los.",
+         "replyJa": "来年は、あなたが新しく来た人を案内する番ね。見て ― 始まるわ。",
+         "next": "end"
+        },
+        {
+         "en": "Ja, sehr.",
+         "tag": "flat",
+         "replyEn": "Gut. Oh — schau, es geht los!",
+         "replyJa": "よかった。あ ― 見て、始まるわ！",
+         "next": "end"
+        },
+        {
+         "en": "Ich genoss sehr!",
+         "tag": "mistake",
+         "replyEn": "„Es hat mir sehr gefallen.“ Mir auch, Alex. Oh — es geht los!",
+         "replyJa": "「Es hat mir sehr gefallen.」ね。私もよ、Alex。あ ― 始まる！",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「お祭りを楽しむ」― できた！<br>屋台で買い物して、ゲームの遊び方を聞いて、景品までもらった。花火を見ながら思った ― ここはもう、自分の村だ。",
+   "phrases": [
+    "Ich habe mich darauf gefreut.",
+    "Wie spielt man dieses Spiel?",
+    "Ich habe es geliebt."
+   ]
+  },
+  {
+   "id": "day10",
+   "dayLabel": "Day 10",
+   "title": "Die neue Nachbarin",
+   "errand": "新しく来た人を街に案内する",
+   "speechRate": 1.0,
+   "intro": "10日目。隣の家に、新しい住人が引っ越してきた。今度は案内する番だ。",
+   "scenes": [
+    {
+     "id": "rin",
+     "place": "Das Nachbarhaus",
+     "npc": "Rin",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Rin",
+       "en": "Oh — hallo. Ich bin gerade eingezogen. Ich bin Rin. Mein Deutsch ist … nicht sehr gut.",
+       "ja": "あ ― こんにちは。引っ越してきたばかりで。Rin です。ドイツ語は…あまり上手じゃなくて。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Rin",
+       "en": "Ist es … ein gutes Dorf?",
+       "ja": "この村は…いい村？",
+       "options": [
+        {
+         "en": "Willkommen in Mühlbach! Ich bin Alex. Ich bin vor zehn Tagen hergezogen.",
+         "tag": "good",
+         "replyEn": "Zehn Tage? Aber dein Deutsch klingt … gut. Ich fühle mich etwas besser.",
+         "replyJa": "10 日？でも、あなたのドイツ語は…ちゃんとしてる。少し安心した。",
+         "next": "end"
+        },
+        {
+         "en": "Hallo, Rin. Ich bin Alex.",
+         "tag": "flat",
+         "replyEn": "Hallo, Alex. Ich hoffe, ich kann hier gut leben.",
+         "replyJa": "こんにちは、Alex。うまく暮らせるといいな。",
+         "next": "end"
+        },
+        {
+         "en": "Keine Sorge! Alle freundlich hier.",
+         "tag": "mistake",
+         "replyEn": "Ha — danke. Ich glaube, ich verstehe. Alle sind freundlich?",
+         "replyJa": "はは ― ありがとう。わかった気がする。みんな優しいの？",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "bakery10",
+     "place": "Thomas' Bäckerei",
+     "npc": "Thomas",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Thomas",
+       "en": "Alex! Und ein neues Gesicht — sag nicht, noch ein Nachbar?",
+       "ja": "Alex！新しい顔だ ― まさか、またご近所さん？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Thomas",
+       "en": "Na? Stell uns vor, Fremdenführer.",
+       "ja": "さあ？紹介して、案内役さん。",
+       "tiles": [
+        "Das",
+        "ist",
+        "Rin.",
+        "Sie",
+        "ist",
+        "gerade",
+        "eingezogen.",
+        "Ich",
+        "bin"
+       ],
+       "target": "Das ist Rin. Sie ist gerade eingezogen.",
+       "okEn": "Rin! Willkommen! Für neue Nachbarn — Croissants, aufs Haus. Für euch beide.",
+       "okJa": "Rin！ようこそ！新住人には ― クロワッサン、店のおごり。2 人ともね。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Thomas",
+       "en": "Also, Alex — schon der Fremdenführer?",
+       "ja": "それで Alex ― もう案内役か？",
+       "options": [
+        {
+         "en": "Jemand hat dasselbe für mich getan.",
+         "tag": "good",
+         "replyEn": "Ha! Das ist Mühlbach für dich. Es geht herum.",
+         "replyJa": "はは！それが Mühlbach だよ。巡り巡るんだ。",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Schau dich an. Zehn Tage, und du bist der Führer.",
+         "replyJa": "見違えたよ。10 日でもう案内役だ。",
+         "next": "end"
+        },
+        {
+         "en": "Grete lehrte mich früher.",
+         "tag": "mistake",
+         "replyEn": "„Grete hat es mir beigebracht.“ Und jetzt du. Es geht herum, Alex.",
+         "replyJa": "「Grete hat es mir beigebracht.」だよ。そして今度は君。巡り巡るね、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "elena10",
+     "place": "Bei Grete (abends)",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Ich habe gesehen, wie du Rin herumgeführt hast. Wie fühlt es sich an?",
+       "ja": "Rin を案内しているのを見たわ。どんな気分？",
+       "options": [
+        {
+         "en": "Seltsam — und gut. Als wäre ich seit Jahren hier.",
+         "tag": "good",
+         "replyEn": "Das ist, weil das jetzt dein Zuhause ist, Alex. Willkommen zu Hause.",
+         "replyJa": "だって、もうここがあなたの家だもの、Alex。おかえりなさい。",
+         "next": "end"
+        },
+        {
+         "en": "Gut.",
+         "tag": "flat",
+         "replyEn": "Gut. Das ist Zuhause, Alex. Willkommen zu Hause.",
+         "replyJa": "よかった。それが家ってものよ、Alex。おかえりなさい。",
+         "next": "end"
+        },
+        {
+         "en": "Ich fühle wie alter Nachbar.",
+         "tag": "mistake",
+         "replyEn": "„Wie ein alter Nachbar.“ Und das bist du, Alex. Willkommen zu Hause.",
+         "replyJa": "「Wie ein alter Nachbar.」ね。そのとおりよ、Alex。おかえりなさい。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「新しく来た人を街に案内する」― できた！<br>10 日前は案内される側だったのに、今日は案内する側。間違えても、笑って、伝わる ― それがこの村の言葉だ。",
+   "phrases": [
+    "Willkommen in Mühlbach!",
+    "Das ist Rin. Sie ist gerade eingezogen.",
+    "Jemand hat dasselbe für mich getan."
+   ]
+  },
+  {
+   "id": "day11",
+   "dayLabel": "Day 11",
+   "title": "Ein Teilzeitjob",
+   "errand": "カフェのアルバイトに応募する",
+   "speechRate": 1.0,
+   "intro": "11日目。そろそろ仕事がしたい。Mia のカフェの窓に『スタッフ募集』の紙が貼ってある。",
+   "scenes": [
+    {
+     "id": "elena11",
+     "place": "Bei Grete",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Du bist heute Morgen so still, Alex. Denkst du über etwas nach?",
+       "ja": "今朝は静かね、Alex。何か考えごと？",
+       "options": [
+        {
+         "en": "Ich überlege, mir einen Job zu suchen. Mias Café stellt ein.",
+         "tag": "good",
+         "replyEn": "Dann geh und frag. Das Schlimmste, was sie sagen kann, ist Nein — und Mia sagt nie Nein.",
+         "replyJa": "じゃあ、聞きに行って。最悪でも断られるだけ ― それに Mia は断らないわ。",
+         "next": "end"
+        },
+        {
+         "en": "Nichts.",
+         "tag": "flat",
+         "replyEn": "Hmm. Na ja — Mias Café stellt ein, falls es dich je interessiert.",
+         "replyJa": "ふーん。まあ ― Mia のカフェが人を探してるわ、興味があればね。",
+         "next": "end"
+        },
+        {
+         "en": "Ich will Job. Mias Café braucht Leute.",
+         "tag": "mistake",
+         "replyEn": "„Ich suche einen Job.“ Geh und frag Mia — sie hört dir zu.",
+         "replyJa": "「Ich suche einen Job.」ね。Mia に聞きに行って ― 話は聞いてくれるわ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "cafe11",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Morgen, Alex! Das Übliche?",
+       "ja": "おはよう、Alex！いつもの？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Mia",
+       "en": "Du siehst ernst aus. Was ist los?",
+       "ja": "真面目な顔だね。どうしたの？",
+       "tiles": [
+        "Eigentlich",
+        "suche",
+        "ich",
+        "einen",
+        "Job.",
+        "will",
+        "Kaffee."
+       ],
+       "target": "Eigentlich suche ich einen Job.",
+       "okEn": "Ein Job! Na — wir stellen ein. Am Wochenende morgens, Hilfe im Café. Interessiert?",
+       "okJa": "仕事！ちょうど ― 募集してるの。週末の午前、カフェの手伝い。興味ある？",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Hast du schon einmal in einem Café gearbeitet?",
+       "ja": "カフェで働いたことは？",
+       "options": [
+        {
+         "en": "Nein, aber ich lerne schnell und wohne in der Nähe.",
+         "tag": "good",
+         "replyEn": "Schnell lernen, in der Nähe wohnen und nett sein — das ist meine ganze Liste. Wann kannst du anfangen?",
+         "replyJa": "覚えが早くて、近所で、優しい ― 私の条件はそれだけ。いつから来られる？",
+         "next": "s3"
+        },
+        {
+         "en": "Nein.",
+         "tag": "flat",
+         "replyEn": "Ehrlich! Gefällt mir. Die Einarbeitung mache ich — wann kannst du anfangen?",
+         "replyJa": "正直だね！気に入った。研修は私がつく ― いつから来られる？",
+         "next": "s3"
+        },
+        {
+         "en": "Nein Arbeit Café vorher. Aber ich kann hart lernen.",
+         "tag": "mistake",
+         "replyEn": "„Ich habe noch nie in einem Café gearbeitet, aber ich werde hart arbeiten.“ Das reicht mir. Wann kannst du anfangen?",
+         "replyJa": "「Ich habe noch nie in einem Café gearbeitet, aber ich werde hart arbeiten.」ね。それで十分。いつから来られる？",
+         "next": "s3"
+        }
+       ]
+      },
+      "s3": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Wie wäre es mit einem Probetag — diesen Samstagmorgen?",
+       "ja": "じゃあ試しに ― 今週の土曜の朝は？",
+       "options": [
+        {
+         "en": "Sehr gern. Um wie viel Uhr soll ich kommen?",
+         "tag": "good",
+         "replyEn": "Um acht Uhr. Zieh etwas Bequemes an. Willkommen im Team, Alex.",
+         "replyJa": "8 時ね。動きやすい服で。ようこそ、チームへ、Alex。",
+         "next": "end"
+        },
+        {
+         "en": "Okay.",
+         "tag": "flat",
+         "replyEn": "Samstag, acht Uhr. Willkommen im Team, Alex.",
+         "replyJa": "土曜、8 時。ようこそ、チームへ、Alex。",
+         "next": "end"
+        },
+        {
+         "en": "Samstag gut. Ich komme welche Uhr?",
+         "tag": "mistake",
+         "replyEn": "„Um wie viel Uhr soll ich kommen?“ — um acht Uhr. Willkommen im Team.",
+         "replyJa": "「Um wie viel Uhr soll ich kommen?」と聞くんだ ― 8 時ね。ようこそ、チームへ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "rin11",
+     "place": "Der Heimweg",
+     "npc": "Rin",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Rin",
+       "en": "Alex! Du siehst glücklich aus. Gute Nachrichten?",
+       "ja": "Alex！嬉しそう。いい知らせ？",
+       "options": [
+        {
+         "en": "Ich habe einen Teilzeitjob in Mias Café!",
+         "tag": "good",
+         "replyEn": "Ein Job! Schon? …Vielleicht finde ich auch eines Tages einen.",
+         "replyJa": "仕事！もう？…私もいつか、見つけられるかな。",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Erzähl! …Ein Job? Im Café? Wow.",
+         "replyJa": "教えて！…仕事？カフェで？すごい。",
+         "next": "end"
+        },
+        {
+         "en": "Ich bekomme Job in Café Mia!",
+         "tag": "mistake",
+         "replyEn": "„Ich habe einen Job in Mias Café!“ …Vielleicht eines Tages ich auch.",
+         "replyJa": "「Ich habe einen Job in Mias Café!」ね。…いつか、私も。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「カフェのアルバイトに応募する」― できた！<br>仕事を探していること、未経験なこと、始められる日を伝えられた。土曜から、Mia のカフェで働く。",
+   "phrases": [
+    "Ich suche einen Job.",
+    "Ich lerne schnell und wohne in der Nähe.",
+    "Um wie viel Uhr soll ich kommen?"
+   ]
+  },
+  {
+   "id": "day12",
+   "dayLabel": "Day 12",
+   "title": "Der erste Arbeitstag",
+   "errand": "カフェで初めて働く",
+   "speechRate": 1.0,
+   "intro": "12日目。土曜の朝。今日はカフェの初勤務 ― エプロンを着けて、カウンターの内側に立つ。",
+   "scenes": [
+    {
+     "id": "cafe12a",
+     "place": "Mias Café (vor der Öffnung)",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Da ist mein neuer Mitarbeiter! Die Schürze steht dir. Regel eins: lächeln. Regel zwei: frag mich alles.",
+       "ja": "うちの新人さん！エプロン似合ってる。ルール 1： 笑顔。ルール 2： 何でも私に聞くこと。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Zuerst eine Übung — ich komme als Gast herein. Was sagst du?",
+       "ja": "まず練習 ― 私が客として入ってくるよ。何て言う？",
+       "options": [
+        {
+         "en": "Guten Morgen! Was darf ich Ihnen bringen?",
+         "tag": "good",
+         "replyEn": "Perfekt. Dieser eine Satz ist neunzig Prozent des Jobs.",
+         "replyJa": "完璧。その一言が仕事の 9 割だよ。",
+         "next": "end"
+        },
+        {
+         "en": "Hallo.",
+         "tag": "flat",
+         "replyEn": "Füg ein Lächeln und „Was darf ich Ihnen bringen?“ hinzu, und du bist bereit.",
+         "replyJa": "笑顔と「Was darf ich Ihnen bringen?」を足せば完璧。",
+         "next": "end"
+        },
+        {
+         "en": "Du willst was Getränk?",
+         "tag": "mistake",
+         "replyEn": "„Was darf ich Ihnen bringen?“ — freundlicher. Versuch es bei den echten Gästen.",
+         "replyJa": "「Was darf ich Ihnen bringen?」― こっちが優しい。本番で使って。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "cafe12b",
+     "place": "Mias Café",
+     "npc": "Samuel",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Samuel",
+       "en": "Na, na — jetzt Personal! Einen Kaffee, bitte. Schwarz, ohne Zucker.",
+       "ja": "おや ― 店員さんだ！コーヒーを 1 つ。ブラック、砂糖なしで。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Samuel",
+       "en": "Genau. Jetzt sag es mir zurück, wie das Personal.",
+       "ja": "そうそう。今度は店員らしく、復唱して。",
+       "tiles": [
+        "Ein",
+        "schwarzer",
+        "Kaffee,",
+        "kommt",
+        "sofort.",
+        "zwei",
+        "Zucker."
+       ],
+       "target": "Ein schwarzer Kaffee, kommt sofort.",
+       "okEn": "Genau das. Schau dich an — ein Naturtalent.",
+       "okJa": "それそれ。見てくれ ― 様になってる。",
+       "next": "end"
+      }
+     }
+    },
+    {
+     "id": "cafe12c",
+     "place": "Mias Café",
+     "npc": "Thomas",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Thomas",
+       "en": "Alex! Große Bestellung — drei Croissants, zwei Brote, ein Kuchen und Kaffee zum Mitnehmen, so schnell du kannst!",
+       "ja": "Alex！大きな注文 ― クロワッサン 3 つ、パン 2 斤、ケーキ 1 つ、それと持ち帰りコーヒー、急ぎで！",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Thomas",
+       "en": "Na? Hast du alles verstanden?",
+       "ja": "さあ？全部わかった？",
+       "options": [
+        {
+         "en": "Entschuldigung — kannst du das noch einmal sagen, langsam?",
+         "tag": "good",
+         "replyEn": "Ha! Natürlich. Drei Croissants … zwei Brote … lass dir Zeit.",
+         "replyJa": "はは！もちろん。クロワッサン 3 つ…パン 2 斤…ゆっくりでいいよ。",
+         "next": "end"
+        },
+        {
+         "en": "Noch einmal.",
+         "tag": "flat",
+         "replyEn": "Klar — langsamer, dann. Drei Croissants … zwei Brote …",
+         "replyJa": "いいよ ― ゆっくりね。クロワッサン 3 つ…パン 2 斤…",
+         "next": "end"
+        },
+        {
+         "en": "Äh … wieder bitte, langsam.",
+         "tag": "mistake",
+         "replyEn": "„Kannst du das noch einmal langsam sagen?“ — natürlich. Drei Croissants … zwei Brote …",
+         "replyJa": "「Kannst du das noch einmal langsam sagen?」だね ― もちろん。クロワッサン 3 つ…パン 2 斤…",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「カフェで初めて働く」― できた！<br>注文を受けて、聞き取れなければ聞き返せた。カウンターの内側から見る村は、少し違って見える。",
+   "phrases": [
+    "Was darf ich Ihnen bringen?",
+    "Ein schwarzer Kaffee, kommt sofort.",
+    "Kannst du das noch einmal sagen, langsam?"
+   ]
+  },
+  {
+   "id": "day13",
+   "dayLabel": "Day 13",
+   "title": "Reservierung per Telefon",
+   "errand": "電話でレストランを予約する",
+   "speechRate": 1.0,
+   "intro": "13日目。Grete へのお礼に、夕食に誘いたい。Flussau のレストランを、電話で予約してみよう ― 顔が見えない分、少し緊張する。",
+   "scenes": [
+    {
+     "id": "cafe13",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Du siehst zufrieden mit dir aus. Was ist der Plan?",
+       "ja": "ご機嫌だね。何を企んでるの？",
+       "options": [
+        {
+         "en": "Ich möchte Grete zum Essen einladen — um danke zu sagen.",
+         "tag": "good",
+         "replyEn": "Oh, das ist lieb. Reservier Bella in Flussau — und reservier per Telefon, wie ein Einheimischer.",
+         "replyJa": "あら素敵。Flussau の Bella を予約して ― 電話でね、地元の人みたいに。",
+         "next": "end"
+        },
+        {
+         "en": "Eine Überraschung.",
+         "tag": "flat",
+         "replyEn": "Ooh. Für Grete, oder? Reservier Bella in Flussau — per Telefon, wie ein Einheimischer.",
+         "replyJa": "おお。Grete でしょ？Flussau の Bella を予約して ― 電話で、地元の人みたいに。",
+         "next": "end"
+        },
+        {
+         "en": "Ich einlade Grete Essen für danke.",
+         "tag": "mistake",
+         "replyEn": "„Ich möchte Grete zum Essen einladen, um danke zu sagen.“ Reservier Bella in Flussau — per Telefon.",
+         "replyJa": "「Ich möchte Grete zum Essen einladen, um danke zu sagen.」ね。Flussau の Bella を予約して ― 電話で。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "phone",
+     "place": "Am Telefon",
+     "npc": "Marco",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Marco",
+       "en": "Restaurant Bella, guten Abend. Wie kann ich Ihnen helfen?",
+       "ja": "レストラン Bella です、こんばんは。ご用件をどうぞ。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Marco",
+       "en": "Natürlich. Bitte sehr.",
+       "ja": "かしこまりました。どうぞ。",
+       "tiles": [
+        "Ich",
+        "möchte",
+        "einen",
+        "Tisch",
+        "für",
+        "zwei",
+        "reservieren.",
+        "drei.",
+        "essen"
+       ],
+       "target": "Ich möchte einen Tisch für zwei reservieren.",
+       "okEn": "Sehr gern. Für welchen Tag und um wie viel Uhr?",
+       "okJa": "かしこまりました。何日の、何時でしょうか？",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Marco",
+       "en": "Samstag um sieben ist frei. Darf ich Ihren Namen haben?",
+       "ja": "土曜の 7 時が空いています。お名前をいただけますか？",
+       "options": [
+        {
+         "en": "Alex. A, el, e, iks.",
+         "tag": "good",
+         "replyEn": "Alex — A, el, e, iks. Perfekt, danke.",
+         "replyJa": "Alex ― A, el, e, iks ですね。完璧です、ありがとうございます。",
+         "next": "s3"
+        },
+        {
+         "en": "Alex.",
+         "tag": "flat",
+         "replyEn": "Alex. Könnten Sie es buchstabieren? …A, el, e, iks. Danke.",
+         "replyJa": "Alex さん。綴りを教えていただけますか？…A, el, e, iks。ありがとうございます。",
+         "next": "s3"
+        },
+        {
+         "en": "Mein Name Alex ist.",
+         "tag": "mistake",
+         "replyEn": "„Ich heiße Alex.“ Und die Buchstabierung? …A, el, e, iks. Notiert.",
+         "replyJa": "「Ich heiße Alex.」ですね。綴りは？…A, el, e, iks。承りました。",
+         "next": "s3"
+        }
+       ]
+      },
+      "s3": {
+       "t": "choice",
+       "who": "Marco",
+       "en": "Also — ein Tisch für zwei, Samstag, sieben Uhr. Stimmt das so?",
+       "ja": "では ― 2 名、土曜、7 時。以上でよろしいですか？",
+       "options": [
+        {
+         "en": "Das stimmt. Vielen Dank.",
+         "tag": "good",
+         "replyEn": "Wir freuen uns auf Sie, Alex. Auf Wiederhören.",
+         "replyJa": "お待ちしております、Alex。失礼いたします。",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Sehr gut. Wir freuen uns auf Sie.",
+         "replyJa": "承知しました。お待ちしております。",
+         "next": "end"
+        },
+        {
+         "en": "Ja, ist richtig.",
+         "tag": "mistake",
+         "replyEn": "„Das stimmt.“ Wir freuen uns auf Sie. Auf Wiederhören.",
+         "replyJa": "「Das stimmt.」ですね。お待ちしております。失礼いたします。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "elena13",
+     "place": "Bei Grete",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Alex, Liebes. Du grinst. Was ist los?",
+       "ja": "Alex。にこにこして。どうしたの？",
+       "options": [
+        {
+         "en": "Grete, hast du am Samstagabend Zeit? Abendessen — geht auf mich.",
+         "tag": "good",
+         "replyEn": "Geht auf mich? Oh, Alex. …Ich komme sehr gern.",
+         "replyJa": "私の奢り？あら、Alex。…喜んで行くわ。",
+         "next": "end"
+        },
+        {
+         "en": "Ich habe eine Überraschung.",
+         "tag": "flat",
+         "replyEn": "Eine Überraschung! Na — ich ziehe meine guten Schuhe an, für alle Fälle.",
+         "replyJa": "サプライズ！じゃあ ― いい靴を履いていくわ、念のため。",
+         "next": "end"
+        },
+        {
+         "en": "Samstagabend, du frei? Ich zahle Essen.",
+         "tag": "mistake",
+         "replyEn": "„Hast du am Samstagabend Zeit? Das Abendessen geht auf mich.“ …Ich komme sehr gern, Alex.",
+         "replyJa": "「Hast du am Samstagabend Zeit? Das Abendessen geht auf mich.」ね。…喜んで行くわ、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「電話でレストランを予約する」― できた！<br>顔が見えない電話でも、人数・日時・名前の綴りまで伝えられた。土曜の夜は、Grete へのありがとうの夕食。",
+   "phrases": [
+    "Ich möchte einen Tisch für zwei reservieren.",
+    "Alex. A, el, e, iks.",
+    "Das Abendessen geht auf mich."
+   ]
+  },
+  {
+   "id": "day14",
+   "dayLabel": "Day 14",
+   "title": "Abendessen mit Grete",
+   "errand": "Elena と夕食を楽しむ",
+   "speechRate": 1.0,
+   "intro": "14日目。土曜の夕方。約束の日 ― Grete と Flussau へ、夕食に出かける。",
+   "scenes": [
+    {
+     "id": "station14",
+     "place": "Der Bahnhof",
+     "npc": "Karl",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Karl",
+       "en": "Abend! Zwei nach Flussau? Ihr seht heute Abend beide schick aus.",
+       "ja": "こんばんは！Flussau まで 2 人？今夜は 2 人ともお洒落だね。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Karl",
+       "en": "Was ist der Anlass?",
+       "ja": "何かお祝い？",
+       "options": [
+        {
+         "en": "Wir haben eine Reservierung zum Abendessen um sieben.",
+         "tag": "good",
+         "replyEn": "Dann bringt euch der Zug um sechs Uhr zehn mit Zeit übrig dorthin. Gleis zwei.",
+         "replyJa": "じゃあ 6 時 10 分で余裕を持って着けるよ。2 番ホーム。",
+         "next": "end"
+        },
+        {
+         "en": "Ja, zwei.",
+         "tag": "flat",
+         "replyEn": "Der Zug um sechs Uhr zehn, Gleis zwei. Einen schönen Abend euch beiden.",
+         "replyJa": "6 時 10 分、2 番ホーム。素敵な夜を、2 人とも。",
+         "next": "end"
+        },
+        {
+         "en": "Wir Abendessen um sieben Uhr.",
+         "tag": "mistake",
+         "replyEn": "„Wir haben um sieben eine Reservierung zum Abendessen.“ Der Zug um sechs Uhr zehn, Gleis zwei — viel Zeit.",
+         "replyJa": "「Wir haben um sieben eine Reservierung zum Abendessen.」ね。6 時 10 分の電車、2 番ホーム ― 時間はたっぷり。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "bella",
+     "place": "Restaurant Bella",
+     "npc": "Marco",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Marco",
+       "en": "Guten Abend — willkommen bei Bella. Haben Sie eine Reservierung?",
+       "ja": "こんばんは ― Bella へようこそ。ご予約はありますか？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Marco",
+       "en": "Natürlich. Auf welchen Namen?",
+       "ja": "もちろんです。何名様のお名前ですか？",
+       "tiles": [
+        "Ja",
+        "—",
+        "ein",
+        "Tisch",
+        "für",
+        "zwei,",
+        "auf",
+        "den",
+        "Namen",
+        "Alex.",
+        "Name",
+        "ist"
+       ],
+       "target": "Ja — ein Tisch für zwei, auf den Namen Alex.",
+       "okEn": "Ah, Alex — wir haben telefoniert! Hier entlang, bitte.",
+       "okJa": "ああ、Alex さん ― 電話の方ですね！こちらへどうぞ。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Marco",
+       "en": "Sind Sie bereit zu bestellen? Der gegrillte Fisch ist unsere heutige Empfehlung.",
+       "ja": "ご注文はお決まりですか？本日のおすすめは魚のグリルです。",
+       "options": [
+        {
+         "en": "Zweimal die Empfehlung, bitte — und etwas Sprudelwasser.",
+         "tag": "good",
+         "replyEn": "Zweimal die Empfehlung und Sprudelwasser. Ausgezeichnete Wahl.",
+         "replyJa": "おすすめ 2 つと炭酸水。素晴らしい選択です。",
+         "next": "s3"
+        },
+        {
+         "en": "Den Fisch.",
+         "tag": "flat",
+         "replyEn": "Zweimal gegrillter Fisch. Und zu trinken? …Sprudelwasser, sehr gut.",
+         "replyJa": "魚のグリル 2 つ。お飲み物は？…炭酸水、かしこまりました。",
+         "next": "s3"
+        },
+        {
+         "en": "Empfehlung Fisch zu mich. Wasser Gas bitte.",
+         "tag": "mistake",
+         "replyEn": "„Die Empfehlung für mich und Sprudelwasser, bitte.“ Zweimal die Empfehlung — kommt sofort.",
+         "replyJa": "「Die Empfehlung für mich und Sprudelwasser, bitte.」ですね。おすすめ 2 つ ― 承りました。",
+         "next": "s3"
+        }
+       ]
+      },
+      "s3": {
+       "t": "choice",
+       "who": "Marco",
+       "en": "War alles in Ordnung? Soll ich die Rechnung bringen?",
+       "ja": "お味はいかがでしたか？お会計をお持ちしましょうか？",
+       "options": [
+        {
+         "en": "Alles war wunderbar. Ja, die Rechnung, bitte.",
+         "tag": "good",
+         "replyEn": "Das freut mich. Hier ist sie — lassen Sie sich Zeit.",
+         "replyJa": "よかったです。こちらです ― ごゆっくりどうぞ。",
+         "next": "end"
+        },
+        {
+         "en": "Ja, bitte.",
+         "tag": "flat",
+         "replyEn": "Hier ist sie. Lassen Sie sich Zeit.",
+         "replyJa": "こちらです。ごゆっくりどうぞ。",
+         "next": "end"
+        },
+        {
+         "en": "Alles lecker. Rechnung bitte bringen.",
+         "tag": "mistake",
+         "replyEn": "„Alles war köstlich. Die Rechnung, bitte.“ Hier ist sie.",
+         "replyJa": "「Alles war köstlich. Die Rechnung, bitte.」ですね。こちらです。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "elena14",
+     "place": "Der Heimweg",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Was für ein schöner Abend. Aber Alex — warum das alles?",
+       "ja": "素敵な夜だったわ。でも Alex ― どうしてこんなことを？",
+       "options": [
+        {
+         "en": "Du hast mich willkommen geheißen, als ich nichts wusste. Ich habe nie richtig danke gesagt.",
+         "tag": "good",
+         "replyEn": "…Dann lass mich es jetzt sagen: Gern geschehen, Alex. Wirklich gern geschehen.",
+         "replyJa": "…じゃあ、私からも今言わせて： どういたしまして、Alex。本当に、どういたしまして。",
+         "next": "end"
+        },
+        {
+         "en": "Um danke zu sagen.",
+         "tag": "flat",
+         "replyEn": "Dann hör das: Gern geschehen. Jetzt — bring mich nach Hause, Nachbar.",
+         "replyJa": "じゃあ聞いて： どういたしまして。さあ ― 家まで送って、ご近所さん。",
+         "next": "end"
+        },
+        {
+         "en": "Du halfst mir ersten Tag. Ich will sagen danke.",
+         "tag": "mistake",
+         "replyEn": "„Du hast mir an meinem ersten Tag geholfen. Ich wollte danke sagen.“ …Das hast du gerade, Alex.",
+         "replyJa": "「Du hast mir an meinem ersten Tag geholfen. Ich wollte danke sagen.」ね。…今、ちゃんと言えたわ、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「Elena と夕食を楽しむ」― できた！<br>予約の名前を言って、注文して、お会計まで。最後に、ずっと言えなかった「ありがとう」が言えた。",
+   "phrases": [
+    "Ein Tisch für zwei, auf den Namen Alex.",
+    "Alles war wunderbar.",
+    "Ich habe nie richtig danke gesagt."
+   ]
+  },
+  {
+   "id": "day15",
+   "dayLabel": "Day 15",
+   "title": "Rins Einweihung",
+   "errand": "Rin の引っ越し祝いに行く",
+   "speechRate": 1.0,
+   "intro": "15日目。Rin の引っ越し祝いに招かれた。手土産は Mia のアップルパイ ― カフェで買って行こう。",
+   "scenes": [
+    {
+     "id": "cafe15",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Ein Kuchen zum Mitnehmen? Das ist neu. Für wen ist er?",
+       "ja": "持ち帰りのパイ？珍しい。誰に？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Na, für wen?",
+       "ja": "さあ、誰に？",
+       "options": [
+        {
+         "en": "Er ist für Rin — ihre Einweihungsfeier ist heute.",
+         "tag": "good",
+         "replyEn": "Rins Einweihung! Dann nimm diese Kerze auch mit — ein Zuhause braucht eine. Geht auf mich.",
+         "replyJa": "Rin の引っ越し祝い！じゃあ、このキャンドルも持って行って ― 家には 1 つ要るから。私のおごり。",
+         "next": "end"
+        },
+        {
+         "en": "Für Rin.",
+         "tag": "flat",
+         "replyEn": "Einweihung? Dann auch eine Kerze — Zuhause brauchen eine. Geht auf mich.",
+         "replyJa": "引っ越し祝い？じゃあキャンドルも ― 家には要るもの。私のおごり。",
+         "next": "end"
+        },
+        {
+         "en": "Für Rin Haus Party heute.",
+         "tag": "mistake",
+         "replyEn": "„Rins Einweihungsfeier ist heute.“ Nimm auch eine Kerze mit — geht auf mich.",
+         "replyJa": "「Rins Einweihungsfeier ist heute.」ね。キャンドルも持って行って ― 私のおごり。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "rin15",
+     "place": "Rins Zuhause",
+     "npc": "Rin",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Rin",
+       "en": "Alex! Komm herein, komm herein! …Willkommen in meinem Zuhause.",
+       "ja": "Alex！入って、入って！…私の家へようこそ。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Rin",
+       "en": "Oh — du hast etwas mitgebracht?",
+       "ja": "あ ― 何か持ってきてくれたの？",
+       "tiles": [
+        "Das",
+        "ist",
+        "für",
+        "dich.",
+        "Alles",
+        "Gute",
+        "zur",
+        "Einweihung.",
+        "danke",
+        "willkommen"
+       ],
+       "target": "Das ist für dich. Alles Gute zur Einweihung.",
+       "okEn": "Ein Kuchen! Und eine Kerze! Danke — bitte, setz dich. Fühl dich wie zu Hause.",
+       "okJa": "パイ！それにキャンドル！ありがとう ― さあ、座って。くつろいで。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Rin",
+       "en": "Es ist klein, mein Zuhause. Und ich habe nur Tee. Ist es okay?",
+       "ja": "小さい家でしょ。お茶しかないけど。いいかな？",
+       "options": [
+        {
+         "en": "Es ist wunderschön, Rin. Es fühlt sich an wie du.",
+         "tag": "good",
+         "replyEn": "…Danke. Vor fünf Tagen konnte ich an meiner eigenen Tür nicht einmal „willkommen“ sagen.",
+         "replyJa": "…ありがとう。5 日前の私、自分の玄関で「ようこそ」も言えなかった。",
+         "next": "end"
+        },
+        {
+         "en": "Es ist gut.",
+         "tag": "flat",
+         "replyEn": "Wirklich? …Danke. Setz dich — der Tee kommt.",
+         "replyJa": "本当？…ありがとう。座って ― お茶を持ってくるね。",
+         "next": "end"
+        },
+        {
+         "en": "Sehr schönes Zuhause ist.",
+         "tag": "mistake",
+         "replyEn": "„Dein Zuhause ist wunderschön.“ …Danke, Alex. Vor fünf Tagen konnte ich nicht einmal „willkommen“ sagen.",
+         "replyJa": "「Dein Zuhause ist wunderschön.」ね。…ありがとう、Alex。5 日前の私、「ようこそ」も言えなかった。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "elena15",
+     "place": "Bei Grete (abends)",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Ich habe dich mit einem Kuchen zu Rin gehen sehen. Wie war es?",
+       "ja": "パイを持って Rin のところへ行くのを見たわ。どうだった？",
+       "options": [
+        {
+         "en": "Sie hat an ihrer eigenen Tür „willkommen“ gesagt. Sie hat gestrahlt.",
+         "tag": "good",
+         "replyEn": "Genau wie jemand, den ich kenne, vor zwei Wochen. Dieses Dorf wächst, ein Willkommen nach dem anderen.",
+         "replyJa": "2 週間前の誰かさんみたいね。この村は「ようこそ」1 つずつで育っていくの。",
+         "next": "end"
+        },
+        {
+         "en": "Gut.",
+         "tag": "flat",
+         "replyEn": "Gut. So wächst dieses Dorf — ein Willkommen nach dem anderen.",
+         "replyJa": "よかった。この村はそうやって育つの ― 「ようこそ」1 つずつ。",
+         "next": "end"
+        },
+        {
+         "en": "Rin glücklich sehr viel.",
+         "tag": "mistake",
+         "replyEn": "„Rin war sehr glücklich.“ Natürlich war sie das. Dieses Dorf wächst, ein Willkommen nach dem anderen.",
+         "replyJa": "「Rin war sehr glücklich.」ね。そりゃそうよ。この村は「ようこそ」1 つずつで育っていくの。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「Rin の引っ越し祝いに行く」― できた！<br>手土産を渡して、家を褒めて、お茶をいただいた。Rin の玄関の「ようこそ」が、少し誇らしかった。",
+   "phrases": [
+    "Er ist für Rin — ihre Einweihungsfeier ist heute.",
+    "Das ist für dich. Alles Gute zur Einweihung.",
+    "Dein Zuhause ist wunderschön."
+   ]
+  },
+  {
+   "id": "day16",
+   "dayLabel": "Day 16",
+   "title": "Bücher zurückbringen",
+   "errand": "本を返して、新しい本を借りる",
+   "speechRate": 1.0,
+   "intro": "16日目。図書館の本の返却日。読み終えた本を返して、Clara と少し話したい。",
+   "scenes": [
+    {
+     "id": "bakery16",
+     "place": "Thomas' Bäckerei",
+     "npc": "Thomas",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Thomas",
+       "en": "Alex! Hast du es gelesen — das Kochbuch mit meinem Kuchen?",
+       "ja": "Alex！読んだか ― 俺のケーキの料理本。",
+       "options": [
+        {
+         "en": "Ja! Ich möchte den Kuchen dieses Wochenende versuchen.",
+         "tag": "good",
+         "replyEn": "Ha! Bring mir ein Stück und ich bewerte ihn. Bäcker-Ehre.",
+         "replyJa": "はは！一切れ持ってきて、判定してやる。パン屋の名誉にかけて。",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Und? …Hartes Publikum. Back ihn irgendwann, ja?",
+         "replyJa": "それで？…手厳しいな。いつか焼いてみてよ。",
+         "next": "end"
+        },
+        {
+         "en": "Ich las Kuchen Buch. Sehr gut Geschmack aussieht.",
+         "tag": "mistake",
+         "replyEn": "„Er sieht köstlich aus.“ Back ihn, dann — bring mir ein Stück.",
+         "replyJa": "「Er sieht köstlich aus.」だね。じゃあ焼いてみて ― 一切れ持ってきて。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "library16",
+     "place": "Die Bibliothek",
+     "npc": "Clara",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Clara",
+       "en": "Guten Morgen, Alex. Bringen Sie alle fünf zurück?",
+       "ja": "おはようございます、Alex。5 冊とも返却ですか？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Clara",
+       "en": "Mal sehen … vier sind pünktlich. Und dieses?",
+       "ja": "見てみましょう…4 冊は期限内。この 1 冊は？",
+       "tiles": [
+        "Es",
+        "tut",
+        "mir",
+        "leid",
+        "—",
+        "dieses",
+        "Buch",
+        "ist",
+        "einen",
+        "Tag",
+        "zu",
+        "spät.",
+        "zurück",
+        "Buch"
+       ],
+       "target": "Es tut mir leid — dieses Buch ist einen Tag zu spät.",
+       "okEn": "Ein Tag — das ist nichts. Danke, dass Sie es so sorgfältig zurückgebracht haben.",
+       "okJa": "1 日 ― 大したことありません。大切に返してくれてありがとう。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Clara",
+       "en": "Hat Ihnen das Kochbuch gefallen? Thomas fragt jeden, wissen Sie.",
+       "ja": "料理本は楽しめましたか？Thomas はみんなに聞くんですよ。",
+       "options": [
+        {
+         "en": "Ich habe es geliebt. Haben Sie ein Buch über Mühlbach?",
+         "tag": "good",
+         "replyEn": "Die Geschichte des Dorfes? Es gibt ein schönes — „Mühlbach, damals und heute.“ Soll ich es holen?",
+         "replyJa": "村の歴史ですか？素敵な本があります ― 『Mühlbach、昔と今』。持ってきましょうか？",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Gut. …Wenn Sie je die Geschichte des Dorfes wollen, fragen Sie mich einfach.",
+         "replyJa": "よかった。…村の歴史の本が欲しくなったら、私に聞いてくださいね。",
+         "next": "end"
+        },
+        {
+         "en": "Kochbuch sehr Spaß. Mühlbach Buch haben?",
+         "tag": "mistake",
+         "replyEn": "„Haben Sie ein Buch über Mühlbach?“ Ja — „Mühlbach, damals und heute.“ Einen Moment.",
+         "replyJa": "「Haben Sie ein Buch über Mühlbach?」ですね。あります ― 『Mühlbach、昔と今』。少々お待ちを。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "rin16",
+     "place": "Der Heimweg",
+     "npc": "Rin",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Rin",
+       "en": "Alex! Ich gehe zur Bibliothek. Clara, oder?",
+       "ja": "Alex！図書館に行くところ。Clara さん、だよね？",
+       "options": [
+        {
+         "en": "Genau. Sag ihr, Alex hat dich geschickt — sie findet etwas Gutes für dich.",
+         "tag": "good",
+         "replyEn": "Mache ich! …Mein erster Ausweis. Wünsch mir Glück.",
+         "replyJa": "そうする！…初めてのカード。応援して。",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Okay. …Wünsch mir Glück, Alex.",
+         "replyJa": "うん。…応援して、Alex。",
+         "next": "end"
+        },
+        {
+         "en": "Ja, Clara nett. Du sagst Alex schickt dich.",
+         "tag": "mistake",
+         "replyEn": "„Sag ihr, Alex hat dich geschickt.“ Mache ich — wünsch mir Glück!",
+         "replyJa": "「Sag ihr, Alex hat dich geschickt.」ね。そうする ― 応援して！",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「本を返して、新しい本を借りる」― できた！<br>1 日遅れの返却も謝って伝えられ、おすすめも聞けた。帰り道、図書館へ向かう Rin とすれ違った。",
+   "phrases": [
+    "Es tut mir leid — dieses Buch ist einen Tag zu spät.",
+    "Haben Sie ein Buch über Mühlbach?",
+    "Sag ihr, Alex hat dich geschickt."
+   ]
+  },
+  {
+   "id": "day17",
+   "dayLabel": "Day 17",
+   "title": "Backtag",
+   "errand": "本を見てケーキを焼く",
+   "speechRate": 1.0,
+   "intro": "17日目。週末。借りた料理本のケーキを、今日こそ焼いてみる。足りない材料を買いに、Nora の店へ。",
+   "scenes": [
+    {
+     "id": "store17",
+     "place": "Der Supermarkt",
+     "npc": "Nora",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Nora",
+       "en": "Morgen, Alex! Großer Einkauf heute?",
+       "ja": "おはよう、Alex！今日は大きな買い物？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Nora",
+       "en": "Erzähl — was ist der Plan?",
+       "ja": "教えて ― 計画は？",
+       "tiles": [
+        "Ich",
+        "backe",
+        "einen",
+        "Kuchen",
+        "aus",
+        "einem",
+        "Kochbuch.",
+        "kaufe",
+        "Brot"
+       ],
+       "target": "Ich backe einen Kuchen aus einem Kochbuch.",
+       "okEn": "Backen! Dann brauchst du Butter, Zucker, Mehl … das Mehl ist in Gang zwei.",
+       "okJa": "お菓子作り！じゃあバター、砂糖、小麦粉…小麦粉は 2 番通路よ。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Nora",
+       "en": "Die Butter ist bei der Milch. Noch etwas?",
+       "ja": "バターは牛乳のそば。その他は？",
+       "options": [
+        {
+         "en": "Das ist alles, glaube ich. Danke!",
+         "tag": "good",
+         "replyEn": "Viel Glück, Bäcker. Heb mir ein Stück auf!",
+         "replyJa": "がんばって、パン職人さん。一切れ残してね！",
+         "next": "end"
+        },
+        {
+         "en": "Nein.",
+         "tag": "flat",
+         "replyEn": "Dann viel Glück. Heb mir ein Stück auf!",
+         "replyJa": "じゃあがんばって。一切れ残してね！",
+         "next": "end"
+        },
+        {
+         "en": "Alle Sache gekauft.",
+         "tag": "mistake",
+         "replyEn": "„Ich habe alles.“ Viel Glück — heb mir ein Stück auf!",
+         "replyJa": "「Ich habe alles.」ね。がんばって ― 一切れ残してね！",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "kitchen",
+     "place": "Die Küche",
+     "npc": "Rin",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Rin",
+       "en": "Ich habe Eier mitgebracht! …Was machen wir zuerst?",
+       "ja": "卵を持ってきたよ！…まず何をするの？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Rin",
+       "en": "Sag mir die Schritte, Chef.",
+       "ja": "手順を教えて、シェフ。",
+       "options": [
+        {
+         "en": "Zuerst mischen wir Butter und Zucker. Dann die Eier.",
+         "tag": "good",
+         "replyEn": "Mischen … dann Eier. Okay — Chef!",
+         "replyJa": "混ぜて…それから卵。了解 ― シェフ！",
+         "next": "end"
+        },
+        {
+         "en": "Misch das.",
+         "tag": "flat",
+         "replyEn": "Mischen! …Es riecht schon gut.",
+         "replyJa": "混ぜる！…もういい匂いがする。",
+         "next": "end"
+        },
+        {
+         "en": "Zuerst mischen Butter Zucker. Ei ist danach.",
+         "tag": "mistake",
+         "replyEn": "„Zuerst die Butter und den Zucker mischen. Dann die Eier dazugeben.“ Okay, Chef!",
+         "replyJa": "「Zuerst die Butter und den Zucker mischen. Dann die Eier dazugeben.」ね。了解、シェフ！",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "bakery17",
+     "place": "Thomas' Bäckerei",
+     "npc": "Thomas",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Thomas",
+       "en": "Na, na. Ist das … mein Kuchen? Von deinen Händen?",
+       "ja": "おやおや。それは…俺のケーキ？君の手で？",
+       "options": [
+        {
+         "en": "Dein Rezept, mein erster Versuch. Bitte — bewerte ihn.",
+         "tag": "good",
+         "replyEn": "…(ein Bissen) …Nicht schlecht. Gar nicht schlecht, Bäcker. Thomas' Ehre ist zufrieden.",
+         "replyJa": "…（ひと口）…悪くない。なかなかだ、パン職人さん。Thomas の名誉は満足だ。",
+         "next": "end"
+        },
+        {
+         "en": "Für dich.",
+         "tag": "flat",
+         "replyEn": "Für mich? …(ein Bissen)… Alex. Der ist gut.",
+         "replyJa": "俺に？…（ひと口）…Alex。これはうまい。",
+         "next": "end"
+        },
+        {
+         "en": "Ich backte deinen Kuchen. Bewerte bitte.",
+         "tag": "mistake",
+         "replyEn": "„Bitte bewerte ihn.“ …(ein Bissen)… Gar nicht schlecht, Bäcker.",
+         "replyJa": "「Bitte bewerte ihn.」だね。…（ひと口）…なかなかだよ、パン職人さん。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「本を見てケーキを焼く」― できた！<br>材料をそろえて、手順を伝えて、Thomas の判定まで。『パン職人さん』と呼ばれる日が来るとは。",
+   "phrases": [
+    "Ich backe einen Kuchen aus einem Kochbuch.",
+    "Zuerst mischen wir Butter und Zucker.",
+    "Bitte — bewerte ihn."
+   ]
+  },
+  {
+   "id": "day18",
+   "dayLabel": "Day 18",
+   "title": "Den Weg zeigen",
+   "errand": "道に迷った人を案内する",
+   "speechRate": 1.0,
+   "intro": "18日目。駅前で、地図を抱えた旅行者と目が合った。今度は、案内する側。",
+   "scenes": [
+    {
+     "id": "station18",
+     "place": "Vor dem Bahnhof",
+     "npc": "Emma",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Emma",
+       "en": "Entschuldigung … Ich habe mich verlaufen. Ist die Bibliothek in der Nähe?",
+       "ja": "すみません…迷ってしまって。図書館はこの近くですか？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Emma",
+       "en": "In der Nähe? Wirklich? In welche Richtung?",
+       "ja": "近く？本当に？どっちの方向？",
+       "tiles": [
+        "Ja.",
+        "Gehen",
+        "Sie",
+        "geradeaus",
+        "und",
+        "biegen",
+        "Sie",
+        "an",
+        "der",
+        "Bäckerei",
+        "links",
+        "ab.",
+        "rechts",
+        "Bahnhof"
+       ],
+       "target": "Ja. Gehen Sie geradeaus und biegen Sie an der Bäckerei links ab.",
+       "okEn": "Geradeaus, dann links an der Bäckerei. Vielen Dank!",
+       "okJa": "まっすぐ行って、パン屋で左ですね。ありがとうございます！",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Emma",
+       "en": "Ist es weit? Ich habe schwere Taschen …",
+       "ja": "遠いですか？荷物が重くて…",
+       "options": [
+        {
+         "en": "Nicht weit — fünf Minuten. Soll ich mit Ihnen gehen?",
+         "tag": "good",
+         "replyEn": "Wirklich? Sie sind so nett. …Die Leute in Mühlbach sind wunderbar.",
+         "replyJa": "本当に？優しいですね。…Mühlbach の人は素敵です。",
+         "next": "end"
+        },
+        {
+         "en": "Fünf Minuten.",
+         "tag": "flat",
+         "replyEn": "Fünf Minuten. Okay — danke!",
+         "replyJa": "5 分ですね。わかりました ― ありがとう！",
+         "next": "end"
+        },
+        {
+         "en": "Nicht weit. Fünf Minute. Ich gehe zusammen.",
+         "tag": "mistake",
+         "replyEn": "„Es ist nicht weit — fünf Minuten. Soll ich mit Ihnen gehen?“ Ja, bitte!",
+         "replyJa": "「Es ist nicht weit — fünf Minuten. Soll ich mit Ihnen gehen?」ですね。ええ、お願いします！",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "library18",
+     "place": "Vor der Bibliothek",
+     "npc": "Clara",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Clara",
+       "en": "Alex! Und ein Gast. Lass mich raten — du hast ihr den Weg gezeigt?",
+       "ja": "Alex！お客様とご一緒ですね。当てましょうか ― 道案内をしたのですね？",
+       "options": [
+        {
+         "en": "Ja. Sie hatte sich am Bahnhof verlaufen.",
+         "tag": "good",
+         "replyEn": "Vor achtzehn Tagen warst du die Person am Bahnhof — heute zeigst du den Weg. Gut gemacht, Alex.",
+         "replyJa": "駅で迷っていた人から、案内役へ ― 18 日で。見事です、Alex。",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Bescheiden wie immer. Sie ist hier in guten Händen — danke, Alex.",
+         "replyJa": "相変わらず控えめですね。ここでは大丈夫 ― ありがとう、Alex。",
+         "next": "end"
+        },
+        {
+         "en": "Ja, sie verlaufen in Bahnhof.",
+         "tag": "mistake",
+         "replyEn": "„Sie hatte sich am Bahnhof verlaufen.“ Und jetzt ist sie gefunden — dank dir.",
+         "replyJa": "「Sie hatte sich am Bahnhof verlaufen.」ね。そして今は見つかりました ― あなたのおかげで。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "cafe18",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Gerüchte verbreiten sich schnell. Unser Alex zeigt jetzt den Weg durchs Dorf?",
+       "ja": "噂は早いね。私たちの Alex が、今や村の案内役？",
+       "options": [
+        {
+         "en": "Jemand hat am ersten Tag dasselbe für mich getan.",
+         "tag": "good",
+         "replyEn": "…Grete, oder. Und jetzt geht es herum. Das ist Mühlbach.",
+         "replyJa": "…Grete だったね。そして今、それが巡っていく。それが Mühlbach だよ。",
+         "next": "end"
+        },
+        {
+         "en": "Vielleicht.",
+         "tag": "flat",
+         "replyEn": "„Vielleicht“, sagt er. Grete wäre stolz, Alex.",
+         "replyJa": "『かも』だって。Grete が誇りに思うよ、Alex。",
+         "next": "end"
+        },
+        {
+         "en": "Grete tat gleich zu mir erster Tag.",
+         "tag": "mistake",
+         "replyEn": "„Grete hat dasselbe für mich getan.“ Und jetzt geht es herum — das ist Mühlbach.",
+         "replyJa": "「Grete hat dasselbe für mich getan.」ね。そして今、それが巡っていく ― それが Mühlbach だよ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「道に迷った人を案内する」― できた！<br>駅で迷う人を図書館まで案内した。18 日前は案内される側だったのに。",
+   "phrases": [
+    "Gehen Sie geradeaus und biegen Sie an der Bäckerei links ab.",
+    "Soll ich mit Ihnen gehen?",
+    "Sie hatte sich am Bahnhof verlaufen."
+   ]
+  },
+  {
+   "id": "day19",
+   "dayLabel": "Day 19",
+   "title": "Ein Brief nach Hause",
+   "errand": "家族に手紙を出す",
+   "speechRate": 1.0,
+   "intro": "19日目。日本の家族に、Mühlbach のことを手紙で知らせたくなった。",
+   "scenes": [
+    {
+     "id": "cafe19",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Du bist heute still, Alex. Heimweh?",
+       "ja": "今日は静かだね、Alex。ホームシック？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Es sind immerhin neunzehn Tage.",
+       "ja": "だって、もう 19 日だもの。",
+       "options": [
+        {
+         "en": "Ein bisschen. Ich glaube, ich schreibe einen Brief nach Hause.",
+         "tag": "good",
+         "replyEn": "Gute Idee. Erzähl ihnen von diesem Café — und seiner wunderbaren Besitzerin.",
+         "replyJa": "いい考えだね。うちのカフェのこと、書いて ― 素敵な店主のことも。",
+         "next": "end"
+        },
+        {
+         "en": "Ein bisschen.",
+         "tag": "flat",
+         "replyEn": "Schreib ihnen einen Brief. Es hilft — glaub mir.",
+         "replyJa": "手紙を書きなよ。効くよ ― 本当。",
+         "next": "end"
+        },
+        {
+         "en": "Bisschen Heimweh. Ich schreibe Brief zu Hause.",
+         "tag": "mistake",
+         "replyEn": "„Ich habe ein bisschen Heimweh. Ich schreibe einen Brief nach Hause.“ Gute Idee, Alex.",
+         "replyJa": "「Ich habe ein bisschen Heimweh. Ich schreibe einen Brief nach Hause.」だね。いい考えだよ、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "post19",
+     "place": "Die Post",
+     "npc": "Samuel",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Samuel",
+       "en": "Alex! Heute ein Brief — wer ist der glückliche Leser?",
+       "ja": "Alex！今日は手紙だね ― 読むのは誰？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Samuel",
+       "en": "Ich wiege ihn. Und dieser geht nach …?",
+       "ja": "重さをはかるね。これは…どこへ？",
+       "tiles": [
+        "Dieser",
+        "Brief",
+        "ist",
+        "für",
+        "meine",
+        "Familie",
+        "in",
+        "Japan.",
+        "zu",
+        "senden"
+       ],
+       "target": "Dieser Brief ist für meine Familie in Japan.",
+       "okEn": "Japan, mit dem Flugzeug — ungefähr eine Woche. Und was ist drin, wenn ich fragen darf?",
+       "okJa": "日本へ、航空便で ― 1 週間くらい。で、中身は？聞いてもいいかな？",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Samuel",
+       "en": "Was hast du ihnen erzählt?",
+       "ja": "何て書いたの？",
+       "options": [
+        {
+         "en": "Dass Mühlbach sich jetzt wie Zuhause anfühlt.",
+         "tag": "good",
+         "replyEn": "…(lächelnd) Dann ist dieser Brief eine gute Nachricht. Ich passe gut auf ihn auf.",
+         "replyJa": "…（笑って）じゃあ、この手紙は良い知らせだね。大事に預かるよ。",
+         "next": "end"
+        },
+        {
+         "en": "Über das Dorf.",
+         "tag": "flat",
+         "replyEn": "Kurz und gut. Sie werden sich trotzdem freuen.",
+         "replyJa": "短くて簡潔だね。でも喜ぶよ、きっと。",
+         "next": "end"
+        },
+        {
+         "en": "Mühlbach ist wie Zuhause jetzt Gefühl.",
+         "tag": "mistake",
+         "replyEn": "„Mühlbach fühlt sich jetzt wie Zuhause an.“ …Das ist eine gute Nachricht, Alex.",
+         "replyJa": "「Mühlbach fühlt sich jetzt wie Zuhause an.」ね。…それは良い知らせだ、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "street19",
+     "place": "Der Heimweg",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Abend, Alex. Du siehst … leichter aus.",
+       "ja": "こんばんは、Alex。なんだか…軽い顔をしてる。",
+       "options": [
+        {
+         "en": "Ich habe einen Brief nach Hause geschickt. Ich habe ihnen von diesem Dorf erzählt — und von allen hier.",
+         "tag": "good",
+         "replyEn": "Allen? …Dann hoffe ich, ich war in einer guten Zeile. Geh ein Stück mit mir?",
+         "replyJa": "みんな？…じゃあ、私がいい行に書かれているといいな。少し一緒に歩く？",
+         "next": "end"
+        },
+        {
+         "en": "Ich habe einen Brief geschickt.",
+         "tag": "flat",
+         "replyEn": "Zuhause wird sich freuen. …Geh ein Stück mit mir?",
+         "replyJa": "ご家族も喜ぶでしょう。…少し一緒に歩く？",
+         "next": "end"
+        },
+        {
+         "en": "Ich schicke Brief. Ich schrieb Dorf und alle.",
+         "tag": "mistake",
+         "replyEn": "„Ich habe einen Brief geschickt. Ich habe über das Dorf geschrieben — und über alle.“ …Ich hoffe, ich war in einer guten Zeile.",
+         "replyJa": "「Ich habe einen Brief geschickt. Ich habe über das Dorf geschrieben — und über alle.」ね。…私がいい行に書かれているといいな。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「家族に手紙を出す」― できた！<br>Mühlbach が『帰る場所』になったことを、手紙に書いて送れた。",
+   "phrases": [
+    "Ich schreibe einen Brief nach Hause.",
+    "Dieser Brief ist für meine Familie in Japan.",
+    "Mühlbach fühlt sich jetzt wie Zuhause an."
+   ]
+  },
+  {
+   "id": "day20",
+   "dayLabel": "Day 20",
+   "title": "Ein voller Tag im Café",
+   "errand": "カフェの忙しい日を乗り切る",
+   "speechRate": 1.0,
+   "intro": "20日目。カフェが一番忙しい土曜日。Mia に『今日は頼りにしてる』と言われた。",
+   "scenes": [
+    {
+     "id": "cafe20",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Großer Tag, Alex. Eine Gruppe von zwanzig um zwölf — und das Telefon klingelt ständig.",
+       "ja": "今日は大仕事だよ、Alex。昼に 20 人の団体 ― 電話も鳴りっぱなし。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Kannst du heute die Telefonbestellungen annehmen?",
+       "ja": "今日、電話注文を受けてくれる？",
+       "options": [
+        {
+         "en": "Natürlich. Ich schreibe alles auf.",
+         "tag": "good",
+         "replyEn": "Das ist mein Alex. Der Notizblock ist beim Telefon.",
+         "replyJa": "さすが私の Alex。メモは電話のそばね。",
+         "next": "end"
+        },
+        {
+         "en": "Okay.",
+         "tag": "flat",
+         "replyEn": "Der Notizblock ist beim Telefon. Du schaffst das.",
+         "replyJa": "メモは電話のそば。君ならできる。",
+         "next": "end"
+        },
+        {
+         "en": "Ja, ich nehme Telefon. Schreibe alles.",
+         "tag": "mistake",
+         "replyEn": "„Ich nehme die Telefonbestellungen an. Ich schreibe alles auf.“ Gut.",
+         "replyJa": "「Ich nehme die Telefonbestellungen an. Ich schreibe alles auf.」ね。よし。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "phone20",
+     "place": "Am Telefon",
+     "npc": "Kunde",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Kunde",
+       "en": "Hallo, Café Mühlbach? Ich möchte für eine Gruppe bestellen.",
+       "ja": "もしもし、カフェ Mühlbach ですか？団体で注文したいのですが。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Kunde",
+       "en": "Zehn Sandwiches und zehn Kaffees, zum Mitnehmen. Für zwölf Uhr.",
+       "ja": "サンドイッチ 10 個とコーヒー 10 杯、持ち帰りで。12 時に。",
+       "tiles": [
+        "Zehn",
+        "Sandwiches",
+        "und",
+        "zehn",
+        "Kaffees",
+        "zum",
+        "Mitnehmen,",
+        "richtig?",
+        "hier",
+        "essen"
+       ],
+       "target": "Zehn Sandwiches und zehn Kaffees zum Mitnehmen, richtig?",
+       "okEn": "Genau! Für zwölf Uhr, bitte. Sie sind am Telefon sehr deutlich.",
+       "okJa": "その通り！昼にお願いします。電話、とても聞き取りやすいですね。",
+       "next": "end"
+      }
+     }
+    },
+    {
+     "id": "cafe20b",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Wir haben es geschafft! …Du warst den ganzen Tag ruhig.",
+       "ja": "乗り切ったね！…一日中、落ち着いてた。",
+       "options": [
+        {
+         "en": "Ich habe nur gemacht, was du mir beigebracht hast.",
+         "tag": "good",
+         "replyEn": "…Richtige Antwort. Nächsten Samstag wieder, Partner?",
+         "replyJa": "…正解。来週の土曜も、相棒？",
+         "next": "end"
+        },
+        {
+         "en": "Danke.",
+         "tag": "flat",
+         "replyEn": "Bescheiden. Nächsten Samstag wieder, Alex.",
+         "replyJa": "謙虚だね。来週の土曜も頼むよ、Alex。",
+         "next": "end"
+        },
+        {
+         "en": "Aktuell mache ich nur, was du mich gelehrt.",
+         "tag": "mistake",
+         "replyEn": "„Ich habe wirklich nur gemacht, was du mir beigebracht hast.“ …Nächsten Samstag wieder, Partner?",
+         "replyJa": "「Ich habe wirklich nur gemacht, was du mir beigebracht hast.」ね。…来週の土曜も、相棒？",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「カフェの忙しい日を乗り切る」― できた！<br>電話注文も受けて、団体の昼も回しきった。Mia の『相棒』が、今日の給料より嬉しい。",
+   "phrases": [
+    "Ich schreibe alles auf.",
+    "Zehn Sandwiches und zehn Kaffees zum Mitnehmen, richtig?",
+    "Ich habe nur gemacht, was du mir beigebracht hast."
+   ]
+  },
+  {
+   "id": "day21",
+   "dayLabel": "Day 21",
+   "title": "Ein Regentag",
+   "errand": "借りた傘を返す",
+   "speechRate": 1.0,
+   "intro": "21日目。朝から雨。出がけに、Grete が傘を貸してくれた。",
+   "scenes": [
+    {
+     "id": "elena21",
+     "place": "Bei Grete",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Grete",
+       "en": "Alex, warte! Du wirst völlig nass. Nimm meinen Schirm.",
+       "ja": "Alex、待ちなさい！ずぶ濡れになるわよ。私の傘を持って行きなさい。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Los — das Café wartet.",
+       "ja": "さあ ― カフェが待ってるわよ。",
+       "options": [
+        {
+         "en": "Danke — ich bringe ihn heute Abend zurück.",
+         "tag": "good",
+         "replyEn": "Keine Eile. …Und Alex? Regen steht diesem Dorf. Du wirst sehen.",
+         "replyJa": "急がなくていいわ。…それと Alex？雨はこの村に似合うの。見ていて。",
+         "next": "end"
+        },
+        {
+         "en": "Danke.",
+         "tag": "flat",
+         "replyEn": "Los, dann. Pass auf die Pfützen an der Brücke auf.",
+         "replyJa": "さあ、行って。橋の水たまりに気をつけて。",
+         "next": "end"
+        },
+        {
+         "en": "Danke. Ich bringe Schirm heute Abend zurück.",
+         "tag": "mistake",
+         "replyEn": "„Ich bringe ihn heute Abend zurück.“ Keine Eile, Liebes.",
+         "replyJa": "「Ich bringe ihn heute Abend zurück.」ね。急がなくていいわよ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "cafe21",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Schau dich an — trocken! Gretes Schirm, oder? Wie ist das Wetter jetzt?",
+       "ja": "あら、濡れてない！Grete の傘だね。今の天気はどう？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Mia",
+       "en": "Erzähl es mir wie einen Wetterbericht.",
+       "ja": "天気予報みたいに言ってみて。",
+       "tiles": [
+        "Es",
+        "hat",
+        "den",
+        "ganzen",
+        "Morgen",
+        "geregnet,",
+        "aber",
+        "es",
+        "klart",
+        "auf.",
+        "schneit",
+        "stark"
+       ],
+       "target": "Es hat den ganzen Morgen geregnet, aber es klart auf.",
+       "okEn": "Endlich. Nasse Tage sind ruhige Tage — mehr Kakao, weniger Leute.",
+       "okJa": "やっとだね。雨の日は静か ― ココアが増えて、人が減る。",
+       "next": "end"
+      }
+     }
+    },
+    {
+     "id": "elena21b",
+     "place": "Bei Grete (abends)",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Oh — der Schirm. Und du lächelst. Guter Tag?",
+       "ja": "あら ― 傘。それに笑顔だね。いい日だった？",
+       "options": [
+        {
+         "en": "Ein guter Tag. Der Regen hat aufgehört und das Dorf war wunderschön.",
+         "tag": "good",
+         "replyEn": "Siehst du? Regen steht Mühlbach. …Komm herein, ich mache Tee.",
+         "replyJa": "ね？雨は Mühlbach に似合うでしょう。…入って、お茶を入れるわ。",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Kurzer Bericht. …Komm herein, ich mache Tee.",
+         "replyJa": "短い報告だね。…入って、お茶を入れるわ。",
+         "next": "end"
+        },
+        {
+         "en": "Guter Tag. Regen stopp, Dorf schön.",
+         "tag": "mistake",
+         "replyEn": "„Der Regen hat aufgehört und das Dorf war wunderschön.“ …Komm herein — Tee.",
+         "replyJa": "「Der Regen hat aufgehört und das Dorf war wunderschön.」ね。…入って ― お茶ね。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「借りた傘を返す」― できた！<br>天気の話も、傘のお礼も、夕方の報告も。雨の日の Mühlbach は、確かにきれいだった。",
+   "phrases": [
+    "Ich bringe ihn heute Abend zurück.",
+    "Es hat den ganzen Morgen geregnet, aber es klart auf.",
+    "Der Regen hat aufgehört und das Dorf war wunderschön."
+   ]
+  },
+  {
+   "id": "day22",
+   "dayLabel": "Day 22",
+   "title": "Den Kessel zurückgeben",
+   "errand": "買ったやかんを返品する",
+   "speechRate": 1.0,
+   "intro": "22日目。先週買ったやかんが、水を注ぐと漏れる。Nora の店に返品しに行く。",
+   "scenes": [
+    {
+     "id": "store22",
+     "place": "Der Supermarkt",
+     "npc": "Nora",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Nora",
+       "en": "Morgen, Alex! Schon zurück? …Oh, das ist der Kessel von letzter Woche.",
+       "ja": "おはよう、Alex！もう来たの？…あ、それ先週のやかんだね。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Nora",
+       "en": "Was kann ich für dich tun?",
+       "ja": "何をしてほしい？",
+       "tiles": [
+        "Ich",
+        "möchte",
+        "diesen",
+        "Kessel",
+        "zurückgeben,",
+        "bitte.",
+        "kaufen",
+        "neu"
+       ],
+       "target": "Ich möchte diesen Kessel zurückgeben, bitte.",
+       "okEn": "Natürlich. Was ist mit ihm?",
+       "okJa": "もちろん。どうしたの？",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Nora",
+       "en": "Erzähl mir das Problem.",
+       "ja": "問題を教えて。",
+       "options": [
+        {
+         "en": "Er leckt, wenn ich Wasser eingieße.",
+         "tag": "good",
+         "replyEn": "Ein Leck — das geht nicht. Ich hole dir einen neuen.",
+         "replyJa": "漏れる ― それはだめだね。新しいのを持ってくるよ。",
+         "next": "end"
+        },
+        {
+         "en": "Er ist kaputt.",
+         "tag": "flat",
+         "replyEn": "Kaputt ist kaputt. Ein neuer Kessel, kommt sofort.",
+         "replyJa": "壊れたものは壊れたもの。新しいやかん、持ってくるね。",
+         "next": "end"
+        },
+        {
+         "en": "Wasser Leck beim Gießen.",
+         "tag": "mistake",
+         "replyEn": "„Er leckt, wenn ich Wasser eingieße.“ Dann gibt es einen neuen.",
+         "replyJa": "「Er leckt, wenn ich Wasser eingieße.」だね。じゃあ新しいのにしよう。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "street22",
+     "place": "Der Heimweg",
+     "npc": "Samuel",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Samuel",
+       "en": "Das ist eine große Tasche, Alex. Neuer Kessel?",
+       "ja": "大きな袋だね、Alex。新しいやかん？",
+       "options": [
+        {
+         "en": "Der alte hat geleckt, also hat der Laden ihn ausgetauscht.",
+         "tag": "good",
+         "replyEn": "So ist Nora. …Kostenlos?",
+         "replyJa": "Nora はそういう人だよ。…無料だった？",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Glänzend. Möge er richtig gießen.",
+         "replyJa": "ピカピカだ。正しく注げますように。",
+         "next": "end"
+        },
+        {
+         "en": "Alter Kessel Leck, Laden tauscht neu.",
+         "tag": "mistake",
+         "replyEn": "„Der Laden hat ihn gegen einen neuen ausgetauscht.“ So ist Nora.",
+         "replyJa": "「Der Laden hat ihn gegen einen neuen ausgetauscht.」ね。Nora はそういう人だよ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "home22",
+     "place": "Vor dem Haus",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Ein neuer Kessel! Dann müssen wir ihn ausprobieren. Tee?",
+       "ja": "新しいやかん！じゃあ試さなきゃ。お茶は？",
+       "options": [
+        {
+         "en": "Sehr gern. Das erste Eingießen mache ich.",
+         "tag": "good",
+         "replyEn": "…Dann gieß ein, Alex. Vorsichtig — hoffentlich ohne Leck.",
+         "replyJa": "…じゃあ注いで、Alex。慎重に ― 漏れませんように。",
+         "next": "end"
+        },
+        {
+         "en": "Ja, bitte.",
+         "tag": "flat",
+         "replyEn": "Setz dich. Das erste Eingießen ist deins.",
+         "replyJa": "座って。最初の一杯は、あなたが注ぐの。",
+         "next": "end"
+        },
+        {
+         "en": "Ja Tee. Ich gieße erste Mal.",
+         "tag": "mistake",
+         "replyEn": "„Das erste Eingießen ist meins.“ Los, dann — vorsichtig.",
+         "replyJa": "「Das erste Eingießen ist meins.」ね。さあどうぞ ― 慎重に。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「買ったやかんを返品する」― できた！<br>不具合を説明して、交換してもらって、最初の一杯まで。言いにくい用事ほど、言えると大きい。",
+   "phrases": [
+    "Ich möchte diesen Kessel zurückgeben, bitte.",
+    "Er leckt, wenn ich Wasser eingieße.",
+    "Der Laden hat ihn gegen einen neuen ausgetauscht."
+   ]
+  },
+  {
+   "id": "day23",
+   "dayLabel": "Day 23",
+   "title": "Verloren und gefunden",
+   "errand": "駅に忘れ物を届ける",
+   "speechRate": 1.0,
+   "intro": "23日目。駅のベンチで、小さなクマのぬいぐるみを見つけた。Karl に届けに行く。",
+   "scenes": [
+    {
+     "id": "station23",
+     "place": "Der Bahnhof",
+     "npc": "Karl",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Karl",
+       "en": "Alex! Morgen. …Was ist das unter deinem Arm?",
+       "ja": "Alex！おはよう。…その脇のものは？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Karl",
+       "en": "Zeig mir, was du hast.",
+       "ja": "持っているものを見せて。",
+       "tiles": [
+        "Ich",
+        "habe",
+        "diesen",
+        "Teddybären",
+        "auf",
+        "der",
+        "Bank",
+        "gefunden.",
+        "verloren",
+        "Zug"
+       ],
+       "target": "Ich habe diesen Teddybären auf der Bank gefunden.",
+       "okEn": "Dann ist es eine Fundsache. Ein kleiner Fahrgast weint sicher danach.",
+       "okJa": "じゃあ遺失物だね。小さな乗客が泣いて探してるだろう。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Karl",
+       "en": "Wo genau war er?",
+       "ja": "正確にはどこにあった？",
+       "options": [
+        {
+         "en": "Auf der Bank am Fahrkartenschalter, vor ungefähr zehn Minuten.",
+         "tag": "good",
+         "replyEn": "Notiert. Ich kündige es im nächsten Zug an.",
+         "replyJa": "記録したよ。次の電車で案内するね。",
+         "next": "end"
+        },
+        {
+         "en": "Dort drüben.",
+         "tag": "flat",
+         "replyEn": "Dort drüben. …Notiert, ungefähr.",
+         "replyJa": "あっち。…だいたい記録したよ。",
+         "next": "end"
+        },
+        {
+         "en": "Bank nahe Schalter, zehn Minuten vorher.",
+         "tag": "mistake",
+         "replyEn": "„Auf der Bank am Fahrkartenschalter, vor zehn Minuten.“ Notiert.",
+         "replyJa": "「Auf der Bank am Fahrkartenschalter, vor zehn Minuten.」だね。記録したよ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "cafe23",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Warte — dieser Zettel an Karls Tafel … Du hast Linas Bären gefunden?",
+       "ja": "待って ― Karl の掲示板のあの知らせ…Lina のクマを見つけたの？",
+       "options": [
+        {
+         "en": "Ja. Er ist am Bahnhof, sicher und gesund.",
+         "tag": "good",
+         "replyEn": "Lina wird so glücklich sein. Sie nimmt diesen Bären überallhin mit.",
+         "replyJa": "Lina、すごく喜ぶよ。あの子、あのクマをどこへでも連れて行くから。",
+         "next": "end"
+        },
+        {
+         "en": "Wahrscheinlich.",
+         "tag": "flat",
+         "replyEn": "Wahrscheinlich? Lina nimmt diesen Bären überallhin mit. Ruf Karl an und sag es ihm.",
+         "replyJa": "多分？Lina はあのクマをどこへでも連れて行くの。Karl に電話して伝えて。",
+         "next": "end"
+        },
+        {
+         "en": "Ja. Bär ist Bahnhof, sicher.",
+         "tag": "mistake",
+         "replyEn": "„Er ist am Bahnhof, sicher und gesund.“ Lina wird so glücklich sein.",
+         "replyJa": "「Er ist am Bahnhof, sicher und gesund.」ね。Lina、すごく喜ぶよ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "platform23",
+     "place": "Der Bahnsteig",
+     "npc": "Karl",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Karl",
+       "en": "Alex — perfektes Timing. Das ist Lina, und ihre Großmutter.",
+       "ja": "Alex ― いいタイミング。こちら Lina とおばあちゃん。",
+       "options": [
+        {
+         "en": "Hallo, Lina. Dein Bär hat dich vermisst.",
+         "tag": "good",
+         "replyEn": "Schau dir dieses Lächeln an. …Danke, Alex — von uns allen am Bahnhof.",
+         "replyJa": "その笑顔を見て。…ありがとう、Alex ― 駅のみんなからも。",
+         "next": "end"
+        },
+        {
+         "en": "Hallo.",
+         "tag": "flat",
+         "replyEn": "Kurz und süß. Linas Lächeln sagt den Rest.",
+         "replyJa": "短くて素敵。Lina の笑顔が残りを語ってる。",
+         "next": "end"
+        },
+        {
+         "en": "Hallo Lina. Bär vermisst dich.",
+         "tag": "mistake",
+         "replyEn": "„Dein Bär hat dich vermisst.“ Schau dir dieses Lächeln an, Alex.",
+         "replyJa": "「Dein Bär hat dich vermisst.」だね。その笑顔を見て、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「駅に忘れ物を届ける」― できた！<br>見つけたものを言葉で届けて、持ち主の笑顔まで。落とし物は、言葉で持ち主を探す。",
+   "phrases": [
+    "Ich habe diesen Teddybären auf der Bank gefunden.",
+    "Er ist am Bahnhof, sicher und gesund.",
+    "Dein Bär hat dich vermisst."
+   ]
+  },
+  {
+   "id": "day24",
+   "dayLabel": "Day 24",
+   "title": "Rin zeigt den Weg",
+   "errand": "新しい住人の案内を Rin と一緒にする",
+   "speechRate": 1.0,
+   "intro": "24日目。また一人、新しい住人が来た。今度は Rin が案内役 ― Alex は付き添いだ。",
+   "scenes": [
+    {
+     "id": "street24",
+     "place": "Der Heimweg",
+     "npc": "Rin",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Rin",
+       "en": "Alex! Das ist Ana. Sie ist heute eingezogen — heute!",
+       "ja": "Alex！こちら Ana。今日、引っ越してきたの！",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Rin",
+       "en": "Ich habe ihr gesagt — frag mich alles. Wie es mir jemand gesagt hat.",
+       "ja": "「何でも聞いて」って言ったの。誰かが私に言ってくれたみたいに。",
+       "options": [
+        {
+         "en": "Dann ist sie in guten Händen. Willkommen in Mühlbach, Ana.",
+         "tag": "good",
+         "replyEn": "Alex … danke. Ana — zuerst die Bäckerei. Thomas wird dich mögen.",
+         "replyJa": "Alex…ありがとう。Ana ― まずパン屋ね。Thomas が気に入るよ。",
+         "next": "end"
+        },
+        {
+         "en": "Willkommen.",
+         "tag": "flat",
+         "replyEn": "Kurz und warm. Ana — zuerst die Bäckerei. Thomas wird dich mögen.",
+         "replyJa": "短くて温かい。Ana ― まずパン屋ね。Thomas が気に入るよ。",
+         "next": "end"
+        },
+        {
+         "en": "Sie ist gute Hände. Willkommen Mühlbach, Ana.",
+         "tag": "mistake",
+         "replyEn": "„Sie ist in guten Händen.“ Danke, Alex. Ana — zuerst die Bäckerei!",
+         "replyJa": "「Sie ist in guten Händen.」だね。ありがとう、Alex。Ana ― まずパン屋ね！",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "bakery24",
+     "place": "Thomas' Bäckerei",
+     "npc": "Thomas",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Thomas",
+       "en": "Na, na — Rin die Führerin! Und wer ist das?",
+       "ja": "おやおや ― 案内役の Rin！それで、こちらは？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Thomas",
+       "en": "Stell sie richtig vor, Alex.",
+       "ja": "ちゃんと紹介して、Alex。",
+       "tiles": [
+        "Das",
+        "ist",
+        "Anas",
+        "erster",
+        "Tag",
+        "in",
+        "Mühlbach.",
+        "mein",
+        "gestern"
+       ],
+       "target": "Das ist Anas erster Tag in Mühlbach.",
+       "okEn": "Erster Tag! Dann geht das erste Brot aufs Haus. Willkommen, Ana.",
+       "okJa": "初日！じゃあ最初の一斤は店のおごり。ようこそ、Ana。",
+       "next": "end"
+      }
+     }
+    },
+    {
+     "id": "cafe24",
+     "place": "Mias Café",
+     "npc": "Rin",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Rin",
+       "en": "Wie habe ich mich gemacht, Alex? Ehrlich.",
+       "ja": "どうだった、Alex？正直に。",
+       "options": [
+        {
+         "en": "Du hast getan, was Grete für mich getan hat — und was ich für dich zu tun versucht habe.",
+         "tag": "good",
+         "replyEn": "…Dann hat Mühlbach jetzt drei Führer. Ana, du hast Glück.",
+         "replyJa": "…じゃあ Mühlbach の案内役は3人だね。Ana、ついてるよ。",
+         "next": "end"
+        },
+        {
+         "en": "Großartig.",
+         "tag": "flat",
+         "replyEn": "Großartig ist großartig. …Drei Führer in Mühlbach jetzt.",
+         "replyJa": "「良い」は良い。…Mühlbach の案内役は3人だね。",
+         "next": "end"
+        },
+        {
+         "en": "Du tun gleich Grete für mich.",
+         "tag": "mistake",
+         "replyEn": "„Du hast getan, was Grete getan hat.“ …Drei Führer in Mühlbach jetzt.",
+         "replyJa": "「Du hast getan, was Grete getan hat.」だね。…Mühlbach の案内役は3人だ。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「新しい住人の案内を Rin と一緒にする」― できた！<br>紹介の言葉が、そのまま返ってきた。案内される側だった Rin が、もう案内する側だ。",
+   "phrases": [
+    "Sie ist in guten Händen.",
+    "Das ist Anas erster Tag in Mühlbach.",
+    "Du hast getan, was Grete für mich getan hat."
+   ]
+  },
+  {
+   "id": "day25",
+   "dayLabel": "Day 25",
+   "title": "Der Gesundheitscheck",
+   "errand": "クリニックで健康診断を受ける",
+   "speechRate": 1.0,
+   "intro": "25日目。今日はクリニックで健康診断。風邪で駆け込んだ Day 5 とは、わけが違う。",
+   "scenes": [
+    {
+     "id": "clinic25",
+     "place": "Die Klinik",
+     "npc": "Dr. Chen",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Dr. Chen",
+       "en": "Alex! Letztes Mal ein Fieber. Heute sehen Sie … lassen Sie mich sehen. Wie fühlen Sie sich?",
+       "ja": "Alex！前回は熱だったね。今日は…見たところ。調子はどう？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Dr. Chen",
+       "en": "Erzählen Sie mir von Ihren Tagen.",
+       "ja": "普段の様子を聞かせて。",
+       "options": [
+        {
+         "en": "Mir geht es großartig. Ich schlafe gut und laufe überallhin.",
+         "tag": "good",
+         "replyEn": "Gute Gewohnheiten. Das Dorf zu Fuß — die Mühlbach-Medizin.",
+         "replyJa": "良い習慣だね。村を歩く ― Mühlbach の薬だ。",
+         "next": "end"
+        },
+        {
+         "en": "Gut.",
+         "tag": "flat",
+         "replyEn": "„Gut“ ist ein Anfang. Schauen wir uns die Werte an.",
+         "replyJa": "「元気」は出発点。数値を見よう。",
+         "next": "end"
+        },
+        {
+         "en": "Mir geht es großartig. Schlafe gut, laufe viele.",
+         "tag": "mistake",
+         "replyEn": "„Ich schlafe gut und laufe überallhin.“ Gute Gewohnheiten, Alex.",
+         "replyJa": "「Ich schlafe gut und laufe überallhin.」だね。良い習慣だ、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "clinic25b",
+     "place": "Die Klinik",
+     "npc": "Dr. Chen",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Dr. Chen",
+       "en": "Blutdruck, Herzschlag … fertig. Fragen?",
+       "ja": "血圧、心音…終わり。質問は？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Dr. Chen",
+       "en": "Fragen Sie nach den Ergebnissen.",
+       "ja": "結果について聞いてみてください。",
+       "tiles": [
+        "Ist",
+        "mein",
+        "Blutdruck",
+        "normal?",
+        "Herz",
+        "stark"
+       ],
+       "target": "Ist mein Blutdruck normal?",
+       "okEn": "Völlig normal. Und Ihr Herz klingt stark.",
+       "okJa": "まったく正常。それに心音も力強い。",
+       "next": "end"
+      }
+     }
+    },
+    {
+     "id": "street25",
+     "place": "Der Heimweg",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Na? Was hat Dr. Chen gesagt?",
+       "ja": "それで？Dr. Chen は何て？",
+       "options": [
+        {
+         "en": "Alles ist normal. Sie sagte, Laufen ist meine Medizin.",
+         "tag": "good",
+         "replyEn": "Dann lauf weiter, Alex. Dieses Dorf hält dich gesund.",
+         "replyJa": "じゃあ歩き続けて、Alex。この村が、あなたを元気にしてくれる。",
+         "next": "end"
+        },
+        {
+         "en": "Mir geht es gut.",
+         "tag": "flat",
+         "replyEn": "Gut und normal. Gute Nachrichten verbreiten sich hier schnell.",
+         "replyJa": "元気で正常。良い知らせは、この村では早く伝わるの。",
+         "next": "end"
+        },
+        {
+         "en": "Alles normal. Laufen ist Medizin, sie sagt.",
+         "tag": "mistake",
+         "replyEn": "„Sie sagte, Laufen ist meine Medizin.“ Dann lauf weiter.",
+         "replyJa": "「Sie sagte, Laufen ist meine Medizin.」だね。じゃあ歩き続けて。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「クリニックで健康診断を受ける」― できた！<br>Day 5 は症状を伝える日。今日は習慣と結果を伝える日。体のドイツ語も、暮らしの分だけ増えた。",
+   "phrases": [
+    "Ich schlafe gut und laufe überallhin.",
+    "Ist mein Blutdruck normal?",
+    "Sie sagte, Laufen ist meine Medizin."
+   ]
+  },
+  {
+   "id": "day26",
+   "dayLabel": "Day 26",
+   "title": "Ein Brief zurück",
+   "errand": "実家からの返事を受け取る",
+   "speechRate": 1.0,
+   "intro": "26日目。郵便局に呼ばれた ― 日本からの封筒が、届いている。",
+   "scenes": [
+    {
+     "id": "post26",
+     "place": "Die Post",
+     "npc": "Samuel",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Samuel",
+       "en": "Alex! Sonderlieferung — aus Japan. Deine Familie hat zurückgeschrieben.",
+       "ja": "Alex！特別配達 ― 日本から。家族の返事だよ。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Samuel",
+       "en": "Na? Sag es.",
+       "ja": "さあ？言ってみて。",
+       "tiles": [
+        "Ich",
+        "habe",
+        "die",
+        "ganze",
+        "Woche",
+        "auf",
+        "diesen",
+        "Brief",
+        "gewartet.",
+        "meinen",
+        "gestern"
+       ],
+       "target": "Ich habe die ganze Woche auf diesen Brief gewartet.",
+       "okEn": "Dann öffne ihn. Langsam — gute Nachrichten liest man langsam.",
+       "okJa": "じゃあ開けて。ゆっくりね ― 良い知らせは、ゆっくり読むのがいい。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Samuel",
+       "en": "Und? Was steht drin?",
+       "ja": "それで？何て書いてある？",
+       "options": [
+        {
+         "en": "Allen geht es gut. Mutter bittet um ein Foto vom Dorf.",
+         "tag": "good",
+         "replyEn": "Ein Foto von Mühlbach. Dann müssen wir ein gutes machen — auf dem Erntefest.",
+         "replyJa": "Mühlbach の写真か。じゃあ良いのを撮らなきゃ ― 秋祭りでね。",
+         "next": "end"
+        },
+        {
+         "en": "Gute Nachrichten.",
+         "tag": "flat",
+         "replyEn": "Gute Nachrichten, Kurzversion. Sie bittet um ein Foto, oder?",
+         "replyJa": "良い知らせ、短縮版。写真を頼まれたんじゃない？",
+         "next": "end"
+        },
+        {
+         "en": "Alle Familie gut. Mutter will Foto von Dorf.",
+         "tag": "mistake",
+         "replyEn": "„Allen geht es gut. Mutter bittet um ein Foto.“ Auf dem Fest, dann.",
+         "replyJa": "「Allen geht es gut. Mutter bittet um ein Foto.」だね。じゃあ秋祭りで。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "home26",
+     "place": "Vor dem Haus",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Ein Brief von zu Hause! Und? Deine Mutter?",
+       "ja": "実家からの手紙！それで？お母さんは？",
+       "options": [
+        {
+         "en": "Es geht ihr gut, und sie möchte ein Foto von Mühlbach.",
+         "tag": "good",
+         "replyEn": "Dann mach es vom Mühlenhügel — das ganze Dorf in einem Bild. Am Festtag.",
+         "replyJa": "じゃあ水車の丘から撮って ― 村全体が一枚に入る。秋祭りの日にね。",
+         "next": "end"
+        },
+        {
+         "en": "Es geht ihr gut.",
+         "tag": "flat",
+         "replyEn": "Gut ist alles. …Und ein Foto, hat sie gebeten?",
+         "replyJa": "元気なら何より。…それと写真、頼まれた？",
+         "next": "end"
+        },
+        {
+         "en": "Sie gut. Will Foto von Mühlbach.",
+         "tag": "mistake",
+         "replyEn": "„Es geht ihr gut, und sie möchte ein Foto.“ Der Mühlenhügel, Alex — das ganze Dorf.",
+         "replyJa": "「Es geht ihr gut, und sie möchte ein Foto.」だね。水車の丘よ、Alex ― 村全体が入る。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「実家からの返事を受け取る」― できた！<br>Day 19 に出した手紙が、返事になって帰ってきた。次は写真 ― 秋祭りの日に、村全体を一枚に。",
+   "phrases": [
+    "Ich habe die ganze Woche auf diesen Brief gewartet.",
+    "Allen geht es gut. Mutter bittet um ein Foto vom Dorf.",
+    "Sie möchte ein Foto von Mühlbach."
+   ]
+  },
+  {
+   "id": "day27",
+   "dayLabel": "Day 27",
+   "title": "Eine Busfahrt",
+   "errand": "バスで隣町へ行く",
+   "speechRate": 1.0,
+   "intro": "27日目。秋祭りの屋台のカップを買いに、バスで隣町 Flussau へ。初めてのバス旅だ。",
+   "scenes": [
+    {
+     "id": "station27",
+     "place": "Die Bushaltestelle",
+     "npc": "Karl",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Karl",
+       "en": "Heute kein Zug, Alex? Die Bushaltestelle ist gleich dort.",
+       "ja": "今日は電車じゃないの、Alex？バス停はあそこだよ。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Karl",
+       "en": "Frag mich nach dem Bus.",
+       "ja": "バスのこと、聞いてみて。",
+       "tiles": [
+        "Welcher",
+        "Bus",
+        "fährt",
+        "nach",
+        "Flussau?",
+        "Zug",
+        "geht"
+       ],
+       "target": "Welcher Bus fährt nach Flussau?",
+       "okEn": "Die Nummer vier, jede Stunde. Vierzig Minuten — genieß die Aussicht auf den Fluss.",
+       "okJa": "4 番、1 時間に 1 本。40 分 ― 川の眺めを楽しんで。",
+       "next": "end"
+      }
+     }
+    },
+    {
+     "id": "riverside27",
+     "place": "Flussau",
+     "npc": "Emma",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Emma",
+       "en": "Alex?! Aus Mühlbach! Diesmal hast du selbst hierher gefunden.",
+       "ja": "Alex？！Mühlbach の！今度は自分で来られたんだね。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Emma",
+       "en": "Was bringt dich nach Flussau?",
+       "ja": "Flussau には何しに？",
+       "options": [
+        {
+         "en": "Ich kaufe Becher für unseren Café-Stand auf dem Fest.",
+         "tag": "good",
+         "replyEn": "Das Fest! Dann brauchst du die Marktstraße — komm, ich zeige sie dir.",
+         "replyJa": "秋祭り！じゃあ市場通りの店だね ― 来て、案内する。",
+         "next": "end"
+        },
+        {
+         "en": "Einkaufen.",
+         "tag": "flat",
+         "replyEn": "Einkaufen, die Kurzversion. Marktstraße — ich zeige sie dir.",
+         "replyJa": "買い物、短縮版。市場通り ― 案内するね。",
+         "next": "end"
+        },
+        {
+         "en": "Ich kaufe Becher für Café-Stand Fest.",
+         "tag": "mistake",
+         "replyEn": "„Ich kaufe Becher für unseren Café-Stand.“ Die Marktstraße — komm!",
+         "replyJa": "「Ich kaufe Becher für unseren Café-Stand.」だね。市場通り ― 来て！",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "home27",
+     "place": "Vor dem Haus",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Zurück aus Flussau! Und die Becher?",
+       "ja": "Flussau から帰ったね！カップは？",
+       "options": [
+        {
+         "en": "Habe ich. Und ich habe Emma getroffen — sie hat mir den Markt gezeigt.",
+         "tag": "good",
+         "replyEn": "Emma vom Bahnhof! Die Welt ist klein, und Mühlbach kleiner.",
+         "replyJa": "駅の Emma！世界は狭いし、Mühlbach はもっと狭い。",
+         "next": "end"
+        },
+        {
+         "en": "Habe ich.",
+         "tag": "flat",
+         "replyEn": "Becher: da. Bericht: kurz. Tee: fertig.",
+         "replyJa": "カップ：入手。報告：短い。お茶：できたて。",
+         "next": "end"
+        },
+        {
+         "en": "Habe Becher. Treffe Emma, sie zeigt Markt.",
+         "tag": "mistake",
+         "replyEn": "„Ich habe Emma getroffen — sie hat mir den Markt gezeigt.“ Kleine Welt, Alex.",
+         "replyJa": "「Ich habe Emma getroffen — sie hat mir den Markt gezeigt.」だね。狭い世界だ、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「バスで隣町へ行く」― できた！<br>今度は自分で出かけて、向こうで知り合いに会う番。村の外でも、言葉は届く。",
+   "phrases": [
+    "Welcher Bus fährt nach Flussau?",
+    "Ich kaufe Becher für unseren Café-Stand auf dem Fest.",
+    "Ich habe Emma getroffen — sie hat mir den Markt gezeigt."
+   ]
+  },
+  {
+   "id": "day28",
+   "dayLabel": "Day 28",
+   "title": "Vorbereitung für das Fest",
+   "errand": "秋祭りの屋台の準備をする",
+   "speechRate": 1.0,
+   "intro": "28日目。明日は秋祭り。Mia の屋台の準備 ― メニューには、Alex のケーキも並ぶ。",
+   "scenes": [
+    {
+     "id": "cafe28",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Morgen ist das Fest. Das Standmenü — dein Kuchen hat es auf die Liste geschafft.",
+       "ja": "明日は秋祭り。屋台のメニュー ― あなたのケーキが入ったよ。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Mia",
+       "en": "Frag nach deinem Teil.",
+       "ja": "自分の分を聞いてみて。",
+       "tiles": [
+        "Wie",
+        "viele",
+        "Kuchen",
+        "soll",
+        "ich",
+        "backen?",
+        "viel",
+        "Kaffee"
+       ],
+       "target": "Wie viele Kuchen soll ich backen?",
+       "okEn": "Sechs. Wenn sie ausverkauft sind, ist das ein gutes Problem.",
+       "okJa": "6 台。売り切れたら、嬉しい悲鳴だね。",
+       "next": "s2"
+      },
+      "s2": {
+       "t": "choice",
+       "who": "Mia",
+       "en": "Und das Schild? Deine Worte, Alex.",
+       "ja": "看板は？あなたの言葉で、Alex。",
+       "options": [
+        {
+         "en": "Frischer Kuchen und heißer Kaffee — von deinen Nachbarn gemacht.",
+         "tag": "good",
+         "replyEn": "Langes Schild. Wahres Schild. Schreib es groß.",
+         "replyJa": "長い看板。本当の看板。大きく書いて。",
+         "next": "end"
+        },
+        {
+         "en": "Kuchen und Kaffee.",
+         "tag": "flat",
+         "replyEn": "Kurzes Schild. Ehrliches Schild. Schreib es trotzdem groß.",
+         "replyJa": "短い看板。正直な看板。とにかく大きく書いて。",
+         "next": "end"
+        },
+        {
+         "en": "Frischer Kuchen heißer Kaffee, Nachbar gemacht.",
+         "tag": "mistake",
+         "replyEn": "„Von deinen Nachbarn gemacht.“ Das ist das Herz — schreib es groß.",
+         "replyJa": "「Von deinen Nachbarn gemacht.」だね。それが心臓 ― 大きく書いて。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "square28",
+     "place": "Der Platz",
+     "npc": "Rin",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Rin",
+       "en": "Morgen betreiben wir den Stand zusammen. Nervös?",
+       "ja": "明日は二人で屋台。緊張する？",
+       "options": [
+        {
+         "en": "Ein bisschen. Aber du bist da — wir schaffen das.",
+         "tag": "good",
+         "replyEn": "„Wir schaffen das.“ Das sagen Partner — wie Mia.",
+         "replyJa": "「何とかなる」。相棒って、そう言うんでしょ ― Mia みたいに。",
+         "next": "end"
+        },
+        {
+         "en": "Nein.",
+         "tag": "flat",
+         "replyEn": "Tapfer. Oder ein guter Lügner. Beides geht auf einem Fest.",
+         "replyJa": "勇敢。か、嘘が上手。祭りではどっちも使える。",
+         "next": "end"
+        },
+        {
+         "en": "Bisschen nervös. Du da, wir okay.",
+         "tag": "mistake",
+         "replyEn": "„Wir schaffen das.“ Partner, Alex. Wie Mia sagt.",
+         "replyJa": "「Wir schaffen das.」だね。相棒だよ、Alex。Mia が言うみたいに。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "home28",
+     "place": "Vor dem Haus",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Großer Tag morgen. Der Stand — und das Foto.",
+       "ja": "明日は大一番。屋台 ― それと写真。",
+       "options": [
+        {
+         "en": "Ich mache es vom Mühlenhügel, bevor der Stand öffnet.",
+         "tag": "good",
+         "replyEn": "Das ganze Dorf in einem Bild. Deine Mutter wird Mühlbach lächeln sehen.",
+         "replyJa": "村全体が一枚に。お母さんには、Mühlbach の笑顔が見える。",
+         "next": "end"
+        },
+        {
+         "en": "Ich erinnere mich.",
+         "tag": "flat",
+         "replyEn": "Gut. Dann schlaf früh — das Fest beginnt mit der Sonne.",
+         "replyJa": "よし。じゃあ早く寝て ― 祭りは太陽と一緒に始まる。",
+         "next": "end"
+        },
+        {
+         "en": "Ich mache Foto Mühlenhügel vor Stand.",
+         "tag": "mistake",
+         "replyEn": "„Ich mache es vom Mühlenhügel.“ Das ganze Dorf, Alex.",
+         "replyJa": "「Ich mache es vom Mühlenhügel.」だね。村全体を、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「秋祭りの屋台の準備をする」― できた！<br>メニューに自分のケーキ、看板に自分の言葉、隣には Rin。明日は本番 ― と、丘の上の一枚。",
+   "phrases": [
+    "Wie viele Kuchen soll ich backen?",
+    "Wir schaffen das.",
+    "Ich mache es vom Mühlenhügel."
+   ]
+  },
+  {
+   "id": "day29",
+   "dayLabel": "Day 29",
+   "title": "Der Festtag",
+   "errand": "秋祭りで屋台を切り盛りする",
+   "speechRate": 1.0,
+   "intro": "29日目。秋祭り当日。朝いちばんに丘で写真を撮り、それから屋台を開ける。",
+   "scenes": [
+    {
+     "id": "hill29",
+     "place": "Der Mühlenhügel",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Da ist es — ganz Mühlbach. Bereit?",
+       "ja": "ほら ― Mühlbach の全部。準備は？",
+       "options": [
+        {
+         "en": "Ein Foto, für meine Mutter. …Habe ich. Das ganze Dorf, lächelnd.",
+         "tag": "good",
+         "replyEn": "Schick es heute Abend. Sie wird es ans Telefon legen, glaube ich.",
+         "replyJa": "今夜送って。電話のそばに置いてくれるはず。",
+         "next": "end"
+        },
+        {
+         "en": "Bereit.",
+         "tag": "flat",
+         "replyEn": "Dann klick. …Das ganze Dorf, in einem Bild.",
+         "replyJa": "じゃあシャッターを。…村全体が、一枚に。",
+         "next": "end"
+        },
+        {
+         "en": "Ein Foto für Mutter. Habe ich, Dorf lächelnd.",
+         "tag": "mistake",
+         "replyEn": "„Das ganze Dorf, lächelnd.“ Schick es heute Abend, Alex.",
+         "replyJa": "「Das ganze Dorf, lächelnd.」だね。今夜送って、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "stall29",
+     "place": "Mias Stand",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Es bildet sich eine Schlange, Partner! Erster Kunde — eine große Bestellung.",
+       "ja": "列ができてるよ、相棒！最初のお客さん ― 大きな注文。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Mia",
+       "en": "Ruf es aus, wie ich es dir beigebracht habe.",
+       "ja": "教えたとおりに、声に出して。",
+       "tiles": [
+        "Ein",
+        "Stück",
+        "Kuchen",
+        "und",
+        "einen",
+        "Kaffee,",
+        "kommt",
+        "sofort!",
+        "zwei",
+        "bitte"
+       ],
+       "target": "Ein Stück Kuchen und einen Kaffee, kommt sofort!",
+       "okEn": "Das ist die Stimme! Bis drei sind wir ausverkauft.",
+       "okJa": "その声！3 時には売り切れるね、私たち。",
+       "next": "end"
+      }
+     }
+    },
+    {
+     "id": "night29",
+     "place": "Der Platz (nachts)",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Ausverkauft, ein Foto geschickt, und gleich Feuerwerk. Ein voller Tag, Alex.",
+       "ja": "売り切れ、写真は送信済み、もうすぐ花火。充実の一日だね、Alex。",
+       "options": [
+        {
+         "en": "Der vollste. Vor neunundzwanzig Tagen konnte ich nichts davon sagen.",
+         "tag": "good",
+         "replyEn": "Und jetzt sagst du alles. …Schau — die erste Rakete.",
+         "replyJa": "今は全部言える。…ほら ― 最初の一発。",
+         "next": "end"
+        },
+        {
+         "en": "Ja.",
+         "tag": "flat",
+         "replyEn": "Ja — und Feuerwerk. Manche Tage brauchen nicht mehr Worte.",
+         "replyJa": "うん ― それと花火。言葉が要らない日もある。",
+         "next": "end"
+        },
+        {
+         "en": "Vollster Tag. Vor neunundzwanzig Tagen, ich kann das nicht sagen.",
+         "tag": "mistake",
+         "replyEn": "„Ich konnte nichts davon sagen.“ Und jetzt kannst du es. Schau — Feuerwerk.",
+         "replyJa": "「Ich konnte nichts davon sagen.」だね。今は言える。ほら ― 花火。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「秋祭りで屋台を切り盛りする」― できた！<br>写真は実家へ、ケーキは売り切れ、花火は今年も。Day 9 は客だった祭りに、今年は店側で立った。",
+   "phrases": [
+    "Das ganze Dorf, lächelnd.",
+    "Ein Stück Kuchen und einen Kaffee, kommt sofort!",
+    "Ich konnte nichts davon sagen."
+   ]
+  },
+  {
+   "id": "day30",
+   "dayLabel": "Day 30",
+   "title": "Ein Monat in Mühlbach",
+   "errand": "一か月の締めの挨拶をする",
+   "speechRate": 1.0,
+   "intro": "30日目。引っ越して、ちょうど1か月。今日は、村のみんなに挨拶をして回る日。",
+   "scenes": [
+    {
+     "id": "cafe30",
+     "place": "Mias Café",
+     "npc": "Mia",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Mia",
+       "en": "Heute ein Monat, Partner. In deiner ersten Woche war jeder Satz eine Frage. Jetzt betreibst du meinen Stand.",
+       "ja": "今日で 1 か月だね、相棒。最初の週は、文が全部質問だった。今は私の屋台を回してる。",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "build",
+       "who": "Mia",
+       "en": "Sag es, wie du es meinst, Partner.",
+       "ja": "心を込めて言って、相棒。",
+       "tiles": [
+        "Dieses",
+        "Dorf",
+        "hat",
+        "mir",
+        "Deutsch",
+        "beigebracht,",
+        "eine",
+        "Besorgung",
+        "nach",
+        "der",
+        "anderen.",
+        "Worte",
+        "schnell"
+       ],
+       "target": "Dieses Dorf hat mir Deutsch beigebracht, eine Besorgung nach der anderen.",
+       "okEn": "…Schreib das nächstes Jahr aufs Schild. Partner.",
+       "okJa": "…来年の看板に書こう、それ。相棒。",
+       "next": "end"
+      }
+     }
+    },
+    {
+     "id": "street30",
+     "place": "Der Heimweg",
+     "npc": "Rin",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "choice",
+       "who": "Rin",
+       "en": "Ana hat mich heute nach der Bibliothek gefragt. Ich bringe sie morgen hin.",
+       "ja": "Ana が今日、図書館のことを聞いてきたの。明日、連れて行く。",
+       "options": [
+        {
+         "en": "Dann geht die Kette weiter. Grete zu mir, ich zu dir, du zu Ana.",
+         "tag": "good",
+         "replyEn": "…Jetzt vier Glieder. Mühlbach hält seine Leute zusammen.",
+         "replyJa": "…4 つ目の輪だ。Mühlbach は、人をつないでいくんだね。",
+         "next": "end"
+        },
+        {
+         "en": "Gut.",
+         "tag": "flat",
+         "replyEn": "Gut. Vier Glieder in der Kette jetzt — Grete würde sie auch zählen.",
+         "replyJa": "うん。鎖は 4 つ目の輪 ― Grete も数えると思う。",
+         "next": "end"
+        },
+        {
+         "en": "Kette geht weiter. Grete mich, mich dich, dich Ana.",
+         "tag": "mistake",
+         "replyEn": "„Grete zu mir, ich zu dir, du zu Ana.“ Vier Glieder, Alex.",
+         "replyJa": "「Grete zu mir, ich zu dir, du zu Ana.」だね。4 つ目の輪、Alex。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "elena30",
+     "place": "Bei Grete (abends)",
+     "npc": "Grete",
+     "start": "s0",
+     "nodes": {
+      "s0": {
+       "t": "line",
+       "who": "Grete",
+       "en": "Dreißig Tage, Alex. Am ersten Tag standst du mit einem Koffer an meiner Tür. Was sagst du jetzt?",
+       "ja": "30 日だね、Alex。初日は、スーツケースを持って私のドアの前に立っていた。今なら、何て言う？",
+       "next": "s1"
+      },
+      "s1": {
+       "t": "choice",
+       "who": "Grete",
+       "en": "Ich höre zu.",
+       "ja": "聞いてるわよ。",
+       "options": [
+        {
+         "en": "Ich sage — danke, Mühlbach. Ich bin zu Hause.",
+         "tag": "good",
+         "replyEn": "…Willkommen zu Hause, Alex. Wieder — und diesmal für immer.",
+         "replyJa": "…おかえり、Alex。改めて ― 今度は、ずっとね。",
+         "next": "end"
+        },
+        {
+         "en": "Danke.",
+         "tag": "flat",
+         "replyEn": "Kurz — und genug. Willkommen zu Hause, Alex.",
+         "replyJa": "短い ― でも十分。おかえり、Alex。",
+         "next": "end"
+        },
+        {
+         "en": "Danke Mühlbach. Ich Zuhause jetzt.",
+         "tag": "mistake",
+         "replyEn": "„Ich bin zu Hause.“ …Willkommen zu Hause, Alex. Diesmal für immer.",
+         "replyJa": "「Ich bin zu Hause.」だね。…おかえり、Alex。今度は、ずっとね。",
+         "next": "end"
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "summaryDone": "今日の用事「一か月の締めの挨拶をする」― できた！<br>30 日、89 の場面、たくさんの間違いと、全部の用事。Mühlbach は今日も、Alex の言葉を待っている。<br>― SMALL TALK ドイツ語版、これにて一区切り。ありがとうございました ―",
+   "phrases": [
+    "Dieses Dorf hat mir Deutsch beigebracht, eine Besorgung nach der anderen.",
+    "Grete zu mir, ich zu dir, du zu Ana.",
+    "Ich bin zu Hause."
+   ]
+  }
+ ]
+}
+</script>
 
 <script>
 "use strict";
 const DATA_EN = JSON.parse(document.getElementById("gamedata").textContent);
 const DATA_ES = JSON.parse(document.getElementById("gamedata-es").textContent);
 const DATA_FR = JSON.parse(document.getElementById("gamedata-fr").textContent);
+const DATA_DE = JSON.parse(document.getElementById("gamedata-de").textContent);
 let DATA = DATA_EN;
 let LANG = "en";
 const SAVE_KEY = "smalltalk-save-v1";
@@ -12165,9 +17089,9 @@ function speak(text) {
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = LANG === "es" ? "es-ES" : LANG === "fr" ? "fr-FR" : "en-US";
+    u.lang = LANG === "es" ? "es-ES" : LANG === "fr" ? "fr-FR" : LANG === "de" ? "de-DE" : "en-US";
     u.rate = day ? (day.speechRate || 0.9) : 0.9;
-    const vp = LANG === "es" ? "es" : LANG === "fr" ? "fr" : "en";
+    const vp = LANG === "es" ? "es" : LANG === "fr" ? "fr" : LANG === "de" ? "de" : "en";
     const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(vp));
     if (v) u.voice = v;
     speechSynthesis.speak(u);
@@ -12348,7 +17272,22 @@ const BG_FR = {
   "La clinique": "bg-clinic.jpg",
   "Salon de Léo": "bg-barber.jpg"
 };
-const BGMAP = { en: BG_EN, es: BG_ES, fr: BG_FR };
+const BG_DE = {
+  "Mias Café": "bg-cafe-de.jpg", "Mias Café (vor der Öffnung)": "bg-cafe-de.jpg", "Mias Stand": "bg-festival-de.jpg",
+  "Thomas' Bäckerei": "bg-bakery.jpg",
+  "Bei Grete": "bg-house-de.jpg", "Bei Grete (abends)": "bg-house-de.jpg", "Das Nachbarhaus": "bg-house-de.jpg", "Vor dem Haus": "bg-house-de.jpg",
+  "Der Heimweg": "bg-street-de.jpg", "Flussau": "bg-street-de.jpg", "Der Mühlenhügel": "bg-street-de.jpg",
+  "Die Bibliothek": "bg-library-de.jpg", "Vor der Bibliothek": "bg-library-de.jpg",
+  "Der Supermarkt": "bg-supermarket.jpg",
+  "Der Bahnhof": "bg-station-de.jpg", "Der Bahnsteig": "bg-station-de.jpg", "Vor dem Bahnhof": "bg-station-de.jpg", "Die Bushaltestelle": "bg-busstop-de.jpg",
+  "Die Post": "bg-postoffice.jpg",
+  "Der Platz": "bg-festival-de.jpg", "Der Platz (nachts)": "bg-festival-de.jpg", "Der Ringwurf-Stand": "bg-festival-de.jpg",
+  "Die Küche": "bg-kitchen-de.jpg", "Rins Zuhause": "bg-kitchen-de.jpg",
+  "Restaurant Bella": "bg-restaurant-de.jpg",
+  "Die Klinik": "bg-clinic.jpg",
+  "Leos Friseursalon": "bg-barber.jpg"
+};
+const BGMAP = { en: BG_EN, es: BG_ES, fr: BG_FR, de: BG_DE };
 function startScene(s) {
   scene = s;
   $("hudPlace").textContent = s.place;
@@ -12413,6 +17352,7 @@ function renderDays() {
 $("btnStart").addEventListener("click", () => { LANG = "en"; DATA = DATA_EN; renderDays(); show("days"); });
 $("btnStartEs").addEventListener("click", () => { LANG = "es"; DATA = DATA_ES; renderDays(); show("days"); });
 $("btnStartFr").addEventListener("click", () => { LANG = "fr"; DATA = DATA_FR; renderDays(); show("days"); });
+$("btnStartDe").addEventListener("click", () => { LANG = "de"; DATA = DATA_DE; renderDays(); show("days"); });
 $("btnDaysBack").addEventListener("click", () => show("title"));
 $("btnDays").addEventListener("click", () => { renderDays(); show("days"); });
 $("btnAgain").addEventListener("click", () => startDay(day));
