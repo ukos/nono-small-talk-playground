@@ -101,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.18</div>
+    <div class="ver">SMALL TALK ver. 1.19</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -2083,6 +2083,74 @@
       ],
       "summaryDone": "今日の用事「バスで隣町へ行く」― できた！<br>今度は自分で出かけて、向こうで知り合いに会う番。街の外でも、言葉は届く。",
       "phrases": ["Which bus goes to Riverside?", "I'm buying cups for our café stall at the fair.", "I met Emma — she showed me the market."]
+    },
+    {
+      "id": "day28",
+      "dayLabel": "Day 28",
+      "title": "Getting Ready for the Fair",
+      "errand": "秋祭りの屋台の準備をする",
+      "speechRate": 1.0,
+      "intro": "28日目。明日は秋祭り。Mia の屋台の準備 ― メニューには、Alex のケーキも並ぶ。",
+      "scenes": [
+        {
+          "id": "cafe28", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "Tomorrow's the fair. The stall menu — your cake made the list.", "ja": "明日は秋祭り。屋台のメニュー ― あなたのケーキが入ったよ。", "next": "s1"},
+            "s1": {"t": "build", "who": "Mia", "en": "Ask about your part.", "ja": "自分の担当を聞いてみて。",
+                   "tiles": ["How", "many", "cakes", "should", "I", "bake?", "much", "coffee"],
+                   "target": "How many cakes should I bake?",
+                   "okEn": "Six. If they sell out, that's a good problem.", "okJa": "6台。売り切れたら、嬉しい悲鳴だね。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Mia", "en": "And the sign? Your words, Alex.", "ja": "看板は？あなたの言葉で、Alex。",
+                   "options": [
+                     {"en": "Fresh cake and hot coffee — made by your neighbors.", "tag": "good",
+                      "replyEn": "Long sign. True sign. Write it big.",
+                      "replyJa": "長い看板。本当の看板。大きく書いて。", "next": "end"},
+                     {"en": "Cake and coffee.", "tag": "flat",
+                      "replyEn": "Short sign. Honest sign. Write it big anyway.",
+                      "replyJa": "短い看板。正直な看板。とにかく大きく書いて。", "next": "end"},
+                     {"en": "Fresh cake hot coffee, neighbor made.", "tag": "mistake",
+                      "replyEn": "“Made by your neighbors.” That's the heart of it — write it big.",
+                      "replyJa": "「Made by your neighbors.」だね。それが心臓 ― 大きく書いて。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "square28", "place": "広場", "npc": "Rin", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Rin", "en": "Tomorrow we run the stall together. Nervous?", "ja": "明日は二人で屋台。緊張する？",
+                   "options": [
+                     {"en": "A little. But you'll be there — we'll manage.", "tag": "good",
+                      "replyEn": "We'll manage. That's what partners say — like Mia.",
+                      "replyJa": "「何とかなる」。相棒って、そう言うんでしょ ― Mia みたいに。", "next": "end"},
+                     {"en": "No.", "tag": "flat",
+                      "replyEn": "Brave. Or a good liar. Either works at a fair.",
+                      "replyJa": "勇敢。か、嘘が上手。祭りではどっちも使える。", "next": "end"},
+                     {"en": "Little nervous. You there, we okay.", "tag": "mistake",
+                      "replyEn": "“We'll manage.” Partners, Alex. Like Mia says.",
+                      "replyJa": "「We'll manage.」だね。相棒だよ、Alex。Mia が言うみたいに。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "home28", "place": "家の前", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Big day tomorrow. The stall — and the photo.", "ja": "明日は大一番。屋台 ― それと写真。",
+                   "options": [
+                     {"en": "I'll take it from the mill hill, before the stall opens.", "tag": "good",
+                      "replyEn": "The whole town in one picture. Your mother will see Millbrook smile.",
+                      "replyJa": "街全体が一枚に。お母さんには、Millbrook の笑顔が見える。", "next": "end"},
+                     {"en": "I remember.", "tag": "flat",
+                      "replyEn": "Good. Then sleep early — the fair starts with the sun.",
+                      "replyJa": "よし。じゃあ早く寝て ― 祭りは太陽と一緒に始まる。", "next": "end"},
+                     {"en": "I take photo mill hill before stall.", "tag": "mistake",
+                      "replyEn": "“I'll take it from the mill hill.” The whole town, Alex.",
+                      "replyJa": "「I'll take it from the mill hill.」だね。街全体を、Alex。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「秋祭りの屋台の準備をする」― できた！<br>メニューに自分のケーキ、看板に自分の言葉、隣には Rin。明日は本番 ― と、丘の上の一枚。",
+      "phrases": ["How many cakes should I bake?", "We'll manage.", "I'll take it from the mill hill."]
     }
   ]
 }
