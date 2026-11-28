@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.7</div>
+    <div class="ver">SMALL TALK ver. 1.8</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1402,6 +1402,75 @@
       ],
       "summaryDone": "今日の用事「本を返して、新しい本を借りる」― できた！<br>1 日遅れの返却も謝って伝えられ、おすすめも聞けた。帰り道、図書館へ向かう Rin とすれ違った。",
       "phrases": ["I'm sorry — this one is a day late.", "Do you have a book about Millbrook?", "Tell her Alex sent you."]
+    },
+    {
+      "id": "day17",
+      "dayLabel": "Day 17",
+      "title": "Baking Day",
+      "errand": "本を見てケーキを焼く",
+      "speechRate": 1.0,
+      "intro": "17日目。週末。借りた料理本のケーキを、今日こそ焼いてみる。足りない材料を買いに、Nora の店へ。",
+      "scenes": [
+        {
+          "id": "store17", "place": "スーパー", "npc": "Nora", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Nora", "en": "Morning, Alex! Big shopping today?", "ja": "おはよう、Alex！今日は大きな買い物？", "next": "s1"},
+            "s1": {"t": "build", "who": "Nora", "en": "Tell me — what's the plan?", "ja": "教えて ― 何を作るの？",
+                   "tiles": ["I'm", "baking", "a", "cake", "from", "a", "cookbook.", "buying", "bread"],
+                   "target": "I'm baking a cake from a cookbook.",
+                   "okEn": "Baking! Then you'll need butter, sugar, flour... the flour is in aisle two.", "okJa": "お菓子作り！じゃあバター、砂糖、小麦粉…小麦粉は 2 番通路よ。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Nora", "en": "The butter is by the milk. Anything else?", "ja": "バターは牛乳のそば。その他は？",
+                   "options": [
+                     {"en": "That's everything, I think. Thank you!", "tag": "good",
+                      "replyEn": "Good luck, baker. Save me a slice!",
+                      "replyJa": "がんばって、パン職人さん。一切れ残してね！", "next": "end"},
+                     {"en": "No.", "tag": "flat",
+                      "replyEn": "Then good luck. Save me a slice!",
+                      "replyJa": "じゃあがんばって。一切れ残してね！", "next": "end"},
+                     {"en": "All thing buyed.", "tag": "mistake",
+                      "replyEn": "“I've got everything.” Good luck — save me a slice!",
+                      "replyJa": "「I've got everything.」ね。がんばって ― 一切れ残してね！", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "kitchen", "place": "家の台所", "npc": "Rin", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Rin", "en": "I brought eggs! ...What do we do first?", "ja": "卵を持ってきたよ！…まず何をするの？", "next": "s1"},
+            "s1": {"t": "choice", "who": "Rin", "en": "Tell me the steps, chef.", "ja": "手順を教えて、シェフ。",
+                   "options": [
+                     {"en": "First, we mix the butter and sugar. Then the eggs.", "tag": "good",
+                      "replyEn": "Mix... then eggs. Okay — chef!",
+                      "replyJa": "混ぜて…それから卵。了解 ― シェフ！", "next": "end"},
+                     {"en": "Mix this.", "tag": "flat",
+                      "replyEn": "Mixing! ...It smells good already.",
+                      "replyJa": "混ぜる！…もういい匂いがする。", "next": "end"},
+                     {"en": "First mix butter sugar. Egg is after.", "tag": "mistake",
+                      "replyEn": "“First, mix the butter and sugar. Then add the eggs.” Okay, chef!",
+                      "replyJa": "「First, mix the butter and sugar. Then add the eggs.」ね。了解、シェフ！", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "bakery17", "place": "Tom's Bakery", "npc": "Tom", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Tom", "en": "Well, well. Is that... my cake? By your hands?", "ja": "おやおや。それは…俺のケーキ？君の手で？",
+                   "options": [
+                     {"en": "Your recipe, my first try. Please — judge it.", "tag": "good",
+                      "replyEn": "...(a bite) ...Not bad. Not bad at all, baker. Tom's honor is satisfied.",
+                      "replyJa": "…（ひと口）…悪くない。なかなかだ、パン職人さん。Tom の名誉は満足だ。", "next": "end"},
+                     {"en": "For you.", "tag": "flat",
+                      "replyEn": "For me? ...(a bite)... Alex. This is good.",
+                      "replyJa": "俺に？…（ひと口）…Alex。これはうまい。", "next": "end"},
+                     {"en": "I baked your cake. Judge please.", "tag": "mistake",
+                      "replyEn": "“Please judge it.” ...(a bite)... Not bad at all, baker.",
+                      "replyJa": "「Please judge it.」だね。…（ひと口）…なかなかだよ、パン職人さん。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「本を見てケーキを焼く」― できた！<br>材料をそろえて、手順を伝えて、Tom の判定まで。『パン職人さん』と呼ばれる日が来るとは。",
+      "phrases": ["I'm baking a cake from a cookbook.", "First, we mix the butter and sugar.", "Please — judge it."]
     }
   ]
 }
