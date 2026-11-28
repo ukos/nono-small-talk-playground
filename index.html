@@ -101,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.20</div>
+    <div class="ver">SMALL TALK ver. 1.21</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -2207,6 +2207,63 @@
       ],
       "summaryDone": "今日の用事「秋祭りで屋台を切り盛りする」― できた！<br>写真は実家へ、ケーキは売り切れ、花火は今年も。Day 9 は客だった祭りに、今年は店側で立った。",
       "phrases": ["The whole town, smiling.", "One slice of cake and one coffee, coming up!", "I couldn't say any of this."]
+    },
+    {
+      "id": "day30",
+      "dayLabel": "Day 30",
+      "title": "One Month in Millbrook",
+      "errand": "一か月の締めの挨拶をする",
+      "speechRate": 1.0,
+      "intro": "30日目。引っ越して、ちょうど1か月。今日は、街のみんなに挨拶をして回る日。",
+      "scenes": [
+        {
+          "id": "cafe30", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "One month today, partner. Your first week, every sentence was a question. Now you run my stall.", "ja": "今日で1か月だね、相棒。最初の週は、文が全部質問だった。今は私の屋台を回してる。", "next": "s1"},
+            "s1": {"t": "build", "who": "Mia", "en": "Say it like you mean it, partner.", "ja": "本心で言ってみて、相棒。",
+                   "tiles": ["This", "town", "taught", "me", "English,", "one", "errand", "at", "a", "time.", "words", "fast"],
+                   "target": "This town taught me English, one errand at a time.",
+                   "okEn": "...Put that on the sign next year. Partner.", "okJa": "…来年の看板に書こう、それ。相棒。", "next": "end"}
+          }
+        },
+        {
+          "id": "street30", "place": "帰り道", "npc": "Rin", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Rin", "en": "Ana asked me about the library today. I'm taking her tomorrow.", "ja": "Ana が今日、図書館のことを聞いてきたの。明日、連れて行く。",
+                   "options": [
+                     {"en": "Then the chain goes on. Elena to me, me to you, you to Ana.", "tag": "good",
+                      "replyEn": "...Four links now. Millbrook keeps its people.",
+                      "replyJa": "…4つ目の輪だ。Millbrook は、人をつないでいくんだね。", "next": "end"},
+                     {"en": "Good.", "tag": "flat",
+                      "replyEn": "Good. Four links in the chain now — Elena would count them too.",
+                      "replyJa": "うん。鎖は4つ目の輪 ― Elena も数えると思う。", "next": "end"},
+                     {"en": "Chain go on. Elena me, me you, you Ana.", "tag": "mistake",
+                      "replyEn": "“Elena to me, me to you, you to Ana.” Four links, Alex.",
+                      "replyJa": "「Elena to me, me to you, you to Ana.」だね。4つ目の輪、Alex。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "elena30", "place": "隣の家（夕方）", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Elena", "en": "Thirty days, Alex. On the first day, you stood at my door with a suitcase. What do you say now?", "ja": "30日だね、Alex。初日は、スーツケースを持って私のドアの前に立っていた。今なら、何て言う？", "next": "s1"},
+            "s1": {"t": "choice", "who": "Elena", "en": "I'm listening.", "ja": "聞いてるわよ。",
+                   "options": [
+                     {"en": "I say — thank you, Millbrook. I'm home.", "tag": "good",
+                      "replyEn": "...Welcome home, Alex. Again — and for good this time.",
+                      "replyJa": "…おかえり、Alex。改めて ― 今度は、ずっとね。", "next": "end"},
+                     {"en": "Thank you.", "tag": "flat",
+                      "replyEn": "Short — and enough. Welcome home, Alex.",
+                      "replyJa": "短い ― でも十分。おかえり、Alex。", "next": "end"},
+                     {"en": "Thank you Millbrook. I home now.", "tag": "mistake",
+                      "replyEn": "“I'm home.” ...Welcome home, Alex. For good this time.",
+                      "replyJa": "「I'm home.」だね。…おかえり、Alex。今度は、ずっとね。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「一か月の締めの挨拶をする」― できた！<br>30日、89の場面、たくさんの間違いと、全部の用事。Millbrook は今日も、Alex の言葉を待っている。<br>― SMALL TALK 英語版、これにて一区切り。ありがとうございました ―",
+      "phrases": ["This town taught me English, one errand at a time.", "Elena to me, me to you, you to Ana.", "I'm home."]
     }
   ]
 }
