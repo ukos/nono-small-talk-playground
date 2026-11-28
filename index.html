@@ -101,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.17</div>
+    <div class="ver">SMALL TALK ver. 1.18</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -2026,6 +2026,63 @@
       ],
       "summaryDone": "今日の用事「実家からの返事を受け取る」― できた！<br>Day 19 に出した手紙が、返事になって帰ってきた。次は写真 ― 秋祭りの日に、街全体を一枚に。",
       "phrases": ["I've been waiting for this letter all week.", "Everyone is well. Mother asks for a photo of the town.", "She wants a photo of Millbrook."]
+    },
+    {
+      "id": "day27",
+      "dayLabel": "Day 27",
+      "title": "A Bus Trip",
+      "errand": "バスで隣町へ行く",
+      "speechRate": 1.0,
+      "intro": "27日目。秋祭りの屋台のカップを買いに、バスで隣町 Riverside へ。初めてのバス旅だ。",
+      "scenes": [
+        {
+          "id": "station27", "place": "駅前", "npc": "Ken", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Ken", "en": "No train today, Alex? The bus stop is just there.", "ja": "今日は電車じゃないの、Alex？バス停はあそこだよ。", "next": "s1"},
+            "s1": {"t": "build", "who": "Ken", "en": "Ask me about the bus.", "ja": "バスのことを聞いてみて。",
+                   "tiles": ["Which", "bus", "goes", "to", "Riverside?", "train", "does"],
+                   "target": "Which bus goes to Riverside?",
+                   "okEn": "The number 4, every hour. Forty minutes — enjoy the river view.", "okJa": "4番、1時間に1本。40分 ― 川の眺めを楽しんで。", "next": "end"}
+          }
+        },
+        {
+          "id": "riverside27", "place": "隣町 Riverside", "npc": "Emma", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Emma", "en": "Alex?! From Millbrook! You found your way here this time.", "ja": "Alex？！Millbrook の！今度は自分で来られたんだね。", "next": "s1"},
+            "s1": {"t": "choice", "who": "Emma", "en": "What brings you to Riverside?", "ja": "Riverside には何しに？",
+                   "options": [
+                     {"en": "I'm buying cups for our café stall at the fair.", "tag": "good",
+                      "replyEn": "The fair! Then you need the market street — come, I'll show you.",
+                      "replyJa": "秋祭り！じゃあ市場通りの店だね ― 来て、案内する。", "next": "end"},
+                     {"en": "Shopping.", "tag": "flat",
+                      "replyEn": "Shopping, the short version. Market street — I'll show you.",
+                      "replyJa": "買い物、短縮版。市場通り ― 案内するね。", "next": "end"},
+                     {"en": "I buy cups for cafe stall fair.", "tag": "mistake",
+                      "replyEn": "“I'm buying cups for our café stall.” The market street — come!",
+                      "replyJa": "「I'm buying cups for our café stall.」だね。市場通り ― 来て！", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "home27", "place": "家の前", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Back from Riverside! And the cups?", "ja": "Riverside から帰ったね！カップは？",
+                   "options": [
+                     {"en": "Got them. And I met Emma — she showed me the market.", "tag": "good",
+                      "replyEn": "Emma of the station! The world is small, and Millbrook smaller.",
+                      "replyJa": "駅の Emma！世界は狭いし、Millbrook はもっと狭い。", "next": "end"},
+                     {"en": "Got them.", "tag": "flat",
+                      "replyEn": "Cups: got. Report: short. Tea: ready.",
+                      "replyJa": "カップ：入手。報告：短い。お茶：できたて。", "next": "end"},
+                     {"en": "Got cups. Meet Emma, she show market.", "tag": "mistake",
+                      "replyEn": "“I met Emma — she showed me the market.” Small world, Alex.",
+                      "replyJa": "「I met Emma — she showed me the market.」だね。狭い世界だ、Alex。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「バスで隣町へ行く」― できた！<br>今度は自分で出かけて、向こうで知り合いに会う番。街の外でも、言葉は届く。",
+      "phrases": ["Which bus goes to Riverside?", "I'm buying cups for our café stall at the fair.", "I met Emma — she showed me the market."]
     }
   ]
 }
@@ -2202,6 +2259,7 @@ const BG = {
   "図書館": "bg-library.jpg", "図書館前": "bg-library.jpg",
   "スーパー": "bg-supermarket.jpg",
   "駅前": "bg-station.jpg", "駅のホーム": "bg-station.jpg", "駅": "bg-station.jpg", "Millbrook 駅": "bg-station.jpg",
+  "隣町 Riverside": "bg-street.jpg",
   "郵便局": "bg-postoffice.jpg",
   "輪投げの屋台": "bg-festival.jpg", "広場": "bg-festival.jpg", "広場（夜）": "bg-festival.jpg",
   "家の台所": "bg-kitchen.jpg",
