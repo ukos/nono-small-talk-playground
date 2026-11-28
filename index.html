@@ -14,20 +14,20 @@
   button{font-family:inherit;cursor:pointer}
 
   /* ---------- タイトル画面 ---------- */
-  #title{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px;background:linear-gradient(180deg,#a8d4f0 0%,#cfe8f7 55%,#fdf6ea 100%)}
+  #title{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;padding:32px 28px;background:linear-gradient(180deg,#a8d4f0 0%,#cfe8f7 55%,#fdf6ea 100%)}
   #title .logo{text-align:center;margin-bottom:8px}
   #title .logo .main{font-size:52px;font-weight:900;letter-spacing:2px;line-height:1.05;
     background:linear-gradient(180deg,#fff3d6 20%,#ffb877 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(2px 2px 0 #7a4a21) drop-shadow(-1px -1px 0 #7a4a21) drop-shadow(1px -1px 0 #7a4a21) drop-shadow(-1px 1px 0 #7a4a21)}
   #title .logo .sub{margin-top:10px;font-size:19px;font-weight:700;color:#4d7c4d;letter-spacing:3px}
-  #title .logoimg{width:100%;border-radius:16px;border:3px solid #7a4a21;box-shadow:0 6px 0 rgba(122,74,33,.35);margin-bottom:24px;display:block}
+  #title .logoimg{width:100%;border-radius:16px;border:3px solid #7a4a21;box-shadow:0 6px 0 rgba(122,74,33,.35);margin-top:auto;margin-bottom:24px;display:block}
   #title .menu{width:100%;display:flex;flex-direction:column;gap:12px}
   #title .menu button{width:100%;height:54px;font-size:17px;font-weight:700;color:#fff;background:#e07b39;border:3px solid #7a4a21;border-radius:14px;white-space:nowrap;overflow:hidden;text-align:center}
   #title .menu button.sub2{background:#fffaf0;color:#7a4a21}
   #title .menu button.langbtn{background:#fffaf0;color:#7a4a21;text-align:left;padding:0 16px;position:relative}
   #title .menu button .langtag{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:#b08954}
   #title .menu button:disabled{opacity:.45}
-  #title .ver{margin-top:26px;font-size:11px;color:#8a7358}
+  #title .ver{margin-top:26px;margin-bottom:auto;font-size:11px;color:#8a7358}
   #title .note{margin-top:8px;font-size:11px;color:#8a7358;text-align:center;line-height:1.6}
 
   /* ---------- ゲーム画面 ---------- */
@@ -123,7 +123,7 @@
       <button id="btnStartAr" class="langbtn">لنبدأ!<span class="ro">Lanabda!</span><span class="langtag">アラビア語</span></button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 2.8</div>
+    <div class="ver">SMALL TALK ver. 2.8.1</div>
   </section>
 
   <!-- 日選択画面 -->
