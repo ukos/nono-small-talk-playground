@@ -37,6 +37,8 @@
   #hud .tbtn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;font-size:12px;padding:5px 9px;white-space:nowrap}
   #hud .tbtn.off{opacity:.45}
   #errand{padding:8px 14px;background:#ffedc9;border-bottom:2px dashed #d9a75a;font-size:13px;color:#6b4a1f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #stage{display:none}
+  #stage img{width:100%;height:190px;object-fit:cover;object-position:center 20%;display:block}
   #log{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:12px}
   .narr{align-self:center;max-width:92%;background:#efe3cb;color:#5b4632;font-size:13px;line-height:1.7;padding:9px 14px;border-radius:12px;text-align:center}
   .row{display:flex;flex-direction:column;max-width:88%}
@@ -99,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.9</div>
+    <div class="ver">SMALL TALK ver. 1.10</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -121,6 +123,7 @@
       <button class="tbtn" id="btnVoice">音声 ON</button>
     </div>
     <div id="errand">今日の用事：</div>
+    <div id="stage"><img id="stageImg" alt=""></div>
     <div id="log"></div>
     <div id="panel">
       <div class="choices" id="choices"></div>
@@ -1539,6 +1542,75 @@
       ],
       "summaryDone": "今日の用事「道に迷った人を案内する」― できた！<br>駅で迷う人を図書館まで案内した。18 日前は案内される側だったのに。",
       "phrases": ["Go straight, and turn left at the bakery.", "Shall I walk with you?", "She was lost at the station."]
+    },
+    {
+      "id": "day19",
+      "dayLabel": "Day 19",
+      "title": "A Letter Home",
+      "errand": "家族に手紙を出す",
+      "speechRate": 1.0,
+      "intro": "19日目。日本の家族に、Millbrook のことを手紙で知らせたくなった。",
+      "scenes": [
+        {
+          "id": "cafe19", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "You're quiet today, Alex. Homesick?", "ja": "今日は静かだね、Alex。ホームシック？", "next": "s1"},
+            "s1": {"t": "choice", "who": "Mia", "en": "It's been nineteen days, after all.", "ja": "だって、もう 19 日だもの。",
+                   "options": [
+                     {"en": "A little. I think I'll write a letter home.", "tag": "good",
+                      "replyEn": "Good idea. Tell them about this café — and its lovely owner.",
+                      "replyJa": "いい考えだね。うちのカフェのこと、書いて ― 素敵な店主のことも。", "next": "end"},
+                     {"en": "A little.", "tag": "flat",
+                      "replyEn": "Write them a letter. It helps — trust me.",
+                      "replyJa": "手紙を書きなよ。効くよ ― 本当。", "next": "end"},
+                     {"en": "Little homesick. I write letter to home.", "tag": "mistake",
+                      "replyEn": "“I'm a little homesick. I'll write a letter home.” Good idea, Alex.",
+                      "replyJa": "「I'm a little homesick. I'll write a letter home.」だね。いい考えだよ、Alex。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "post19", "place": "郵便局", "npc": "Sam", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Sam", "en": "Alex! A letter today — who's the lucky reader?", "ja": "Alex！今日は手紙だね ― 読むのは誰？", "next": "s1"},
+            "s1": {"t": "build", "who": "Sam", "en": "Let me weigh it. And this one is going to...?", "ja": "重さを量るね。で、宛先は…？",
+                   "tiles": ["This", "letter", "is", "for", "my", "family", "in", "Japan.", "to", "send"],
+                   "target": "This letter is for my family in Japan.",
+                   "okEn": "Japan, by air — about a week. And what's inside, if I may ask?", "okJa": "日本へ、航空便で ― 1 週間くらい。で、中身は？聞いてもいいかな？", "next": "s2"},
+            "s2": {"t": "choice", "who": "Sam", "en": "What did you tell them?", "ja": "何て書いたの？",
+                   "options": [
+                     {"en": "That Millbrook feels like home now.", "tag": "good",
+                      "replyEn": "...(smiling) Then this letter is good news. I'll take good care of it.",
+                      "replyJa": "…（笑って）じゃあ、この手紙は良い知らせだね。大事に預かるよ。", "next": "end"},
+                     {"en": "About the town.", "tag": "flat",
+                      "replyEn": "Short and sweet. They'll be glad anyway.",
+                      "replyJa": "短くて簡潔だね。でも喜ぶよ、きっと。", "next": "end"},
+                     {"en": "Millbrook is like home now feeling.", "tag": "mistake",
+                      "replyEn": "“Millbrook feels like home now.” ...That's good news, Alex.",
+                      "replyJa": "「Millbrook feels like home now.」ね。…それは良い知らせだ、Alex。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "street19", "place": "帰り道", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Evening, Alex. You look... lighter.", "ja": "こんばんは、Alex。なんだか…軽い顔をしてる。",
+                   "options": [
+                     {"en": "I sent a letter home. I told them about this town — and everyone in it.", "tag": "good",
+                      "replyEn": "Everyone? ...Then I hope I was in a good line. Walk with me a little?",
+                      "replyJa": "みんな？…じゃあ、私がいい行に書かれているといいな。少し一緒に歩く？", "next": "end"},
+                     {"en": "I sent a letter.", "tag": "flat",
+                      "replyEn": "Home will be glad. ...Walk with me a little?",
+                      "replyJa": "ご家族も喜ぶでしょう。…少し一緒に歩く？", "next": "end"},
+                     {"en": "I send letter. I wrote town and everyone.", "tag": "mistake",
+                      "replyEn": "“I sent a letter. I wrote about the town — and everyone.” ...I hope I was in a good line.",
+                      "replyJa": "「I sent a letter. I wrote about the town — and everyone.」ね。…私がいい行に書かれているといいな。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「家族に手紙を出す」― できた！<br>Millbrook が『帰る場所』になったことを、手紙に書いて送れた。",
+      "phrases": ["I'll write a letter home.", "This letter is for my family in Japan.", "Millbrook feels like home now."]
     }
   ]
 }
@@ -1707,9 +1779,27 @@ function nextScene() {
   if (idx + 1 < day.scenes.length) startScene(day.scenes[idx + 1]);
   else finishDay();
 }
+const BG = {
+  "Mia's Café": "bg-cafe.jpg", "Mia's Café（開店前）": "bg-cafe.jpg", "Mia の屋台": "bg-festival.jpg",
+  "Tom's Bakery": "bg-bakery.jpg",
+  "隣の家": "bg-house.jpg", "隣の家（夕方）": "bg-house.jpg", "家の前": "bg-house.jpg", "Rin の家": "bg-house.jpg",
+  "帰り道": "bg-street.jpg",
+  "図書館": "bg-library.jpg", "図書館前": "bg-library.jpg",
+  "スーパー": "bg-supermarket.jpg",
+  "駅前": "bg-station.jpg", "駅のホーム": "bg-station.jpg", "駅": "bg-station.jpg", "Millbrook 駅": "bg-station.jpg",
+  "郵便局": "bg-postoffice.jpg",
+  "輪投げの屋台": "bg-festival.jpg", "広場": "bg-festival.jpg", "広場（夜）": "bg-festival.jpg",
+  "家の台所": "bg-kitchen.jpg",
+  "レストラン Bella": "bg-restaurant.jpg",
+  "クリニック": "bg-clinic.jpg",
+  "Leo's Barbershop": "bg-barber.jpg"
+};
 function startScene(s) {
   scene = s;
   $("hudPlace").textContent = s.place;
+  const bf = BG[s.place];
+  if (bf) { $("stageImg").src = "assets/" + bf; $("stage").style.display = "block"; }
+  else { $("stage").style.display = "none"; }
   addNarr("― " + s.place + " ―");
   goNode(s.start);
 }
