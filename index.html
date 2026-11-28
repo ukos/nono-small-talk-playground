@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.6</div>
+    <div class="ver">SMALL TALK ver. 1.7</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1334,6 +1334,74 @@
       ],
       "summaryDone": "今日の用事「Rin の引っ越し祝いに行く」― できた！<br>手土産を渡して、家を褒めて、お茶をいただいた。Rin の玄関の「ようこそ」が、少し誇らしかった。",
       "phrases": ["It's for Rin — her housewarming is today.", "This is for you. Happy housewarming.", "Your home is lovely."]
+    },
+    {
+      "id": "day16",
+      "dayLabel": "Day 16",
+      "title": "Returning Books",
+      "errand": "本を返して、新しい本を借りる",
+      "speechRate": 1.0,
+      "intro": "16日目。図書館の本の返却日。読み終えた本を返して、Grace と少し話したい。",
+      "scenes": [
+        {
+          "id": "bakery16", "place": "Tom's Bakery", "npc": "Tom", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Tom", "en": "Alex! Did you read it — the cookbook with my cake?", "ja": "Alex！読んだか ― 俺のケーキの料理本。",
+                   "options": [
+                     {"en": "I did! I want to try the cake this weekend.", "tag": "good",
+                      "replyEn": "Ha! Bring me a slice and I'll judge it. Baker's honor.",
+                      "replyJa": "はは！一切れ持ってきて、判定してやる。パン屋の名誉にかけて。", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "And? ...Tough crowd. Bake it sometime, eh?",
+                      "replyJa": "それで？…手厳しいな。いつか焼いてみてよ。", "next": "end"},
+                     {"en": "I read cake book. Very good taste looks.", "tag": "mistake",
+                      "replyEn": "“It looks delicious.” Bake it, then — bring me a slice.",
+                      "replyJa": "「It looks delicious.」だね。じゃあ焼いてみて ― 一切れ持ってきて。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "library16", "place": "図書館", "npc": "Grace", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Grace", "en": "Good morning, Alex. Returning all five?", "ja": "おはようございます、Alex。5 冊とも返却ですか？", "next": "s1"},
+            "s1": {"t": "build", "who": "Grace", "en": "Let's see... four are on time. And this one?", "ja": "ええと…4 冊は期限内。この 1 冊は？",
+                   "tiles": ["I'm", "sorry", "—", "this", "one", "is", "a", "day", "late.", "return", "book"],
+                   "target": "I'm sorry — this one is a day late.",
+                   "okEn": "One day — that's nothing. Thank you for bringing it back so carefully.", "okJa": "1 日 ― 大したことありません。大切に返してくれてありがとう。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Grace", "en": "Did you enjoy the cookbook? Tom asks everyone, you know.", "ja": "料理本は楽しめましたか？Tom はみんなに聞くんですよ。",
+                   "options": [
+                     {"en": "I loved it. Do you have a book about Millbrook?", "tag": "good",
+                      "replyEn": "The town's history? There is a lovely one — “Millbrook, Then and Now.” Shall I fetch it?",
+                      "replyJa": "街の歴史ですか？素敵な本があります ― 『Millbrook、昔と今』。持ってきましょうか？", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "Good. ...If you ever want the town's history, just ask me.",
+                      "replyJa": "よかった。…街の歴史の本が欲しくなったら、私に聞いてくださいね。", "next": "end"},
+                     {"en": "Cook book very fun. Millbrook book have?", "tag": "mistake",
+                      "replyEn": "“Do you have a book about Millbrook?” Yes — “Millbrook, Then and Now.” One moment.",
+                      "replyJa": "「Do you have a book about Millbrook?」ですね。あります ― 『Millbrook、昔と今』。少々お待ちを。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "rin16", "place": "帰り道", "npc": "Rin", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Rin", "en": "Alex! I'm going to the library. Grace, right?", "ja": "Alex！図書館に行くところ。Grace さん、だよね？",
+                   "options": [
+                     {"en": "That's right. Tell her Alex sent you — she'll find you something good.", "tag": "good",
+                      "replyEn": "I will! ...My first card. Wish me luck.",
+                      "replyJa": "そうする！…初めてのカード。応援して。", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "Okay. ...Wish me luck, Alex.",
+                      "replyJa": "うん。…応援して、Alex。", "next": "end"},
+                     {"en": "Yes, Grace kind. You say Alex send you.", "tag": "mistake",
+                      "replyEn": "“Tell her Alex sent you.” I will — wish me luck!",
+                      "replyJa": "「Tell her Alex sent you.」ね。そうする ― 応援して！", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「本を返して、新しい本を借りる」― できた！<br>1 日遅れの返却も謝って伝えられ、おすすめも聞けた。帰り道、図書館へ向かう Rin とすれ違った。",
+      "phrases": ["I'm sorry — this one is a day late.", "Do you have a book about Millbrook?", "Tell her Alex sent you."]
     }
   ]
 }
