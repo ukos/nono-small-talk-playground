@@ -101,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.11</div>
+    <div class="ver">SMALL TALK ver. 1.12</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1668,6 +1668,63 @@
       ],
       "summaryDone": "今日の用事「カフェの忙しい日を乗り切る」― できた！<br>電話注文も受けて、団体の昼も回しきった。Mia の『相棒』が、今日の給料より嬉しい。",
       "phrases": ["I'll write everything down.", "Ten sandwiches and ten coffees to go, right?", "I just did what you taught me."]
+    },
+    {
+      "id": "day21",
+      "dayLabel": "Day 21",
+      "title": "A Rainy Day",
+      "errand": "借りた傘を返す",
+      "speechRate": 1.0,
+      "intro": "21日目。朝から雨。出がけに、Elena が傘を貸してくれた。",
+      "scenes": [
+        {
+          "id": "elena21", "place": "隣の家", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Elena", "en": "Alex, wait! You'll get soaked. Take my umbrella.", "ja": "Alex、待ちなさい！ずぶ濡れになるわよ。私の傘を持って行きなさい。", "next": "s1"},
+            "s1": {"t": "choice", "who": "Elena", "en": "Go on — the café is waiting.", "ja": "さあ ― カフェが待ってるわよ。",
+                   "options": [
+                     {"en": "Thank you — I'll bring it back tonight.", "tag": "good",
+                      "replyEn": "No rush. ...And Alex? Rain suits this town. You'll see.",
+                      "replyJa": "急がなくていいわ。…それと Alex？雨はこの街に似合うの。見ていて。", "next": "end"},
+                     {"en": "Thanks.", "tag": "flat",
+                      "replyEn": "Go on, then. Mind the puddles by the bridge.",
+                      "replyJa": "さあ、行って。橋の水たまりに気をつけて。", "next": "end"},
+                     {"en": "Thanks. I return umbrella tonight.", "tag": "mistake",
+                      "replyEn": "“I'll bring it back tonight.” No rush, dear.",
+                      "replyJa": "「I'll bring it back tonight.」ね。急がなくていいわよ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "cafe21", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "Look at you — dry! Elena's umbrella, right? How's the weather now?", "ja": "あら、濡れてない！Elena の傘だね。今の天気はどう？", "next": "s1"},
+            "s1": {"t": "build", "who": "Mia", "en": "Tell me like a weather report.", "ja": "天気予報みたいに言ってみて。",
+                   "tiles": ["It", "rained", "all", "morning,", "but", "it's", "clearing", "up.", "snowing", "hard"],
+                   "target": "It rained all morning, but it's clearing up.",
+                   "okEn": "Finally. Wet days are quiet days — more cocoa, fewer people.", "okJa": "やっとだね。雨の日は静か ― ココアが増えて、人が減る。", "next": "end"}
+          }
+        },
+        {
+          "id": "elena21b", "place": "隣の家（夕方）", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Oh — the umbrella. And you're smiling. Good day?", "ja": "あら ― 傘。それに笑顔だね。いい日だった？",
+                   "options": [
+                     {"en": "A good day. The rain stopped, and the town was beautiful.", "tag": "good",
+                      "replyEn": "See? Rain suits Millbrook. ...Come in, I'll make tea.",
+                      "replyJa": "ね？雨は Millbrook に似合うでしょう。…入って、お茶を入れるわ。", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "Short report. ...Come in, I'll make tea.",
+                      "replyJa": "短い報告だね。…入って、お茶を入れるわ。", "next": "end"},
+                     {"en": "Good day. Rain stop, town beautiful.", "tag": "mistake",
+                      "replyEn": "“The rain stopped, and the town was beautiful.” ...Come in — tea.",
+                      "replyJa": "「The rain stopped, and the town was beautiful.」ね。…入って ― お茶ね。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「借りた傘を返す」― できた！<br>天気の話も、傘のお礼も、夕方の報告も。雨の日の Millbrook は、確かにきれいだった。",
+      "phrases": ["I'll bring it back tonight.", "It rained all morning, but it's clearing up.", "The rain stopped, and the town was beautiful."]
     }
   ]
 }
