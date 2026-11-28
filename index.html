@@ -101,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.12</div>
+    <div class="ver">SMALL TALK ver. 1.13</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1725,6 +1725,74 @@
       ],
       "summaryDone": "今日の用事「借りた傘を返す」― できた！<br>天気の話も、傘のお礼も、夕方の報告も。雨の日の Millbrook は、確かにきれいだった。",
       "phrases": ["I'll bring it back tonight.", "It rained all morning, but it's clearing up.", "The rain stopped, and the town was beautiful."]
+    },
+    {
+      "id": "day22",
+      "dayLabel": "Day 22",
+      "title": "Returning the Kettle",
+      "errand": "買ったやかんを返品する",
+      "speechRate": 1.0,
+      "intro": "22日目。先週買ったやかんが、水を注ぐと漏れる。Nora の店に返品しに行く。",
+      "scenes": [
+        {
+          "id": "store22", "place": "スーパー", "npc": "Nora", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Nora", "en": "Morning, Alex! Back already? ...Oh, that's the kettle from last week.", "ja": "おはよう、Alex！もう来たの？…あ、それ先週のやかんだね。", "next": "s1"},
+            "s1": {"t": "build", "who": "Nora", "en": "What can I do for you?", "ja": "ご用件は？",
+                   "tiles": ["I'd", "like", "to", "return", "this", "kettle,", "please.", "buy", "new"],
+                   "target": "I'd like to return this kettle, please.",
+                   "okEn": "Of course. What's wrong with it?", "okJa": "もちろん。どうしたの？", "next": "s2"},
+            "s2": {"t": "choice", "who": "Nora", "en": "Tell me the problem.", "ja": "問題を教えて。",
+                   "options": [
+                     {"en": "It leaks when I pour water.", "tag": "good",
+                      "replyEn": "A leak — that's no good. Let me get you a new one.",
+                      "replyJa": "漏れる ― それはだめだね。新しいのを持ってくるよ。", "next": "end"},
+                     {"en": "It's broken.", "tag": "flat",
+                      "replyEn": "Broken is broken. One new kettle, coming up.",
+                      "replyJa": "壊れたものは壊れたもの。新しいやかん、持ってくるね。", "next": "end"},
+                     {"en": "Water leak when pouring.", "tag": "mistake",
+                      "replyEn": "“It leaks when I pour water.” Then a new one it is.",
+                      "replyJa": "「It leaks when I pour water.」だね。じゃあ新しいのにしよう。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "street22", "place": "帰り道", "npc": "Sam", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Sam", "en": "That's a big bag, Alex. New kettle?", "ja": "大きな袋だね、Alex。新しいやかん？",
+                   "options": [
+                     {"en": "The old one leaked, so the shop exchanged it.", "tag": "good",
+                      "replyEn": "Nora's good like that. ...No charge?",
+                      "replyJa": "Nora はそういう人だよ。…無料だった？", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "Shiny. May it pour true.",
+                      "replyJa": "ピカピカだ。正しく注げますように。", "next": "end"},
+                     {"en": "Old kettle leak, shop change new.", "tag": "mistake",
+                      "replyEn": "“The shop exchanged it for a new one.” Nora's good like that.",
+                      "replyJa": "「The shop exchanged it for a new one.」ね。Nora はそういう人だよ。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "home22", "place": "家の前", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "A new kettle! Then we must try it. Tea?", "ja": "新しいやかん！じゃあ試さなきゃ。お茶は？",
+                   "options": [
+                     {"en": "I'd love some. The first pour is mine to make.", "tag": "good",
+                      "replyEn": "...Then pour, Alex. Carefully — no leaks, I hope.",
+                      "replyJa": "…じゃあ注いで、Alex。慎重に ― 漏れませんように。", "next": "end"},
+                     {"en": "Yes, please.", "tag": "flat",
+                      "replyEn": "Sit. The first pour is yours to make.",
+                      "replyJa": "座って。最初の一杯は、あなたが注ぐの。", "next": "end"},
+                     {"en": "Yes tea. I pour first time.", "tag": "mistake",
+                      "replyEn": "“The first pour is mine.” Go on, then — carefully.",
+                      "replyJa": "「The first pour is mine.」ね。さあどうぞ ― 慎重に。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「買ったやかんを返品する」― できた！<br>不具合を説明して、交換してもらって、最初の一杯まで。言いにくい用事ほど、言えると大きい。",
+      "phrases": ["I'd like to return this kettle, please.", "It leaks when I pour water.", "The shop exchanged it for a new one."]
     }
   ]
 }
