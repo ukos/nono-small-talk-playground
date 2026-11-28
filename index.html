@@ -101,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.19</div>
+    <div class="ver">SMALL TALK ver. 1.20</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -2151,6 +2151,62 @@
       ],
       "summaryDone": "今日の用事「秋祭りの屋台の準備をする」― できた！<br>メニューに自分のケーキ、看板に自分の言葉、隣には Rin。明日は本番 ― と、丘の上の一枚。",
       "phrases": ["How many cakes should I bake?", "We'll manage.", "I'll take it from the mill hill."]
+    },
+    {
+      "id": "day29",
+      "dayLabel": "Day 29",
+      "title": "Fair Day",
+      "errand": "秋祭りで屋台を切り盛りする",
+      "speechRate": 1.0,
+      "intro": "29日目。秋祭り当日。朝いちばんに丘で写真を撮り、それから屋台を開ける。",
+      "scenes": [
+        {
+          "id": "hill29", "place": "水車の丘", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "There it is — all of Millbrook. Ready?", "ja": "ほら ― Millbrook の全部。準備は？",
+                   "options": [
+                     {"en": "One photo, for my mother. ...Got it. The whole town, smiling.", "tag": "good",
+                      "replyEn": "Send it tonight. She'll keep it by the phone, I think.",
+                      "replyJa": "今夜送って。電話のそばに置いてくれるはず。", "next": "end"},
+                     {"en": "Ready.", "tag": "flat",
+                      "replyEn": "Then click. ...The whole town, in one picture.",
+                      "replyJa": "じゃあシャッターを。…街全体が、一枚に。", "next": "end"},
+                     {"en": "One photo for mother. Got it, town smiling.", "tag": "mistake",
+                      "replyEn": "“The whole town, smiling.” Send it tonight, Alex.",
+                      "replyJa": "「The whole town, smiling.」だね。今夜送って、Alex。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "stall29", "place": "Mia の屋台", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "Line's forming, partner! First customer — a big order.", "ja": "列ができてるよ、相棒！最初のお客さん ― 大きな注文。", "next": "s1"},
+            "s1": {"t": "build", "who": "Mia", "en": "Call it out, like I taught you.", "ja": "声に出して、私が教えたみたいに。",
+                   "tiles": ["One", "slice", "of", "cake", "and", "one", "coffee,", "coming", "up!", "two", "please"],
+                   "target": "One slice of cake and one coffee, coming up!",
+                   "okEn": "That's the voice! Sold out by three, we are.", "okJa": "その声！3時には売り切れるね、私たち。", "next": "end"}
+          }
+        },
+        {
+          "id": "night29", "place": "広場（夜）", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Sold out, a photo sent, and fireworks soon. A full day, Alex.", "ja": "売り切れ、写真は送信済み、もうすぐ花火。充実の一日だね、Alex。",
+                   "options": [
+                     {"en": "The fullest. Twenty-nine days ago, I couldn't say any of this.", "tag": "good",
+                      "replyEn": "And now you say it all. ...Look — the first firework.",
+                      "replyJa": "今は全部言える。…ほら ― 最初の一発。", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "Yes — and fireworks. Some days need no more words.",
+                      "replyJa": "うん ― それと花火。言葉が要らない日もある。", "next": "end"},
+                     {"en": "Fullest day. Twenty-nine days ago, I cannot say this.", "tag": "mistake",
+                      "replyEn": "“I couldn't say any of this.” And now you can. Look — fireworks.",
+                      "replyJa": "「I couldn't say any of this.」だね。今は言える。ほら ― 花火。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「秋祭りで屋台を切り盛りする」― できた！<br>写真は実家へ、ケーキは売り切れ、花火は今年も。Day 9 は客だった祭りに、今年は店側で立った。",
+      "phrases": ["The whole town, smiling.", "One slice of cake and one coffee, coming up!", "I couldn't say any of this."]
     }
   ]
 }
@@ -2327,7 +2383,7 @@ const BG = {
   "図書館": "bg-library.jpg", "図書館前": "bg-library.jpg",
   "スーパー": "bg-supermarket.jpg",
   "駅前": "bg-station.jpg", "駅のホーム": "bg-station.jpg", "駅": "bg-station.jpg", "Millbrook 駅": "bg-station.jpg",
-  "隣町 Riverside": "bg-street.jpg",
+  "隣町 Riverside": "bg-street.jpg", "水車の丘": "bg-street.jpg",
   "郵便局": "bg-postoffice.jpg",
   "輪投げの屋台": "bg-festival.jpg", "広場": "bg-festival.jpg", "広場（夜）": "bg-festival.jpg",
   "家の台所": "bg-kitchen.jpg",
