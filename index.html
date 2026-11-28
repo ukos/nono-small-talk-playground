@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.5</div>
+    <div class="ver">SMALL TALK ver. 1.6</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1265,6 +1265,75 @@
       ],
       "summaryDone": "今日の用事「Elena と夕食を楽しむ」― できた！<br>予約の名前を言って、注文して、お会計まで。最後に、ずっと言えなかった「ありがとう」が言えた。",
       "phrases": ["A table for two, under Alex.", "Everything was wonderful.", "I never said thank you properly."]
+    },
+    {
+      "id": "day15",
+      "dayLabel": "Day 15",
+      "title": "Rin's Housewarming",
+      "errand": "Rin の引っ越し祝いに行く",
+      "speechRate": 1.0,
+      "intro": "15日目。Rin の引っ越し祝いに招かれた。手土産は Mia のアップルパイ ― カフェで買って行こう。",
+      "scenes": [
+        {
+          "id": "cafe15", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "A pie to take away? That's new. Who's it for?", "ja": "持ち帰りのパイ？珍しい。誰に？", "next": "s1"},
+            "s1": {"t": "choice", "who": "Mia", "en": "Well?", "ja": "さあ、誰に？",
+                   "options": [
+                     {"en": "It's for Rin — her housewarming is today.", "tag": "good",
+                      "replyEn": "Rin's housewarming! Then take this candle too — a home needs one. On me.",
+                      "replyJa": "Rin の引っ越し祝い！じゃあ、このキャンドルも持って行って ― 家には 1 つ要るから。私のおごり。", "next": "end"},
+                     {"en": "For Rin.", "tag": "flat",
+                      "replyEn": "Housewarming? Then a candle too — homes need one. On me.",
+                      "replyJa": "引っ越し祝い？じゃあキャンドルも ― 家には要るもの。私のおごり。", "next": "end"},
+                     {"en": "For Rin house party today.", "tag": "mistake",
+                      "replyEn": "“It's Rin's housewarming today.” Take a candle too — on me.",
+                      "replyJa": "「It's Rin's housewarming today.」ね。キャンドルも持って行って ― 私のおごり。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "rin15", "place": "Rin の家", "npc": "Rin", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Rin", "en": "Alex! Come in, come in! ...Welcome to my home.", "ja": "Alex！入って、入って！…私の家へようこそ。", "next": "s1"},
+            "s1": {"t": "build", "who": "Rin", "en": "Oh — you brought something?", "ja": "あ ― 何か持ってきてくれたの？",
+                   "tiles": ["This", "is", "for", "you.", "Happy", "housewarming.", "thank", "welcome"],
+                   "target": "This is for you. Happy housewarming.",
+                   "okEn": "A pie! And a candle! Thank you — please, sit down. Make yourself at home.", "okJa": "パイ！それにキャンドル！ありがとう ― さあ、座って。くつろいで。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Rin", "en": "It's small, my home. And I have only tea. Is it okay?", "ja": "小さい家でしょ。お茶しかないけど。いいかな？",
+                   "options": [
+                     {"en": "It's lovely, Rin. It feels like you.", "tag": "good",
+                      "replyEn": "...Thank you. Five days ago, I could not say “welcome” at my own door.",
+                      "replyJa": "…ありがとう。5 日前の私、自分の玄関で「ようこそ」も言えなかった。", "next": "end"},
+                     {"en": "It's fine.", "tag": "flat",
+                      "replyEn": "Really? ...Thank you. Sit, please — tea is coming.",
+                      "replyJa": "本当？…ありがとう。座って ― お茶を持ってくるね。", "next": "end"},
+                     {"en": "Very lovely home is.", "tag": "mistake",
+                      "replyEn": "“Your home is lovely.” ...Thank you, Alex. Five days ago, I could not even say “welcome.”",
+                      "replyJa": "「Your home is lovely.」ね。…ありがとう、Alex。5 日前の私、「ようこそ」も言えなかった。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "elena15", "place": "隣の家（夕方）", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "I saw you with a pie, heading to Rin's. How was it?", "ja": "パイを持って Rin のところへ行くのを見たわ。どうだった？",
+                   "options": [
+                     {"en": "She said “welcome” at her own door. She was glowing.", "tag": "good",
+                      "replyEn": "Just like someone I know, two weeks ago. This town grows one welcome at a time.",
+                      "replyJa": "2 週間前の誰かさんみたいね。この街は「ようこそ」1 つずつで育っていくの。", "next": "end"},
+                     {"en": "Good.", "tag": "flat",
+                      "replyEn": "Good. That's how this town grows — one welcome at a time.",
+                      "replyJa": "よかった。この街はそうやって育つの ― 「ようこそ」1 つずつ。", "next": "end"},
+                     {"en": "Rin happy very much.", "tag": "mistake",
+                      "replyEn": "“Rin was very happy.” Of course she was. This town grows one welcome at a time.",
+                      "replyJa": "「Rin was very happy.」ね。そりゃそうよ。この街は「ようこそ」1 つずつで育っていくの。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「Rin の引っ越し祝いに行く」― できた！<br>手土産を渡して、家を褒めて、お茶をいただいた。Rin の玄関の「ようこそ」が、少し誇らしかった。",
+      "phrases": ["It's for Rin — her housewarming is today.", "This is for you. Happy housewarming.", "Your home is lovely."]
     }
   ]
 }
