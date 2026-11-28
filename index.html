@@ -101,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.16</div>
+    <div class="ver">SMALL TALK ver. 1.17</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1975,6 +1975,57 @@
       ],
       "summaryDone": "今日の用事「クリニックで健康診断を受ける」― できた！<br>Day 5 は症状を伝える日。今日は習慣と結果を伝える日。体の英語も、暮らしの分だけ増えた。",
       "phrases": ["I sleep well and walk everywhere.", "Is my blood pressure normal?", "She said walking is my medicine."]
+    },
+    {
+      "id": "day26",
+      "dayLabel": "Day 26",
+      "title": "A Letter Back",
+      "errand": "実家からの返事を受け取る",
+      "speechRate": 1.0,
+      "intro": "26日目。郵便局に呼ばれた ― 日本からの封筒が、届いている。",
+      "scenes": [
+        {
+          "id": "post26", "place": "郵便局", "npc": "Sam", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Sam", "en": "Alex! Special delivery — from Japan. Your family wrote back.", "ja": "Alex！特別配達 ― 日本から。家族の返事だよ。", "next": "s1"},
+            "s1": {"t": "build", "who": "Sam", "en": "Well? Say it.", "ja": "ほら、言ってみて。",
+                   "tiles": ["I've", "been", "waiting", "for", "this", "letter", "all", "week.", "my", "yesterday"],
+                   "target": "I've been waiting for this letter all week.",
+                   "okEn": "Then open it. Slowly — good news likes to be read slowly.", "okJa": "じゃあ開けて。ゆっくりね ― 良い知らせは、ゆっくり読むのがいい。", "next": "s2"},
+            "s2": {"t": "choice", "who": "Sam", "en": "So? What does it say?", "ja": "それで？何て書いてある？",
+                   "options": [
+                     {"en": "Everyone is well. Mother asks for a photo of the town.", "tag": "good",
+                      "replyEn": "A photo of Millbrook. Then we must take a good one — at the fair.",
+                      "replyJa": "Millbrook の写真か。じゃあ良いのを撮らなきゃ ― 秋祭りでね。", "next": "end"},
+                     {"en": "Good news.", "tag": "flat",
+                      "replyEn": "Good news, short version. She asks for a photo, doesn't she?",
+                      "replyJa": "良い知らせ、短縮版。写真を頼まれたんじゃない？", "next": "end"},
+                     {"en": "All family well. Mother want photo of town.", "tag": "mistake",
+                      "replyEn": "“Everyone is well. Mother asks for a photo.” At the fair, then.",
+                      "replyJa": "「Everyone is well. Mother asks for a photo.」だね。じゃあ秋祭りで。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "home26", "place": "家の前", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "A letter from home! And? Your mother?", "ja": "実家からの手紙！それで？お母さんは？",
+                   "options": [
+                     {"en": "She's well, and she wants a photo of Millbrook.", "tag": "good",
+                      "replyEn": "Then take it from the mill hill — the whole town in one picture. On the fair day.",
+                      "replyJa": "じゃあ水車の丘から撮って ― 街全体が一枚に入る。秋祭りの日にね。", "next": "end"},
+                     {"en": "She's well.", "tag": "flat",
+                      "replyEn": "Well is everything. ...And a photo, she asked?",
+                      "replyJa": "元気なら何より。…それと写真、頼まれた？", "next": "end"},
+                     {"en": "She well. Want photo of Millbrook.", "tag": "mistake",
+                      "replyEn": "“She's well, and she wants a photo.” The mill hill, Alex — the whole town.",
+                      "replyJa": "「She's well, and she wants a photo.」だね。水車の丘よ、Alex ― 街全体が入る。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「実家からの返事を受け取る」― できた！<br>Day 19 に出した手紙が、返事になって帰ってきた。次は写真 ― 秋祭りの日に、街全体を一枚に。",
+      "phrases": ["I've been waiting for this letter all week.", "Everyone is well. Mother asks for a photo of the town.", "She wants a photo of Millbrook."]
     }
   ]
 }
