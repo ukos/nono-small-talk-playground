@@ -101,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.15</div>
+    <div class="ver">SMALL TALK ver. 1.16</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1918,6 +1918,63 @@
       ],
       "summaryDone": "今日の用事「新しい住人の案内を Rin と一緒にする」― できた！<br>紹介の言葉が、そのまま返ってきた。案内される側だった Rin が、もう案内する側だ。",
       "phrases": ["She's in good hands.", "This is Ana's first day in Millbrook.", "You did what Elena did for me."]
+    },
+    {
+      "id": "day25",
+      "dayLabel": "Day 25",
+      "title": "A Clean Bill of Health",
+      "errand": "クリニックで健康診断を受ける",
+      "speechRate": 1.0,
+      "intro": "25日目。今日はクリニックで健康診断。風邪で駆け込んだ Day 5 とは、わけが違う。",
+      "scenes": [
+        {
+          "id": "clinic25", "place": "クリニック", "npc": "Dr. Chen", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Dr. Chen", "en": "Alex! Last time, a fever. Today you look... let me see. How do you feel?", "ja": "Alex！前回は熱だったね。今日は…見たところ。調子はどう？", "next": "s1"},
+            "s1": {"t": "choice", "who": "Dr. Chen", "en": "Tell me about your days.", "ja": "普段の様子を聞かせて。",
+                   "options": [
+                     {"en": "I feel great. I sleep well and walk everywhere.", "tag": "good",
+                      "replyEn": "Good habits. Walking the town — the Millbrook medicine.",
+                      "replyJa": "良い習慣だね。街を歩く ― Millbrook の薬だ。", "next": "end"},
+                     {"en": "Fine.", "tag": "flat",
+                      "replyEn": "Fine is a start. Let's check the numbers.",
+                      "replyJa": "「元気」は出発点。数値を見よう。", "next": "end"},
+                     {"en": "I feel great. Sleep good, walk many.", "tag": "mistake",
+                      "replyEn": "“I sleep well and walk everywhere.” Good habits, Alex.",
+                      "replyJa": "「I sleep well and walk everywhere.」だね。良い習慣だ、Alex。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "clinic25b", "place": "クリニック", "npc": "Dr. Chen", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Dr. Chen", "en": "Blood pressure, heartbeat... done. Questions?", "ja": "血圧、心音…終わり。質問は？", "next": "s1"},
+            "s1": {"t": "build", "who": "Dr. Chen", "en": "Ask about the results.", "ja": "結果について聞いてみて。",
+                   "tiles": ["Is", "my", "blood", "pressure", "normal?", "heart", "strong"],
+                   "target": "Is my blood pressure normal?",
+                   "okEn": "Perfectly normal. And your heart sounds strong.", "okJa": "まったく正常。それに心音も力強い。", "next": "end"}
+          }
+        },
+        {
+          "id": "street25", "place": "帰り道", "npc": "Elena", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Elena", "en": "Well? What did Dr. Chen say?", "ja": "それで？Dr. Chen は何て？",
+                   "options": [
+                     {"en": "Everything is normal. She said walking is my medicine.", "tag": "good",
+                      "replyEn": "Then keep walking, Alex. This town will keep you well.",
+                      "replyJa": "じゃあ歩き続けて、Alex。この街が、あなたを元気にしてくれる。", "next": "end"},
+                     {"en": "I'm fine.", "tag": "flat",
+                      "replyEn": "Fine and normal. Good news travels fast here.",
+                      "replyJa": "元気で正常。良い知らせは、この街では早く伝わるの。", "next": "end"},
+                     {"en": "All normal. Walking is medicine, she say.", "tag": "mistake",
+                      "replyEn": "“She said walking is my medicine.” Keep walking, then.",
+                      "replyJa": "「She said walking is my medicine.」だね。じゃあ歩き続けて。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「クリニックで健康診断を受ける」― できた！<br>Day 5 は症状を伝える日。今日は習慣と結果を伝える日。体の英語も、暮らしの分だけ増えた。",
+      "phrases": ["I sleep well and walk everywhere.", "Is my blood pressure normal?", "She said walking is my medicine."]
     }
   ]
 }
