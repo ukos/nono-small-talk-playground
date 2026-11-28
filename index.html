@@ -99,7 +99,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.8</div>
+    <div class="ver">SMALL TALK ver. 1.9</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1471,6 +1471,74 @@
       ],
       "summaryDone": "今日の用事「本を見てケーキを焼く」― できた！<br>材料をそろえて、手順を伝えて、Tom の判定まで。『パン職人さん』と呼ばれる日が来るとは。",
       "phrases": ["I'm baking a cake from a cookbook.", "First, we mix the butter and sugar.", "Please — judge it."]
+    },
+    {
+      "id": "day18",
+      "dayLabel": "Day 18",
+      "title": "Showing the Way",
+      "errand": "道に迷った人を案内する",
+      "speechRate": 1.0,
+      "intro": "18日目。駅前で、地図を抱えた旅行者と目が合った。今度は、案内する側。",
+      "scenes": [
+        {
+          "id": "station18", "place": "駅前", "npc": "Emma", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Emma", "en": "Excuse me... I'm lost. Is the library near here?", "ja": "すみません…迷ってしまって。図書館はこの近くですか？", "next": "s1"},
+            "s1": {"t": "build", "who": "Emma", "en": "Near? Really? Which way?", "ja": "近いの？本当に？どっちへ行くの？",
+                   "tiles": ["Yes.", "Go", "straight,", "and", "turn", "left", "at", "the", "bakery.", "right", "station"],
+                   "target": "Yes. Go straight, and turn left at the bakery.",
+                   "okEn": "Straight, then left at the bakery. Thank you so much!", "okJa": "まっすぐ行って、パン屋で左ですね。ありがとうございます！", "next": "s2"},
+            "s2": {"t": "choice", "who": "Emma", "en": "Is it far? I have heavy bags...", "ja": "遠いですか？荷物が重くて…",
+                   "options": [
+                     {"en": "Not far — five minutes. Shall I walk with you?", "tag": "good",
+                      "replyEn": "Really? You're so kind. ...Millbrook people are lovely.",
+                      "replyJa": "本当に？優しいですね。…Millbrook の人は素敵です。", "next": "end"},
+                     {"en": "Five minutes.", "tag": "flat",
+                      "replyEn": "Five minutes. Okay — thank you!",
+                      "replyJa": "5 分ですね。わかりました ― ありがとう！", "next": "end"},
+                     {"en": "No far. Five minute. I go together.", "tag": "mistake",
+                      "replyEn": "“It's not far — five minutes. Shall I walk with you?” Yes, please!",
+                      "replyJa": "「It's not far — five minutes. Shall I walk with you?」ですね。ええ、お願いします！", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "library18", "place": "図書館前", "npc": "Grace", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Grace", "en": "Alex! And a guest. Let me guess — you showed her the way?", "ja": "Alex！お客様とご一緒ですね。当てましょうか ― 道案内をしたのですね？",
+                   "options": [
+                     {"en": "I did. She was lost at the station.", "tag": "good",
+                      "replyEn": "From lost-at-the-station to guide — in eighteen days. Well done, Alex.",
+                      "replyJa": "駅で迷っていた人から、案内役へ ― 18 日で。見事です、Alex。", "next": "end"},
+                     {"en": "Yes.", "tag": "flat",
+                      "replyEn": "Modest as ever. She's in good hands here — thank you, Alex.",
+                      "replyJa": "相変わらず控えめですね。ここでは大丈夫 ― ありがとう、Alex。", "next": "end"},
+                     {"en": "Yes, she lost in station.", "tag": "mistake",
+                      "replyEn": "“She was lost at the station.” And now she's found — thanks to you.",
+                      "replyJa": "「She was lost at the station.」ね。そして今は見つかりました ― あなたのおかげで。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "cafe18", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Mia", "en": "Word travels fast. Our Alex, the town guide now?", "ja": "噂は早いね。私たちの Alex が、今や街の案内役？",
+                   "options": [
+                     {"en": "Someone did the same for me, on my first day.", "tag": "good",
+                      "replyEn": "...Elena, wasn't it. And now it goes around. That's Millbrook.",
+                      "replyJa": "…Elena だったね。そして今、それが巡っていく。それが Millbrook だよ。", "next": "end"},
+                     {"en": "Maybe.", "tag": "flat",
+                      "replyEn": "Maybe, he says. Elena would be proud, Alex.",
+                      "replyJa": "『かも』だって。Elena が誇りに思うよ、Alex。", "next": "end"},
+                     {"en": "Elena did same to me first day.", "tag": "mistake",
+                      "replyEn": "“Elena did the same for me.” And now it goes around — that's Millbrook.",
+                      "replyJa": "「Elena did the same for me.」ね。そして今、それが巡っていく ― それが Millbrook だよ。", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「道に迷った人を案内する」― できた！<br>駅で迷う人を図書館まで案内した。18 日前は案内される側だったのに。",
+      "phrases": ["Go straight, and turn left at the bakery.", "Shall I walk with you?", "She was lost at the station."]
     }
   ]
 }
