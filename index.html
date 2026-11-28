@@ -101,7 +101,7 @@
       <button id="btnStart">はじめる</button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 1.10</div>
+    <div class="ver">SMALL TALK ver. 1.11</div>
   </section>
 
   <!-- 日選択画面 -->
@@ -1611,6 +1611,63 @@
       ],
       "summaryDone": "今日の用事「家族に手紙を出す」― できた！<br>Millbrook が『帰る場所』になったことを、手紙に書いて送れた。",
       "phrases": ["I'll write a letter home.", "This letter is for my family in Japan.", "Millbrook feels like home now."]
+    },
+    {
+      "id": "day20",
+      "dayLabel": "Day 20",
+      "title": "A Busy Day at the Café",
+      "errand": "カフェの忙しい日を乗り切る",
+      "speechRate": 1.0,
+      "intro": "20日目。カフェが一番忙しい土曜日。Mia に『今日は頼りにしてる』と言われた。",
+      "scenes": [
+        {
+          "id": "cafe20", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Mia", "en": "Big day, Alex. A group of twenty at noon — and the phone keeps ringing.", "ja": "今日は大仕事だよ、Alex。昼に 20 人の団体 ― 電話も鳴りっぱなし。", "next": "s1"},
+            "s1": {"t": "choice", "who": "Mia", "en": "Can you take the phone orders today?", "ja": "今日、電話注文を受けてくれる？",
+                   "options": [
+                     {"en": "Of course. I'll write everything down.", "tag": "good",
+                      "replyEn": "That's my Alex. Notebook's by the phone.",
+                      "replyJa": "さすが私の Alex。メモは電話のそばね。", "next": "end"},
+                     {"en": "Okay.", "tag": "flat",
+                      "replyEn": "Notebook's by the phone. You've got this.",
+                      "replyJa": "メモは電話のそば。君ならできる。", "next": "end"},
+                     {"en": "Yes, I take phone. Write all.", "tag": "mistake",
+                      "replyEn": "“I'll take the phone orders. I'll write everything down.” Good.",
+                      "replyJa": "「I'll take the phone orders. I'll write everything down.」ね。よし。", "next": "end"}
+                   ]}
+          }
+        },
+        {
+          "id": "phone20", "place": "電話", "npc": "Customer", "start": "s0",
+          "nodes": {
+            "s0": {"t": "line", "who": "Customer", "en": "Hello, Café Millbrook? I'd like to order for a group.", "ja": "もしもし、カフェ Millbrook ですか？団体で注文したいのですが。", "next": "s1"},
+            "s1": {"t": "build", "who": "Customer", "en": "Ten sandwiches and ten coffees, to go. For noon.", "ja": "サンドイッチ 10 個とコーヒー 10 杯、持ち帰りで。昼に取りに行きます。",
+                   "tiles": ["Ten", "sandwiches", "and", "ten", "coffees", "to", "go,", "right?", "for", "here"],
+                   "target": "Ten sandwiches and ten coffees to go, right?",
+                   "okEn": "That's right! For noon, please. You're very clear on the phone.", "okJa": "その通り！昼にお願いします。電話、とても聞き取りやすいですね。", "next": "end"}
+          }
+        },
+        {
+          "id": "cafe20b", "place": "Mia's Café", "npc": "Mia", "start": "s0",
+          "nodes": {
+            "s0": {"t": "choice", "who": "Mia", "en": "We survived! ...You were calm the whole day.", "ja": "乗り切ったね！…一日中、落ち着いてた。",
+                   "options": [
+                     {"en": "I just did what you taught me.", "tag": "good",
+                      "replyEn": "...Right answer. Same time next Saturday, partner?",
+                      "replyJa": "…正解。来週の土曜も、相棒？", "next": "end"},
+                     {"en": "Thanks.", "tag": "flat",
+                      "replyEn": "Modest. Same time next Saturday, Alex.",
+                      "replyJa": "謙虚だね。来週の土曜も頼むよ、Alex。", "next": "end"},
+                     {"en": "You teach me all. I just do.", "tag": "mistake",
+                      "replyEn": "“I just did what you taught me.” ...Same time next Saturday, partner?",
+                      "replyJa": "「I just did what you taught me.」ね。…来週の土曜も、相棒？", "next": "end"}
+                   ]}
+          }
+        }
+      ],
+      "summaryDone": "今日の用事「カフェの忙しい日を乗り切る」― できた！<br>電話注文も受けて、団体の昼も回しきった。Mia の『相棒』が、今日の給料より嬉しい。",
+      "phrases": ["I'll write everything down.", "Ten sandwiches and ten coffees to go, right?", "I just did what you taught me."]
     }
   ]
 }
