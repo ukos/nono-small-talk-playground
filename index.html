@@ -82,9 +82,9 @@
   #nextBtn{display:none}
 
   /* ---------- 日選択 ---------- */
-  #days{flex:1;display:none;flex-direction:column;padding:28px 24px;background:linear-gradient(180deg,#a8d4f0,#fdf6ea)}
+  #days{flex:1;min-height:0;display:none;flex-direction:column;padding:28px 24px;background:linear-gradient(180deg,#a8d4f0,#fdf6ea)}
   #days h2{font-size:22px;color:#7a4a21;margin-bottom:18px}
-  #dayList{display:flex;flex-direction:column;gap:12px}
+  #dayList{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow-y:auto;padding-bottom:4px}
   #dayList button{width:100%;min-height:58px;padding:10px 14px;text-align:left;background:#fff;border:2px solid #d9a75a;border-radius:12px;color:#4a3520}
   #dayList button .dl{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #dayList button .de{display:block;font-size:12px;color:#a07a4a;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -93,7 +93,7 @@
   #days .menu button{width:100%;height:52px;font-size:16px;font-weight:700;border-radius:12px;white-space:nowrap;background:#fffaf0;color:#7a4a21;border:3px solid #7a4a21}
 
   /* ---------- 1日のまとめ ---------- */
-  #summary{flex:1;display:none;flex-direction:column;padding:28px 24px;background:linear-gradient(180deg,#ffe9c4,#fdf6ea)}
+  #summary{flex:1;display:none;flex-direction:column;overflow-y:auto;padding:28px 24px;background:linear-gradient(180deg,#ffe9c4,#fdf6ea)}
   #summary h2{font-size:24px;color:#7a4a21;margin-bottom:6px}
   #summary .done{background:#fff;border:2px solid #e5cf9f;border-radius:14px;padding:14px 16px;margin:14px 0;font-size:15px;line-height:1.7}
   #summary h3{font-size:14px;color:#a07a4a;margin:12px 0 8px}
@@ -123,7 +123,7 @@
       <button id="btnStartAr" class="langbtn">لنبدأ!<span class="ro">Lanabda!</span><span class="langtag">アラビア語</span></button>
     </div>
     <div class="note">間違えても話は進みます。伝わり方が変わるだけ。<br>住人のセリフは音声合成で読み上げます（ゲーム内で ON/OFF 可）。</div>
-    <div class="ver">SMALL TALK ver. 2.8.2</div>
+    <div class="ver">SMALL TALK ver. 2.8.3</div>
   </section>
 
   <!-- 日選択画面 -->
